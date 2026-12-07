@@ -32,6 +32,21 @@ from orderpiqrApp.utils.health import health_window, pick_outcomes
     this was tracked do not say how they were confirmed, and are excluded from
     both counters rather than assumed verified.
 
+    **Why a line was not verified** is broken out, because `lines_unverified`
+    alone answers two unrelated questions. `lines_override` is lines asserted
+    over a barcode that existed — a verification problem worth chasing.
+    `lines_no_scannable_code` is lines whose product carries only a code
+    OrderPiqr invented for a variant with no SKU and no barcode: nobody could
+    have scanned those, so they are not anyone's fault and not actionable by a
+    picker. `lines_unverified_unattributed` is the remainder, recorded before
+    the reason was tracked and therefore genuinely unknown.
+
+    **`lines_override_pct`** is the one to alert on. Its denominator is only
+    the lines that *could* have been scanned (`lines_scan_verified` plus
+    `lines_override`), so it stays meaningful for a merchant whose catalogue
+    has no barcodes at all — for whom `lines_unverified_pct` approaches 100%
+    while nothing is actually wrong.
+
     **Window:** defaults to a rolling 24 hours, like the HTML page. For a
     reproducible nightly pull, always pass explicit `date_from`/`date_to`
     rather than relying on the rolling default — "last 24 hours" means a

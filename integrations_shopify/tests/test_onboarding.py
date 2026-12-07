@@ -139,7 +139,9 @@ class WelcomeEmailTests(TestCase):
     def test_smtp_failure_does_not_mark_as_sent(self):
         """activate_shop runs while the merchant waits on the console; a dead
         mail server must not break it, but must not swallow the mail either."""
-        with patch('integrations_shopify.emails.EmailMultiAlternatives.send',
+        # Patched where the send actually happens now: the shared helper in
+        # orderpiqrApp.emails, which this module delegates to.
+        with patch('orderpiqrApp.emails.EmailMultiAlternatives.send',
                    side_effect=OSError('connection refused')):
             self.assertFalse(send_welcome_email(self.shop))
         self.shop.refresh_from_db()

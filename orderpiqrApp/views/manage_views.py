@@ -121,7 +121,13 @@ def dashboard(request):
     # Pick-flow health
     now = timezone.now()
     scan_events = ScanEvent.objects.filter(customer=customer)
-    scan_issues = scan_events.exclude(event_type='manual_override')
+    # Neither of these is a scan *issue*: an override is a picker asserting a
+    # pick, and an unscannable line is a product that never had a code to scan
+    # — counting the second would grow this number by exactly the number of
+    # hand-confirmations a barcode-less merchant's pickers make, which is the
+    # misattribution the unverified_reason split exists to end.
+    scan_issues = scan_events.exclude(
+        event_type__in=['manual_override', 'unscannable_line'])
     context['scan_issues_7d'] = scan_issues.filter(created_at__gte=now - timedelta(days=7)).count()
     context['scan_issues_24h'] = scan_issues.filter(created_at__gte=now - timedelta(hours=24)).count()
     context['manual_overrides_7d'] = scan_events.filter(
@@ -1382,6 +1388,11 @@ HEALTH_TILE_TYPES = {
     'blocking': ['picklist_rejected', 'sync_error', 'auth_bounce'],
     'scanning': ['unknown_product', 'wrong_product', 'picklist_parse_error'],
     'overrides': ['manual_override'],
+    # Its own tile rather than folded into overrides: a picker confirming an
+    # item that never had a barcode is not the same act as overriding one that
+    # did, and merging them would make a barcode-less catalogue look like an
+    # override problem — the conflation this event type was added to remove.
+    'codeless': ['unscannable_line'],
     'app': ['client_error', 'camera_error', 'app_lifecycle', 'lock_takeover'],
 }
 

@@ -72,6 +72,10 @@ class ProductPick(models.Model):
         WRONG_PRODUCT = 'wrong_product', _('Wrong product')
         OTHER = 'other', _('Other')
 
+    class UnverifiedReason(models.TextChoices):
+        OVERRIDE = 'override', _('Confirmed by hand')
+        NO_SCANNABLE_CODE = 'no_scannable_code', _('No code to scan')
+
     # `successful` is derived from `outcome` in save(); it stays a real column
     # because external API consumers still read and filter on it. The mapping's
     # load-bearing distinction: a declared short is False, but a lost row (the
@@ -117,6 +121,25 @@ class ProductPick(models.Model):
     # history we cannot vouch for would be the one error this column exists to
     # stop. Only picked rows carry it — a declared short is not a pick.
     scan_verified = models.BooleanField(_("Scan Verified"), null=True, blank=True)
+    # Why a picked row was not scan-verified, which scan_verified=False alone
+    # cannot say. The two cases call for opposite responses: 'override' means a
+    # barcode existed and a human asserted the pick anyway — a verification
+    # problem worth chasing down to a label, a scanner or a picker. Whereas
+    # 'no_scannable_code' means the merchant's own catalogue has nothing to
+    # scan (a variant imported with no SKU and no barcode, carrying a code we
+    # invented), so the picker had no alternative and nothing about their work
+    # is suspect. Blaming them for it is what made the override rate
+    # unreadable for a barcode-less store.
+    #
+    # Classified on the server from the product, never from what the client
+    # claims: 'no_scannable_code' is an assertion about our own data, and a
+    # metric a phone can set is not a metric. Empty means not applicable (the
+    # row was scanned) or unknown — the 29k rows marked unverified before this
+    # column existed keep it empty rather than being guessed into 'override',
+    # for the same reason scan_verified stays NULL for them.
+    unverified_reason = models.CharField(_("Unverified Reason"), max_length=32,
+                                         choices=UnverifiedReason.choices,
+                                         blank=True, default='')
 
     class Meta:
         verbose_name = _("Product Pick")

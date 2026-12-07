@@ -103,6 +103,23 @@
         <div class="stat-card-value">{{ tiles.overrides }}</div>
         <div class="stat-card-change">{% trans "confirmed by hand, not scanned" %}</div>
     </a>
+    {# Green when there are none, but never orange: a picker confirming an item
+       that has no barcode is doing the only thing available to them. The number
+       is a fact about the catalogue, so it is worth seeing without being
+       dressed up as a fault. #}
+    <a class="stat-card" href="?preset={{ preset }}&amp;tile=codeless">
+        <div class="stat-card-header">
+            <span class="stat-card-title">{% trans "No code to scan" %}</span>
+            <div class="stat-card-icon {% if tiles.codeless %}blue{% else %}green{% endif %}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 5v14M7 5v14M11 5v14M15 5v9M19 5v14"/>
+                    <line x1="2" y1="21" x2="22" y2="3"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-card-value">{{ tiles.codeless }}</div>
+        <div class="stat-card-change">{% trans "products with no barcode to scan" %}</div>
+    </a>
 </div>
 
 <!-- Did the work actually get recorded? Lines left pending on a list the app
@@ -131,10 +148,30 @@
                 <div class="live-value">{{ outcomes.lines_abandoned }}</div>
                 <div class="live-label">{% trans "lines on abandoned lists" %}</div>
             </div>
-            <div class="live-item {% if outcomes.lines_unverified %}live-warn{% endif %}">
-                <div class="live-value">{{ outcomes.lines_unverified }}</div>
-                <div class="live-label">{% trans "confirmed without a scan" %} ({{ outcomes.lines_unverified_pct }}%)</div>
+            {# Split in two on purpose. A line asserted over a barcode that
+               existed is worth chasing; a line whose product has no scannable
+               code at all could not have been scanned by anyone, so flagging it
+               amber made a barcode-less catalogue look like a crisis. The
+               percentage below counts only lines that could have been scanned. #}
+            <div class="live-item {% if outcomes.lines_override %}live-warn{% endif %}"
+                 title="{% trans "Out of the picked lines that had a code to scan. Lines with no scannable code are counted separately." as msg_override_basis %}{{ msg_override_basis }}">
+                <div class="live-value">{{ outcomes.lines_override }}</div>
+                <div class="live-label">{% trans "confirmed without a scan" %} ({{ outcomes.lines_override_pct }}%)</div>
             </div>
+            <div class="live-item">
+                <div class="live-value">{{ outcomes.lines_no_scannable_code }}</div>
+                <div class="live-label">{% trans "no barcode to scan" %}</div>
+            </div>
+            {# Only while such rows are still in the window: picks recorded
+               before the reason was tracked belong to neither tile above, and
+               dropping them silently would under-report any window spanning
+               the deploy. #}
+            {% if outcomes.lines_unverified_unattributed %}
+            <div class="live-item">
+                <div class="live-value">{{ outcomes.lines_unverified_unattributed }}</div>
+                <div class="live-label">{% trans "unscanned, reason not recorded" %}</div>
+            </div>
+            {% endif %}
             <div class="live-item {% if outcomes.lines_short %}live-warn{% endif %}">
                 <div class="live-value">{{ outcomes.lines_short }}</div>
                 <div class="live-label">{% trans "lines short" %}</div>

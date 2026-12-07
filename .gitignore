@@ -8,3 +8,6 @@ __pycache__/
 db.sqlite3
 node_modules/
 nul
+
+# Agent git worktrees (created per-session, never part of the project)
+.claude/worktrees/

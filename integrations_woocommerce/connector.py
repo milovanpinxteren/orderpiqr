@@ -147,7 +147,9 @@ class WooCommerceConnector(BaseConnector):
             self._sync_variant(self._product_to_variant(payload))
 
     def _sync_variant(self, variant):
-        from integrations.services.intake import _auto_create_product, resolve_line
+        from integrations.services.intake import (
+            _auto_create_product, refresh_product_codes, resolve_line,
+        )
         if ProductLink.objects.filter(
             connection=self.connection,
             external_variant_id=variant.external_variant_id,
@@ -162,9 +164,11 @@ class WooCommerceConnector(BaseConnector):
             identifiers=variant.identifiers,
         )
         product = resolve_line(self.connection, line, self.config)
-        if (product is None
-                and self.config.get('unknown_product_policy') == 'auto_create'
-                and any(str(v).strip() for v in line.identifiers.values())):
+        if product is not None:
+            # product.updated is how a barcode typed into WooCommerce after
+            # the first sync reaches us at all.
+            refresh_product_codes(self.connection, line, self.config, product)
+        elif self.config.get('unknown_product_policy') == 'auto_create':
             _auto_create_product(self.connection, line, self.config)
 
     # --------------------------------------------------------------- catalog
@@ -205,8 +209,10 @@ class WooCommerceConnector(BaseConnector):
                 yield self._product_to_variant(product)
 
     def count_variants(self):
-        # Product count from the X-WP-Total header; variable products add
-        # their variations on top, so this is a cheap lower bound.
+        # Product count from the X-WP-Total header: one request, where counting
+        # variations exactly would mean walking the whole catalog twice on
+        # shared WP hosting. Variable products add their variations on top, so
+        # this is a floor; sync_products raises the denominator as it goes.
         return self.client().count_products()
 
     # ------------------------------------------------------------------ poll

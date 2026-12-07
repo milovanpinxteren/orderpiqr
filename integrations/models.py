@@ -229,6 +229,10 @@ class ProductLink(models.Model):
         ('metafield', 'Metafield'),
         ('variant_id', 'Variant ID'),
         ('auto_created', 'Auto-created product'),
+        # Auto-created from a variant with no SKU and no barcode: the product
+        # code was invented from the variant id, so nothing is printed with it
+        # (integrations.services.intake.code_is_placeholder).
+        ('placeholder', 'Auto-created, no scannable code'),
         ('manual', 'Manual'),
     ]
 

@@ -530,6 +530,49 @@ button:hover {
     background-color: #f7e6c4;
 }
 
+/* Lines with no barcode anyone can scan. The marker states it plainly where
+   the code would otherwise be, and the button is the only way these lines can
+   be completed, so it reads as a normal control rather than the deliberately
+   obscure triple-tap. */
+.no-barcode-marker {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 2px;
+    font-style: italic;
+}
+
+.cell-confirm {
+    width: 1%;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Same 40px minimum as the flag button: tapped with a gloved thumb, and in
+   grouped view it sits in a cell whose location spans still register a
+   triple-tap, so it must not be a target you can miss into. */
+.row-confirm-btn {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 10px;
+    margin-top: 4px;
+    border: 1px solid #b6d4c0;
+    border-radius: 8px;
+    background-color: #eef7f1;
+    color: #1d6b3f;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.row-confirm-btn:active {
+    background-color: #d9ecdf;
+}
+
+.row-confirm-btn:disabled {
+    opacity: 0.5;
+}
+
 /* Amber and muted: a recorded fact, not work still to do. */
 .short-row td {
     background-color: #fdf6e8;

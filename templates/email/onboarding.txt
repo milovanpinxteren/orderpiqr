@@ -1,0 +1,23 @@
+{% load i18n %}{% autoescape off %}{% blocktrans %}Hello,{% endblocktrans %}
+
+{% blocktrans %}Your OrderPiqr workspace for {{ company }} is ready. You can reach it any time at the address below, signing in as {{ admin_username }}.{% endblocktrans %}
+
+{{ app_url }}
+
+{% blocktrans %}One thing is worth doing before your first order arrives. Picking does not happen in the admin you just saw — it happens in the picker app, on a phone.{% endblocktrans %}
+{% if picker_username %}
+{% blocktrans %}Your warehouse staff sign in there as {{ picker_username }}. The quickest way to get someone started is a login QR they scan instead of typing a password, which you can create under Picker access:{% endblocktrans %}
+{% else %}
+{% blocktrans %}The quickest way to get someone started is a login QR they scan instead of typing a password, which you can create under Picker access:{% endblocktrans %}
+{% endif %}
+{{ picker_access_url }}
+
+{% blocktrans %}Print it and keep it inside the warehouse. Whoever is picking scans it on their phone, then scans a picklist to claim it, then scans each product as they pick it.{% endblocktrans %}
+
+{% blocktrans %}A note about your products: anything without a SKU or a barcode still imports and can still be picked, but it arrives with no code to scan, so it has to be confirmed by hand until you give it one.{% endblocktrans %}
+
+{% blocktrans %}Stuck on anything, or would you like us to walk through it with you? Just reply to this email.{% endblocktrans %}
+
+{% blocktrans %}Best regards,{% endblocktrans %}
+{% blocktrans %}The OrderPiqr Team{% endblocktrans %}
+{% endautoescape %}

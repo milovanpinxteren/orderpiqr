@@ -41,7 +41,21 @@
                                 </span>
                             </td>
                             <td>{{ row.connection.orders_synced }}</td>
-                            <td>{{ row.connection.products_linked }}</td>
+                            <td>
+                                {% blocktrans with linked=row.summary.linked known=row.summary.known trimmed %}
+                                {{ linked }} of {{ known }} seen
+                                {% endblocktrans %}
+                                {% if row.summary.placeholder or row.summary.unresolved %}
+                                <br>
+                                <a href="{% url 'manage_integration_products' row.connection.pk %}" class="needs-attention">
+                                    {% blocktrans count counter=row.summary.placeholder|add:row.summary.unresolved trimmed %}
+                                    {{ counter }} needs attention
+                                    {% plural %}
+                                    {{ counter }} need attention
+                                    {% endblocktrans %}
+                                </a>
+                                {% endif %}
+                            </td>
                             <td>
                                 {% if row.connection.last_event_at %}
                                 {{ row.connection.last_event_at|date:"d M Y H:i" }}
@@ -53,6 +67,9 @@
                                     {% trans "Manage in Shopify" %}
                                 </a>
                                 {% else %}
+                                <a href="{% url 'manage_integration_products' row.connection.pk %}" class="btn btn-sm btn-secondary">
+                                    {% trans "Products" %}
+                                </a>
                                 <a href="{% url 'manage_integration_config' row.connection.pk %}" class="btn btn-sm btn-secondary">
                                     {% trans "Settings" %}
                                 </a>
@@ -65,7 +82,7 @@
                                     {% endif %}
                                 </form>
                                 <form method="post" action="{% url 'manage_integration_disconnect' row.connection.pk %}" class="inline-form"
-                                      onsubmit="return confirm('{% trans "Disconnect this store? Orders will no longer be imported." as msg_disconnect %}{{ msg_disconnect|escapejs }}');">
+                                      onsubmit="return confirm('{% trans "Disconnect this store? Orders will no longer be imported, and any orders still waiting in the queue will be cancelled." as msg_disconnect %}{{ msg_disconnect|escapejs }}');">
                                     {% csrf_token %}
                                     <button type="submit" class="btn btn-sm btn-danger">{% trans "Disconnect" %}</button>
                                 </form>
@@ -152,6 +169,11 @@
 .integrations-container .table-wrapper { overflow-x: auto; }
 .integrations-container .inline-form { display: inline-block; }
 .integrations-container .actions-col { white-space: nowrap; }
+.integrations-container .needs-attention {
+    font-size: 0.8125rem;
+    color: #854d0e;
+    font-weight: 600;
+}
 .integrations-container .hint-text {
     margin-top: var(--spacing-lg);
     font-size: 0.875rem;

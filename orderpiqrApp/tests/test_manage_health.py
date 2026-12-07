@@ -341,6 +341,33 @@ class HealthTileTests(ManageHealthTestCase):
         self.assertEqual(tiles['blocking'], 1)                     # auth_bounce
         self.assertEqual(tiles['app'], 4)   # client + camera + lifecycle + takeover
 
+    def test_a_line_with_no_barcode_is_its_own_tile_not_an_override(self):
+        """Confirming an item that never had a barcode is not the same act as
+        overriding one that did. Merging them would make a barcode-less
+        catalogue read as an override problem."""
+        device = self.make_device()
+        self.make_event('manual_override', device=device)
+        self.make_event('unscannable_line', device=device)
+        self.make_event('unscannable_line', device=device)
+
+        tiles = self.client.get(self.url).context['tiles']
+
+        self.assertEqual(tiles['overrides'], 1)
+        self.assertEqual(tiles['codeless'], 2)
+
+    def test_hand_confirming_a_codeless_line_is_not_a_scan_issue(self):
+        """The dashboard's scan-issue counters must not grow by one for every
+        hand-confirmation a merchant with no barcodes makes."""
+        device = self.make_device()
+        self.make_event('unknown_product', device=device)
+        for _ in range(3):
+            self.make_event('unscannable_line', device=device)
+
+        context = self.client.get(reverse('manage_dashboard')).context
+
+        self.assertEqual(context['scan_issues_24h'], 1)
+        self.assertEqual(context['scan_issues_7d'], 1)
+
     def test_every_count_obeys_the_window(self):
         # The old page had a one-hour strip above a filtered body, so one screen
         # described two different periods.

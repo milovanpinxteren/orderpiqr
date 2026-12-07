@@ -5,7 +5,7 @@ import json
 import logging
 
 from django.conf import settings
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
@@ -13,8 +13,9 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from integrations.canonical import ExternalLine, ExternalOrder
+from integrations.connector_base import LIFECYCLE_TOPICS
 from integrations.models import ExternalOrderLink, ProductLink, WebhookInbox
-from integrations.services import intake
+from integrations.services import intake, mapping
 from integrations_shopify import services
 from integrations_shopify.client import ShopifyAuthError, exchange_session_token
 from integrations_shopify.models import ShopifyShop
@@ -23,12 +24,6 @@ from integrations_shopify.session_tokens import (
 )
 
 logger = logging.getLogger(__name__)
-
-# Topics that must be accepted even for an uninstalled shop: they are how the
-# install/delete lifecycle itself is driven.
-LIFECYCLE_TOPICS = frozenset({
-    'app/uninstalled', 'shop/redact', 'customers/redact', 'customers/data_request',
-})
 
 
 # --------------------------------------------------------------- webhooks --
@@ -73,12 +68,19 @@ def webhook(request):
         return HttpResponse(status=200)
 
     try:
-        WebhookInbox.objects.create(
-            connection=shop.connection,
-            topic=topic,
-            external_event_id=event_id,
-            payload=payload,
-        )
+        # Inside a savepoint, like the WooCommerce receiver: in autocommit the
+        # failed insert is its own transaction and this works either way, but
+        # without the savepoint a duplicate delivery poisons any surrounding
+        # transaction — so enabling ATOMIC_REQUESTS, or ever calling this view
+        # from inside an atomic block, would turn a routine redelivery into a
+        # 500 and make Shopify retry a webhook we had already stored.
+        with transaction.atomic():
+            WebhookInbox.objects.create(
+                connection=shop.connection,
+                topic=topic,
+                external_event_id=event_id,
+                payload=payload,
+            )
     except IntegrityError:
         pass  # duplicate delivery
 
@@ -236,14 +238,10 @@ def api_sync_products(request):
 
 def api_sync_status(request):
     """Progress of the most recent product sync job."""
-    from integrations.models import SyncJob
     shop = _authenticated_shop(request)
     if shop is None:
         return JsonResponse({'error': 'unauthorized'}, status=401)
-    job = (SyncJob.objects
-           .filter(connection=shop.connection, kind='product_sync')
-           .order_by('-created_at')
-           .first())
+    job = mapping.latest_sync_job(shop.connection)
     return JsonResponse({'job': job.as_dict() if job else None})
 
 
@@ -373,17 +371,23 @@ def api_unresolved(request):
     shop = _authenticated_shop(request)
     if shop is None:
         return JsonResponse({'error': 'unauthorized'}, status=401)
-    links = (ProductLink.objects
-             .filter(connection=shop.connection, product__isnull=True)
-             .order_by('title')[:200])
     return JsonResponse({'unresolved': [
         {
             'id': link.pk,
             'title': link.title,
             'external_variant_id': link.external_variant_id,
         }
-        for link in links
+        for link in mapping.unresolved_links(shop.connection, limit=200)
     ]})
+
+
+def _mapping_error_text(reason):
+    """MappingError reasons as this console has always worded them. The
+    literals stay inline so makemessages still finds them."""
+    return {
+        'link_not_found': _('link not found'),
+        'product_not_found': _('no product with that code'),
+    }.get(reason, _('invalid request'))
 
 
 @csrf_exempt
@@ -400,20 +404,10 @@ def api_map_product(request):
     except (json.JSONDecodeError, KeyError, ValueError):
         return JsonResponse({'error': 'invalid request'}, status=400)
 
-    from orderpiqrApp.utils.products import resolve_product
-    link = ProductLink.objects.filter(
-        connection=shop.connection, pk=link_id).first()
-    if link is None:
-        return JsonResponse({'error': _('link not found')}, status=404)
-    product = resolve_product(shop.connection.customer, product_code)
-    if product is None:
-        return JsonResponse({'error': _('no product with that code')}, status=404)
-
-    link.product = product
-    link.identifier_value = product_code
-    link.match_method = 'manual'
-    link.locked = True
-    link.save(update_fields=['product', 'identifier_value', 'match_method', 'locked', 'updated_at'])
+    try:
+        mapping.map_link_to_product(shop.connection, link_id, product_code)
+    except mapping.MappingError as exc:
+        return JsonResponse({'error': _mapping_error_text(exc.reason)}, status=404)
     return JsonResponse({'ok': True})
 
 

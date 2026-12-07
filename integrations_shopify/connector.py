@@ -357,9 +357,11 @@ class ShopifyConnector(BaseConnector):
             return True
 
         if topic == 'shop/redact':
-            # 48h+ after uninstall: delete everything for this shop.
-            logger.info("shop/redact: deleting connection %s data", self.connection.pk)
-            self.connection.delete()  # cascades shop, links, inbox, outbox
+            # 48h+ after uninstall: erase everything we hold for this shop.
+            # Not a bare connection.delete(): the tenant on this side may be a
+            # real OrderPiqr account that linked the app to itself.
+            from integrations_shopify.services import redact_shop
+            redact_shop(self.connection, inbox_row=inbox_row)
             return True
 
         if topic == 'fulfillments/create':
@@ -377,7 +379,9 @@ class ShopifyConnector(BaseConnector):
         """Refresh ProductLinks from a products/create|update webhook payload.
         Under the auto_create policy, brand-new variants become OrderPiqr
         products immediately (same behaviour as the full catalog sync)."""
-        from integrations.services.intake import _auto_create_product, resolve_line
+        from integrations.services.intake import (
+            _auto_create_product, refresh_product_codes, resolve_line,
+        )
         auto_create = self.config.get('unknown_product_policy') == 'auto_create'
         product_id = str(payload.get('id') or '')
 
@@ -427,8 +431,11 @@ class ShopifyConnector(BaseConnector):
                 location=(node.get('locationMetafield') or {}).get('value') or '',
             )
             product = resolve_line(self.connection, line, self.config)
-            if product is None and auto_create and any(
-                    str(v).strip() for v in line.identifiers.values()):
+            if product is not None:
+                # products/update is how a barcode typed into Shopify after
+                # the first sync reaches us at all.
+                refresh_product_codes(self.connection, line, self.config, product)
+            elif auto_create:
                 product = _auto_create_product(self.connection, line, self.config)
             location = (line.location or '')[:50]
             if product is not None and location and product.location != location:

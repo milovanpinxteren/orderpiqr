@@ -72,6 +72,10 @@ from orderpiqrApp.views.integration_views import (
     integration_toggle,
     integration_disconnect,
     integration_config,
+    integration_products,
+    integration_resync,
+    integration_product_map,
+    integration_sync_status,
     api_tokens,
 )
 from orderpiqrApp.views.inventory_views import (
@@ -155,6 +159,14 @@ urlpatterns = [
          name='manage_integration_disconnect'),
     path('manage/integrations/<int:connection_id>/config/', integration_config,
          name='manage_integration_config'),
+    path('manage/integrations/<int:connection_id>/products/', integration_products,
+         name='manage_integration_products'),
+    path('manage/integrations/<int:connection_id>/products/resync/', integration_resync,
+         name='manage_integration_resync'),
+    path('manage/integrations/<int:connection_id>/products/map/', integration_product_map,
+         name='manage_integration_product_map'),
+    path('manage/integrations/<int:connection_id>/products/sync-status/',
+         integration_sync_status, name='manage_integration_sync_status'),
 
     # Profile & Settings
     path('manage/profile/', profile, name='manage_profile'),

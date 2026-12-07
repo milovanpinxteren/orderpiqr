@@ -16,13 +16,15 @@ import logging
 
 from django.conf import settings
 from django.contrib.auth.tokens import default_token_generator
-from django.core.mail import EmailMultiAlternatives
-from django.template.loader import render_to_string
+# The module's tests patch the transport through this name; the message itself
+# is built by orderpiqrApp.emails.
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
+
+from orderpiqrApp.emails import send_templated_mail
 
 logger = logging.getLogger(__name__)
 
@@ -74,19 +76,10 @@ def send_welcome_email(shop, force=False):
     }
     subject = _("Your OrderPiqr workspace for %(shop)s is ready") % {
         'shop': context['shop_name']}
-    text_body = render_to_string('shopify/email/welcome.txt', context)
 
-    try:
-        message = EmailMultiAlternatives(
-            subject=subject,
-            body=text_body,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            to=[shop.shop_email],
-        )
-        message.send(fail_silently=False)
-    except Exception:
-        logger.exception("Welcome email to %s failed for shop %s",
-                         shop.shop_email, shop.shop_domain)
+    if not send_templated_mail(to=shop.shop_email, subject=subject,
+                               template='shopify/email/welcome.txt',
+                               context=context):
         return False
 
     shop.welcome_email_sent_at = timezone.now()

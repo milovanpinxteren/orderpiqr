@@ -60,6 +60,10 @@ const urlsToCache = [
     MODULE_PREFIX + 'orderpiqrApp/js/manualOverride.js',
     MODULE_PREFIX + 'orderpiqrApp/js/picklistSearch.js',
     MODULE_PREFIX + 'orderpiqrApp/js/shortPick.js',
+    // Load-bearing offline for the same reason shortPick.js is: on a catalogue
+    // with no barcodes, confirming by hand is not an escape hatch, it is the
+    // only way to pick the line at all.
+    MODULE_PREFIX + 'orderpiqrApp/js/unscannableConfirm.js',
     // Its own graph entry, not imported by camera_page — and needed most on
     // an offline reload: it is the module that tells the picker their queued
     // picks are queued rather than lost.

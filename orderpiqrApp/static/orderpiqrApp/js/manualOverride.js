@@ -30,8 +30,18 @@ document.addEventListener('click', function (event) {
     }
 });
 
-// Function to handle manual override
-function handleManualOverride(code) {
+// Confirm a line without a scan: splice it out, record it as human-asserted,
+// offer the bulk follow-up, and complete the list if that was the last one.
+//
+// Exported because a line with no scannable code needs exactly this sequence
+// (unscannableConfirm.js) and must not grow a second copy of it. The subtle
+// bug noted at the bottom of this function — the last override on a list
+// throwing instead of completing it — is the kind that gets fixed in one copy
+// and not the other. `notify` lets a caller word the confirmation honestly;
+// "Manual override" is the wrong thing to tell a picker holding an item that
+// never had a barcode. Everything the server sees is identical either way:
+// it classifies the assertion itself, so the client cannot game the metric.
+export function handleManualOverride(code, {notify} = {}) {
     const productIndex = currentPicklist.indexOf(code);
     if (productIndex !== -1) {
         currentPicklist.splice(productIndex, 1); // Remove the product from the picklist
@@ -45,7 +55,9 @@ function handleManualOverride(code) {
     // (manualOverride flag) — no separate scan event, to avoid double counting.
     onSuccessfulPick(code, {manualOverride: true});
     // Show notification for the manual override
-    if (product) {
+    if (notify) {
+        notify(product, code);
+    } else if (product) {
         // showNotification(`Manual override: ${product.description} confirmed`);
         showNotification(gettext("Manual override: %(product)s confirmed").replace("%(product)s", product.description));
     } else {

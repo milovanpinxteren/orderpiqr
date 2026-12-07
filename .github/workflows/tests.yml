@@ -1,0 +1,73 @@
+name: tests
+
+# Until this existed, "the suite passes" was a statement about one laptop. A
+# fresh checkout could not run it at all: 149 tests error with "Missing
+# staticfiles manifest entry" because staticfiles/ is a build artifact that is
+# not in the repo, and the database credentials live in an untracked .env.
+#
+# The fix is deliberately NOT to relax the test environment. Production serves
+# through WhiteNoise's CompressedManifestStaticFilesStorage, and a stale
+# manifest has already cost us an incident (every camera_page override silently
+# lost for two days). Tests should keep running against that storage — so CI
+# runs collectstatic first, exactly as the release does.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: orderpiqr_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      # The test runner creates and drops test_orderpiqr_db itself; the
+      # postgres superuser has the CREATEDB right it needs.
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/orderpiqr_db
+      # Keeps settings.py on its development SECRET_KEY fallback instead of
+      # demanding one from the environment.
+      DEBUG: 'True'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        # requirements.txt is UTF-16 with a BOM (written on Windows); pip
+        # decodes it from the BOM, so leave the encoding alone.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Collect static files
+        # Required, not cosmetic: without the manifest, every view that renders
+        # a {% static %} tag raises and ~149 tests error out.
+        run: python manage.py collectstatic --noinput
+
+      - name: Check for missing migrations
+        # A model edited without a migration passes the suite locally and then
+        # breaks the release; the deploy is where we would otherwise find out.
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run tests
+        run: python manage.py test --verbosity 2

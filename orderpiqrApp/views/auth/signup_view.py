@@ -7,6 +7,9 @@ from django.contrib.auth.models import Group
 
 from orderpiqrApp.forms.accounts.signup_form import CompanySignupForm
 from orderpiqrApp.models import Customer, UserProfile  # adjust to your actual paths
+from orderpiqrApp.onboarding import (
+    apply_new_customer_defaults, send_onboarding_email,
+)
 from django.utils.translation import gettext as _
 import logging
 from django.db import IntegrityError, DataError, transaction
@@ -55,6 +58,17 @@ def signup(request):
                     picker_user.groups.add(picker_group)
                     UserProfile.objects.create(user=admin_user, customer=customer)
                     UserProfile.objects.create(user=picker_user, customer=customer)
+                    # Part of creating the company, not an afterthought: the
+                    # global defaults are tuned for an established warehouse
+                    # and leave a new one unable to open an order it cannot
+                    # scan. See orderpiqrApp.onboarding.
+                    apply_new_customer_defaults(customer)
+
+                # Outside the transaction: the account exists either way, and a
+                # mail server is not something a signup should wait inside a
+                # transaction for.
+                send_onboarding_email(customer, admin_user, picker_user,
+                                      language=getattr(request, 'LANGUAGE_CODE', None))
 
                 messages.success(request, _("Your company and users were created. Welcome! "
                                             "Start by adding your products, then create orders and manage your queue.")

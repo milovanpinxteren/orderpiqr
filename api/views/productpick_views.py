@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.utils.translation import gettext as _
 from api.serializers import ProductPickSerializer, ProductPickUpdateSerializer
+from integrations.services.intake import code_is_placeholder
 from orderpiqrApp.models import ProductPick
 from rest_framework import filters
 from django.db.models import Avg, Count
@@ -145,11 +146,20 @@ class ProductPickViewSet(viewsets.ModelViewSet):
         pick.outcome = ProductPick.Outcome.PICKED
         pick.short_reason = ''
         # Someone asserting a pick through the API is, by definition, not a
-        # barcode scan — the same category as a triple-tap override.
+        # barcode scan — the same category as a triple-tap override. Which
+        # *kind* of assertion is decided here from the product, never from the
+        # caller: a product carrying only a code OrderPiqr invented could not
+        # have been scanned by anybody, and counting that against the override
+        # rate would blame a picker for the merchant's missing barcodes.
         pick.scan_verified = False
+        pick.unverified_reason = (
+            ProductPick.UnverifiedReason.NO_SCANNABLE_CODE
+            if code_is_placeholder(pick.product)
+            else ProductPick.UnverifiedReason.OVERRIDE
+        )
         pick.notes = request.data.get('notes', pick.notes)
         pick.save(update_fields=['outcome', 'successful', 'short_reason', 'notes',
-                                 'scan_verified'])
+                                 'scan_verified', 'unverified_reason'])
 
         return Response({
             'status': 'ok',
