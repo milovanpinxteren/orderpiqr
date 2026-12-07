@@ -78,6 +78,10 @@ EMAIL_USE_SSL = env.bool('EMAIL_USE_SSL', default=True)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='noreply@orderpiqr.nl')
+# Where a merchant's reply has to land. Transactional mail is sent from a
+# noreply address, and the onboarding mail invites a reply — without a
+# Reply-To that invitation goes nowhere. Same address the error pages give.
+SUPPORT_EMAIL = env('SUPPORT_EMAIL', default='support@orderpiqr.nl')
 
 # Application definition
 

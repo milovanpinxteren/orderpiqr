@@ -1,0 +1,306 @@
+{% extends "manage/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Product linking" %}{% endblock %}
+{% block page_title %}{% trans "Product linking" %}{% endblock %}
+{% block page_subtitle %}<p class="page-subtitle">{{ connection.name|default:connection.get_platform_display }}</p>{% endblock %}
+
+{% block header_actions %}
+<form method="post" action="{% url 'manage_integration_resync' connection.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">{% trans "Re-sync catalogue" %}</button>
+</form>
+{% endblock %}
+
+{% block content %}
+<div class="linking-container" data-status-url="{% url 'manage_integration_sync_status' connection.pk %}">
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <span class="stat-value">{{ summary.scannable }}</span>
+            <span class="stat-label">{% trans "Scannable" %}</span>
+            <span class="stat-help">{% trans "Linked to a product with a code on its label" %}</span>
+        </div>
+        <div class="stat-card {% if summary.placeholder %}stat-warn{% endif %}">
+            <span class="stat-value">{{ summary.placeholder }}</span>
+            <span class="stat-label">{% trans "Need a code" %}</span>
+            <span class="stat-help">{% trans "Pickable, but no barcode anyone can scan" %}</span>
+        </div>
+        <div class="stat-card {% if summary.unresolved %}stat-warn{% endif %}">
+            <span class="stat-value">{{ summary.unresolved }}</span>
+            <span class="stat-label">{% trans "Not linked" %}</span>
+            <span class="stat-help">{% trans "No product in your catalogue matched" %}</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ summary.known }}</span>
+            <span class="stat-label">{% trans "Variants seen" %}</span>
+            <span class="stat-help">{% trans "Variants this store has sent us so far" %}</span>
+        </div>
+    </div>
+
+    <div class="card sync-card" id="sync-card" {% if not job %}hidden{% endif %}>
+        <div class="card-body">
+            <div class="sync-head">
+                <strong>{% trans "Catalogue sync" %}</strong>
+                <span class="sync-status" id="sync-status">{% if job %}{{ job.status }}{% endif %}</span>
+            </div>
+            <div class="sync-bar"><div class="sync-fill" id="sync-fill"
+                 style="width: {% if job.percent %}{{ job.percent }}{% else %}0{% endif %}%"></div></div>
+            <p class="sync-counts" id="sync-counts">
+                {% if job %}
+                {% blocktrans with processed=job.processed total=job.total|default:"?" trimmed %}
+                {{ processed }} of about {{ total }} variants processed
+                {% endblocktrans %}
+                {% endif %}
+            </p>
+            <p class="hint-text">
+                {% trans "The total is an estimate while the sync runs — a webshop can report how many products it has, but not how many variations are inside them." %}
+            </p>
+        </div>
+    </div>
+
+    <!-- Products carrying a code we invented -->
+    <div class="card mt-lg">
+        <div class="card-header">
+            <h3>{% trans "Products that need a code" %}</h3>
+        </div>
+        <div class="card-body">
+            <p class="section-intro">
+                {% trans "These variants had no barcode and no SKU in your webshop, so we gave them a temporary code to keep their orders pickable. A picker cannot scan them until you enter the code printed on the product — or add the barcode in your webshop and re-sync." %}
+            </p>
+        </div>
+        {% if needs_code.object_list %}
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Product" %}</th>
+                            <th>{% trans "Variant in your shop" %}</th>
+                            <th>{% trans "Temporary code" %}</th>
+                            <th>{% trans "Code on the label" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for link in needs_code %}
+                        <tr>
+                            <td><strong>{{ link.title|default:link.product.description }}</strong></td>
+                            <td class="mono">{{ link.external_variant_id }}</td>
+                            <td class="mono muted">{{ link.product.code }}</td>
+                            <td>
+                                <form method="post" action="{% url 'manage_integration_product_map' connection.pk %}" class="row-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="assign_code">
+                                    <input type="hidden" name="link_id" value="{{ link.pk }}">
+                                    <input type="hidden" name="needs_code_page" value="{{ needs_code.number }}">
+                                    <input type="hidden" name="unresolved_page" value="{{ unresolved.number }}">
+                                    <input type="text" name="code" class="form-control"
+                                           placeholder="{% trans "e.g. 8712345678906" %}"
+                                           autocomplete="off" inputmode="text">
+                                    <button type="submit" class="btn btn-sm btn-primary">{% trans "Save" %}</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% if needs_code.paginator.num_pages > 1 %}
+        <div class="card-body">
+            <div class="pagination">
+                {% if needs_code.has_previous %}
+                <a href="?needs_code_page={{ needs_code.previous_page_number }}&unresolved_page={{ unresolved.number }}" class="pagination-btn">&lsaquo;</a>
+                {% endif %}
+                <span class="pagination-info">
+                    {% blocktrans with num=needs_code.number total=needs_code.paginator.num_pages trimmed %}Page {{ num }} of {{ total }}{% endblocktrans %}
+                </span>
+                {% if needs_code.has_next %}
+                <a href="?needs_code_page={{ needs_code.next_page_number }}&unresolved_page={{ unresolved.number }}" class="pagination-btn">&rsaquo;</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="card-body">
+            <p class="all-clear">{% trans "Every linked product has a code a picker can scan." %}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Variants that matched nothing -->
+    {% if unresolved.object_list %}
+    <div class="card mt-lg">
+        <div class="card-header">
+            <h3>{% trans "Variants that did not link" %}</h3>
+        </div>
+        <div class="card-body">
+            <p class="section-intro">
+                {% trans "Nothing in your catalogue matched these variants. Enter the code of the product they belong to, and we will remember the link." %}
+            </p>
+        </div>
+        <div class="card-body no-padding">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Variant" %}</th>
+                            <th>{% trans "Variant in your shop" %}</th>
+                            <th>{% trans "Link to product code" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for link in unresolved %}
+                        <tr>
+                            <td><strong>{{ link.title|default:link.external_variant_id }}</strong></td>
+                            <td class="mono">{{ link.external_variant_id }}</td>
+                            <td>
+                                <form method="post" action="{% url 'manage_integration_product_map' connection.pk %}" class="row-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="map_product">
+                                    <input type="hidden" name="link_id" value="{{ link.pk }}">
+                                    <input type="hidden" name="needs_code_page" value="{{ needs_code.number }}">
+                                    <input type="hidden" name="unresolved_page" value="{{ unresolved.number }}">
+                                    <input type="text" name="product_code" class="form-control"
+                                           placeholder="{% trans "Existing product code" %}" autocomplete="off">
+                                    <button type="submit" class="btn btn-sm btn-secondary">{% trans "Link" %}</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% if unresolved.paginator.num_pages > 1 %}
+        <div class="card-body">
+            <div class="pagination">
+                {% if unresolved.has_previous %}
+                <a href="?unresolved_page={{ unresolved.previous_page_number }}&needs_code_page={{ needs_code.number }}" class="pagination-btn">&lsaquo;</a>
+                {% endif %}
+                <span class="pagination-info">
+                    {% blocktrans with num=unresolved.number total=unresolved.paginator.num_pages trimmed %}Page {{ num }} of {{ total }}{% endblocktrans %}
+                </span>
+                {% if unresolved.has_next %}
+                <a href="?unresolved_page={{ unresolved.next_page_number }}&needs_code_page={{ needs_code.number }}" class="pagination-btn">&rsaquo;</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="back-link">
+        <a href="{% url 'manage_integrations' %}" class="btn btn-secondary">{% trans "Back to integrations" %}</a>
+    </div>
+</div>
+
+<style>
+.linking-container .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: var(--spacing-md);
+}
+.linking-container .stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--spacing-md);
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+}
+.linking-container .stat-card.stat-warn { border-color: #fcd34d; background: #fffbeb; }
+.linking-container .stat-value { font-size: 1.75rem; font-weight: 700; line-height: 1.1; }
+.linking-container .stat-label { font-weight: 600; font-size: 0.875rem; }
+.linking-container .stat-help { font-size: 0.75rem; color: var(--text-secondary); }
+.linking-container .sync-card { margin-top: var(--spacing-lg); }
+.linking-container .sync-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--spacing-sm);
+}
+.linking-container .sync-status { font-size: 0.8125rem; color: var(--text-secondary); }
+.linking-container .sync-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--gray-100);
+    overflow: hidden;
+}
+.linking-container .sync-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width var(--transition-fast);
+}
+.linking-container .sync-counts { margin: var(--spacing-sm) 0 0; font-size: 0.875rem; }
+.linking-container .no-padding { padding: 0; }
+.linking-container .table-wrapper { overflow-x: auto; }
+.linking-container .section-intro,
+.linking-container .hint-text {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+.linking-container .hint-text { margin-top: var(--spacing-sm); font-size: 0.8125rem; }
+.linking-container .all-clear { margin: 0; font-size: 0.9375rem; }
+.linking-container .row-form { display: flex; gap: var(--spacing-sm); }
+.linking-container .row-form .form-control { min-width: 180px; }
+.linking-container .mono { font-family: var(--font-mono, monospace); font-size: 0.8125rem; }
+.linking-container .muted { color: var(--text-secondary); }
+.linking-container .mt-lg { margin-top: var(--spacing-lg); }
+.linking-container .back-link { margin-top: var(--spacing-lg); }
+.linking-container .pagination { display: flex; align-items: center; gap: var(--spacing-sm); }
+</style>
+
+<script>
+// Follow a running sync without reloading: the counts and the bar move, and
+// the page reloads once so the lists reflect what the sync just linked.
+const container = document.querySelector('.linking-container');
+const card = document.getElementById('sync-card');
+const statusUrl = container?.dataset.statusUrl;
+const fill = document.getElementById('sync-fill');
+const statusLabel = document.getElementById('sync-status');
+const counts = document.getElementById('sync-counts');
+
+async function poll() {
+    if (!statusUrl) return;
+    let job = null;
+    try {
+        const response = await fetch(statusUrl, {headers: {'Accept': 'application/json'}});
+        if (!response.ok) return;
+        job = (await response.json()).job;
+    } catch (error) {
+        return;  // offline or mid-deploy; the next tick tries again
+    }
+    if (!job) return;
+
+    card.hidden = false;
+    statusLabel.textContent = job.status;
+    fill.style.width = `${job.percent ?? 0}%`;
+    counts.textContent = job.total
+        ? `${job.processed} / ~${job.total}`
+        : `${job.processed}`;
+
+    if (job.status === 'pending' || job.status === 'running') {
+        setTimeout(poll, 3000);
+    } else if (sessionStorage.getItem('syncWasRunning') === job.id.toString()) {
+        sessionStorage.removeItem('syncWasRunning');
+        window.location.reload();
+    }
+}
+
+if (statusUrl) {
+    fetch(statusUrl, {headers: {'Accept': 'application/json'}})
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+            const job = data?.job;
+            if (job && (job.status === 'pending' || job.status === 'running')) {
+                sessionStorage.setItem('syncWasRunning', job.id.toString());
+                poll();
+            }
+        })
+        .catch(() => {});
+}
+</script>
+{% endblock %}
