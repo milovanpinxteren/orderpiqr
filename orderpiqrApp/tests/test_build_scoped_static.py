@@ -14,7 +14,9 @@ the prefix tag, the page's tags, and the service worker's pre-cache list.
 """
 import posixpath
 import re
+from pathlib import Path
 
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 
@@ -103,6 +105,18 @@ class ModuleGraphCoherenceTests(TestCase):
     def service_worker_body(self):
         return self.client.get('/serviceWorker.js').content.decode('utf-8')
 
+    def tagged_entry_points(self):
+        """Every module index.html loads with a build-scoped <script> tag.
+
+        Read from the template source rather than a rendered page: / redirects
+        anyone without a device, so there would be nothing to parse.
+        """
+        source = (Path(settings.BASE_DIR) / 'templates' / 'index.html').read_text(
+            encoding='utf-8')
+        return re.findall(
+            r'build_static_prefix\s*%\}(orderpiqrApp/js/[\w./-]+\.js)"\s+type="module"',
+            source)
+
     def test_service_worker_precaches_the_graph_build_scoped(self):
         body = self.service_worker_body()
         self.assertIn("MODULE_PREFIX = '/static/b/%s/'" % get_build_id(), body)
@@ -134,8 +148,15 @@ class ModuleGraphCoherenceTests(TestCase):
         imports means adding a module to the graph can't silently skip either.
         """
         body = self.service_worker_body()
-        entry_points = ['orderpiqrApp/js/camera_page.js',
-                        'orderpiqrApp/js/syncBadge.js']
+        # Entry points come from the page, not from a list kept here. A
+        # hand-kept pair ('camera_page.js', 'syncBadge.js') is what let
+        # unscannableConfirm.js be added as a third tag and go unnoticed: no
+        # module in camera_page's graph imports it, so the walk never reached
+        # it and never noticed it was missing from the pre-cache.
+        entry_points = self.tagged_entry_points()
+        self.assertIn('orderpiqrApp/js/camera_page.js', entry_points)
+        self.assertGreaterEqual(len(entry_points), 10,
+                                'did the module tags in index.html change shape?')
         seen, queue = set(), list(entry_points)
         while queue:
             module = queue.pop()

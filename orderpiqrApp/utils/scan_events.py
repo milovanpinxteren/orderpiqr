@@ -4,11 +4,14 @@ Health logging must NEVER break or slow down picking: every failure in here is
 swallowed, and near-duplicate events (double-fired scanners, retrying clients)
 are deduped server-side.
 """
+import logging
 from datetime import timedelta
 
 from django.utils import timezone
 
 from orderpiqrApp.models import ScanEvent
+
+logger = logging.getLogger(__name__)
 
 # Identical events inside this window are considered duplicates and skipped.
 DEDUPE_WINDOW = timedelta(seconds=5)
@@ -35,7 +38,12 @@ def line_had_no_scannable_code(product):
         return code_is_placeholder(product)
     except Exception:
         # Same contract as log_scan_event: classification is never worth
-        # failing a pick over.
+        # failing a pick over. But it is logged, unlike a lost health event:
+        # if this ever starts throwing it throws for every pick, and the whole
+        # override rate would quietly become fiction while looking healthy.
+        logger.exception(
+            "Could not classify product %s as scannable; recording the "
+            "assertion as an override", getattr(product, 'pk', product))
         return False
 
 
@@ -96,7 +104,10 @@ def log_scan_event(customer, device, event_type, scanned_code='', picklist_code=
             client_ts=client_ts,
         )
     except Exception:
-        # Never let health logging take down the pick flow.
+        # Never let health logging take down the pick flow — but say so, or a
+        # health page that has stopped being written to looks like a quiet
+        # warehouse.
+        logger.exception("Could not record %s scan event", event_type)
         return None
 
 
@@ -143,4 +154,7 @@ def log_auth_bounce(request, reason=None, message=''):
                                 else 'No session — picker sent back to login'),
         )
     except Exception:
+        # An auth bounce that cannot be recorded is the worst one to lose: this
+        # event exists because "the app kicked me out" left no trace at all.
+        logger.exception("Could not record auth bounce")
         return None
