@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 12:03+0100\n"
+"POT-Creation-Date: 2026-12-07 11:54+0100\n"
 "PO-Revision-Date: 2026-09-23 11:00+0200\n"
 "Last-Translator: Milo van Pinxteren <milo@example.com>\n"
 "Language-Team: Ukrainian <uk@li.org>\n"
@@ -55,7 +55,7 @@ msgstr ""
 "відв’яжіть користувача."
 
 #: .\api\views\device_views.py:166
-#: .\orderpiqrApp\views\scan_picklist_view.py:651
+#: .\orderpiqrApp\views\scan_picklist_view.py:660
 msgid "Device not found"
 msgstr "Пристрій не знайдено"
 
@@ -99,7 +99,7 @@ msgstr "Керування запасами не увімкнено"
 #: .\orderpiqrApp\views\inventory_views.py:133
 #: .\orderpiqrApp\views\inventory_views.py:194
 #: .\orderpiqrApp\views\scan_picklist_view.py:536
-#: .\orderpiqrApp\views\scan_picklist_view.py:703
+#: .\orderpiqrApp\views\scan_picklist_view.py:712
 #: .\templates\inventory\picker.html:172
 msgid "Product not found"
 msgstr "Товар не знайдено"
@@ -296,19 +296,19 @@ msgstr "Завдання синхронізації"
 msgid "Sync jobs"
 msgstr "Завдання синхронізації"
 
-#: .\integrations\models.py:249
+#: .\integrations\models.py:253
 msgid "Product link"
 msgstr "Зв’язок товару"
 
-#: .\integrations\models.py:250
+#: .\integrations\models.py:254
 msgid "Product links"
 msgstr "Зв’язки товарів"
 
-#: .\integrations\models.py:275
+#: .\integrations\models.py:279
 msgid "External order link"
 msgstr "Зовнішній зв’язок замовлення"
 
-#: .\integrations\models.py:276
+#: .\integrations\models.py:280
 msgid "External order links"
 msgstr "Зовнішні зв’язки замовлень"
 
@@ -316,7 +316,7 @@ msgstr "Зовнішні зв’язки замовлень"
 msgid "Shopify integration"
 msgstr "Інтеграція Shopify"
 
-#: .\integrations_shopify\emails.py:69
+#: .\integrations_shopify\emails.py:77
 #, python-format
 msgid "Your OrderPiqr workspace for %(shop)s is ready"
 msgstr "Ваш робочий простір OrderPiqr для %(shop)s готовий"
@@ -329,39 +329,44 @@ msgstr "Магазин Shopify"
 msgid "Shopify shops"
 msgstr "Магазини Shopify"
 
-#: .\integrations_shopify\views.py:282 .\integrations_shopify\views.py:329
+#: .\integrations_shopify\views.py:280 .\integrations_shopify\views.py:327
 msgid "Could not load orders from Shopify"
 msgstr "Не вдалося завантажити замовлення з Shopify"
 
-#: .\integrations_shopify\views.py:321
+#: .\integrations_shopify\views.py:319
 msgid "no orders selected"
 msgstr "не вибрано жодного замовлення"
 
-#: .\integrations_shopify\views.py:407
+#: .\integrations_shopify\views.py:388
 msgid "link not found"
 msgstr "зв’язок не знайдено"
 
-#: .\integrations_shopify\views.py:410
+#: .\integrations_shopify\views.py:389
 msgid "no product with that code"
 msgstr "немає товару з таким кодом"
 
-#: .\integrations_shopify\views.py:439
+#: .\integrations_shopify\views.py:390
+#| msgid "Invalid request"
+msgid "invalid request"
+msgstr "неприпустимий запит"
+
+#: .\integrations_shopify\views.py:433
 msgid "Invalid username or password"
 msgstr "Неправильне ім’я користувача або пароль"
 
-#: .\integrations_shopify\views.py:442
+#: .\integrations_shopify\views.py:436
 msgid "This account is not a company admin"
 msgstr "Цей обліковий запис не є адміністратором компанії"
 
-#: .\integrations_shopify\views.py:445
+#: .\integrations_shopify\views.py:439
 msgid "Account has no company"
 msgstr "Обліковий запис не належить жодній компанії"
 
-#: .\integrations_shopify\views.py:474 .\integrations_shopify\views.py:510
+#: .\integrations_shopify\views.py:468 .\integrations_shopify\views.py:504
 msgid "password too short (min 8 characters)"
 msgstr "пароль надто короткий (мін. 8 символів)"
 
-#: .\integrations_shopify\views.py:501
+#: .\integrations_shopify\views.py:495
 msgid ""
 "This store is linked to an existing OrderPiqr account. Use the password "
 "reset on orderpiqr.nl."
@@ -369,7 +374,7 @@ msgstr ""
 "Цей магазин пов'язаний з наявним акаунтом OrderPiqr. Скористайтеся "
 "відновленням пароля на orderpiqr.nl."
 
-#: .\integrations_shopify\views.py:514
+#: .\integrations_shopify\views.py:508
 msgid "This workspace has no admin account"
 msgstr "Цей робочий простір не має акаунта адміністратора"
 
@@ -429,16 +434,15 @@ msgstr ""
 "Магазин прийняв дані для входу, але зареєструвати вебхуки не вдалося. "
 "Переконайтеся, що ключ REST API має права на читання та запис (Read/Write)."
 
-#: .\integrations_woocommerce\views.py:255
+#: .\integrations_woocommerce\views.py:259
 msgid "Invalid plugin token."
 msgstr "Недійсний токен плагіна."
 
-#: .\integrations_woocommerce\views.py:277
+#: .\integrations_woocommerce\views.py:281
 msgid "Invalid connection or plugin token."
 msgstr "Недійсне підключення або токен плагіна."
 
 #: .\orderpiqrApp\admin\customer_admin.py:113
-#| msgid "User"
 msgid "Users"
 msgstr "Користувачі"
 
@@ -454,33 +458,29 @@ msgstr "Пристрої"
 #: .\orderpiqrApp\admin\customer_admin.py:132
 #: .\orderpiqrApp\models\products.py:23 .\templates\manage\base.html:70
 #: .\templates\manage\dashboard.html:14
+#: .\templates\manage\integrations\list.html:71
 #: .\templates\manage\products\list.html:4
 #: .\templates\manage\products\list.html:5
 msgid "Products"
 msgstr "Товари"
 
 #: .\orderpiqrApp\admin\customer_admin.py:137
-#| msgid "Orders Today"
 msgid "Orders (30d)"
 msgstr "Замовлення (30 д)"
 
 #: .\orderpiqrApp\admin\customer_admin.py:142
-#| msgid "Picklist %(code)s"
 msgid "Picklists (30d)"
 msgstr "Листи комплектації (30 д)"
 
 #: .\orderpiqrApp\admin\customer_admin.py:148
-#| msgid "lines picked"
 msgid "Lines picked (30d)"
 msgstr "Скомплектовані рядки (30 д)"
 
 #: .\orderpiqrApp\admin\customer_admin.py:154
-#| msgid "Errors"
 msgid "Errors (30d)"
 msgstr "Помилки (30 д)"
 
 #: .\orderpiqrApp\admin\customer_admin.py:165
-#| msgid "Last Login"
 msgid "Last pick"
 msgstr "Остання комплектація"
 
@@ -514,6 +514,7 @@ msgstr "Повідомлення"
 #: .\orderpiqrApp\models\inventory.py:32 .\orderpiqrApp\models\orders.py:64
 #: .\orderpiqrApp\models\picklists.py:87 .\orderpiqrApp\models\products.py:22
 #: .\orderpiqrApp\models\products.py:57 .\templates\index.html:246
+#: .\templates\manage\integrations\products.html:78
 #: .\templates\manage\inventory\add_correction.html:15
 #: .\templates\manage\inventory\logs.html:77
 #: .\templates\manage\orders\form.html:60
@@ -630,7 +631,6 @@ msgstr[3] "З черги вилучено %(count)s замовлень."
 
 #: .\orderpiqrApp\admin\order_admin.py:119
 #: .\orderpiqrApp\admin\picklist_admin.py:46
-#| msgid "Order Lines"
 msgid "Lines"
 msgstr "Рядки"
 
@@ -1284,7 +1284,6 @@ msgid "Client Pick Id"
 msgstr "ID комплектації (пристрій)"
 
 #: .\orderpiqrApp\models\picklists.py:119
-#| msgid "Scanner"
 msgid "Scan Verified"
 msgstr "Сканування підтверджено"
 
@@ -1563,6 +1562,11 @@ msgstr "Подія сканування"
 msgid "Scan Events"
 msgstr "Події сканування"
 
+#: .\orderpiqrApp\onboarding.py:105
+#, python-format
+msgid "OrderPiqr is ready for %(company)s"
+msgstr "OrderPiqr готовий для %(company)s"
+
 #: .\orderpiqrApp\utils\csv_import.py:53
 msgid "The file is larger than 5MB. Please split it into smaller files."
 msgstr "Файл більший за 5 МБ. Розділіть його на менші файли."
@@ -1824,7 +1828,7 @@ msgstr ""
 msgid "Company default"
 msgstr "За замовчуванням для компанії"
 
-#: .\orderpiqrApp\views\auth\signup_view.py:59
+#: .\orderpiqrApp\views\auth\signup_view.py:73
 msgid ""
 "Your company and users were created. Welcome! Start by adding your products,"
 " then create orders and manage your queue."
@@ -1832,12 +1836,12 @@ msgstr ""
 "Вашу компанію та користувачів створено. Вітаємо! Почніть із додавання "
 "товарів, потім створіть замовлення та керуйте чергою."
 
-#: .\orderpiqrApp\views\auth\signup_view.py:66
+#: .\orderpiqrApp\views\auth\signup_view.py:80
 msgid ""
 "That username or email is already in use. Please choose a different one."
 msgstr "Це ім’я користувача або email уже використовується. Виберіть інше."
 
-#: .\orderpiqrApp\views\auth\signup_view.py:70
+#: .\orderpiqrApp\views\auth\signup_view.py:84
 msgid ""
 "Some of the submitted data is invalid or too long. Please review and try "
 "again."
@@ -1845,11 +1849,11 @@ msgstr ""
 "Частина надісланих даних недійсна або задовга. Перевірте та спробуйте ще "
 "раз."
 
-#: .\orderpiqrApp\views\auth\signup_view.py:78
+#: .\orderpiqrApp\views\auth\signup_view.py:92
 msgid "Please correct the highlighted errors and try again."
 msgstr "Виправте виділені помилки та спробуйте ще раз."
 
-#: .\orderpiqrApp\views\auth\signup_view.py:83
+#: .\orderpiqrApp\views\auth\signup_view.py:97
 msgid ""
 "Some of the submitted information is missing or invalid. Please check and "
 "try again."
@@ -1857,40 +1861,102 @@ msgstr ""
 "Частина наданої інформації відсутня або недійсна. Перевірте та спробуйте ще "
 "раз."
 
-#: .\orderpiqrApp\views\auth\signup_view.py:86
+#: .\orderpiqrApp\views\auth\signup_view.py:100
 msgid "We’re experiencing technical issues. Please try again shortly."
 msgstr "У нас технічні неполадки. Спробуйте ще раз трохи згодом."
 
-#: .\orderpiqrApp\views\integration_views.py:32
-#: .\orderpiqrApp\views\integration_views.py:71
-#: .\orderpiqrApp\views\integration_views.py:159
+#: .\orderpiqrApp\views\integration_views.py:39
+#: .\orderpiqrApp\views\integration_views.py:78
+#: .\orderpiqrApp\views\integration_views.py:304
 #: .\orderpiqrApp\views\manage_views.py:79
 msgid "No customer profile found for your account."
 msgstr "Для вашого облікового запису не знайдено профілю клієнта."
 
-#: .\orderpiqrApp\views\integration_views.py:87
+#: .\orderpiqrApp\views\integration_views.py:94
 msgid "Integration paused. Incoming orders are on hold until you resume it."
 msgstr ""
 "Інтеграцію призупинено. Вхідні замовлення очікують, доки ви її не відновите."
 
-#: .\orderpiqrApp\views\integration_views.py:91
+#: .\orderpiqrApp\views\integration_views.py:98
 msgid "Integration resumed."
 msgstr "Інтеграцію відновлено."
 
-#: .\orderpiqrApp\views\integration_views.py:109
+#: .\orderpiqrApp\views\integration_views.py:126
+#, python-format
+msgid ""
+"Integration disconnected. %(count)s order waiting in the queue was "
+"cancelled."
+msgid_plural ""
+"Integration disconnected. %(count)s orders waiting in the queue were "
+"cancelled."
+msgstr[0] ""
+"Інтеграцію відключено. %(count)s замовлення, що очікувало в черзі, "
+"скасовано."
+msgstr[1] ""
+"Інтеграцію відключено. %(count)s замовлення, що очікували в черзі, "
+"скасовано."
+msgstr[2] ""
+"Інтеграцію відключено. %(count)s замовлень, що очікували в черзі, скасовано."
+msgstr[3] ""
+"Інтеграцію відключено. %(count)s замовлень, що очікували в черзі, скасовано."
+
+#: .\orderpiqrApp\views\integration_views.py:132
 msgid "Integration disconnected."
 msgstr "Інтеграцію відключено."
 
-#: .\orderpiqrApp\views\integration_views.py:131
+#: .\orderpiqrApp\views\integration_views.py:154
 msgid "Integration settings saved."
 msgstr "Налаштування інтеграції збережено."
 
-#: .\orderpiqrApp\views\integration_views.py:176
+#: .\orderpiqrApp\views\integration_views.py:190
+msgid "That product is no longer in the list. Re-sync and try again."
+msgstr ""
+"Цього товару більше немає в списку. Синхронізуйте ще раз і спробуйте знову."
+
+#: .\orderpiqrApp\views\integration_views.py:192
+#| msgid "no product with that code"
+msgid "No product in your catalogue has that code."
+msgstr "Жоден товар у вашому каталозі не має такого коду."
+
+#: .\orderpiqrApp\views\integration_views.py:193
+#| msgid "A short description of the product"
+msgid "Enter the code printed on the product."
+msgstr "Введіть код, надрукований на товарі."
+
+#: .\orderpiqrApp\views\integration_views.py:194
+#| msgid "no product with that code"
+msgid "Another product already uses that code."
+msgstr "Інший товар уже використовує цей код."
+
+#: .\orderpiqrApp\views\integration_views.py:195
+#: .\orderpiqrApp\views\integration_views.py:269
+msgid "That change could not be applied."
+msgstr "Не вдалося застосувати цю зміну."
+
+#: .\orderpiqrApp\views\integration_views.py:239
+msgid ""
+"Re-sync queued. It runs in the background; the counts on this page update as"
+" it works through your catalogue."
+msgstr ""
+"Повторну синхронізацію додано в чергу. Вона виконується у фоновому режимі; "
+"показники на цій сторінці оновлюються, доки вона опрацьовує ваш каталог."
+
+#: .\orderpiqrApp\views\integration_views.py:261
+#, python-format
+msgid "%(product)s can now be scanned as %(code)s."
+msgstr "%(product)s тепер можна сканувати як %(code)s."
+
+#: .\orderpiqrApp\views\integration_views.py:267
+#, python-format
+msgid "Variant linked to %(code)s."
+msgstr "Варіант пов’язано з %(code)s."
+
+#: .\orderpiqrApp\views\integration_views.py:321
 msgid "API token created. Copy it now – it will not be shown again."
 msgstr ""
 "Токен API створено. Скопіюйте його зараз — він більше не відображатиметься."
 
-#: .\orderpiqrApp\views\integration_views.py:182
+#: .\orderpiqrApp\views\integration_views.py:327
 msgid "API token revoked."
 msgstr "Токен API відкликано."
 
@@ -2657,13 +2723,13 @@ msgstr ""
 " лист знову."
 
 #: .\orderpiqrApp\views\scan_picklist_view.py:400
-#: .\orderpiqrApp\views\scan_picklist_view.py:775
-#: .\orderpiqrApp\views\scan_picklist_view.py:814
+#: .\orderpiqrApp\views\scan_picklist_view.py:784
+#: .\orderpiqrApp\views\scan_picklist_view.py:823
 msgid "Picklist processed successfully"
 msgstr "Лист комплектації успішно оброблено"
 
 #: .\orderpiqrApp\views\scan_picklist_view.py:482
-#: .\orderpiqrApp\views\scan_picklist_view.py:817
+#: .\orderpiqrApp\views\scan_picklist_view.py:826
 msgid "Device not found with given fingerprint"
 msgstr "Пристрій із вказаним відбитком не знайдено"
 
@@ -2671,27 +2737,27 @@ msgstr "Пристрій із вказаним відбитком не знай�
 msgid "PickList not found for device/customer"
 msgstr "Лист комплектації не знайдено для цього пристрою/клієнта"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:565
-#: .\orderpiqrApp\views\scan_picklist_view.py:591
+#: .\orderpiqrApp\views\scan_picklist_view.py:573
+#: .\orderpiqrApp\views\scan_picklist_view.py:600
 msgid "No pending ProductPick rows for this product."
 msgstr "Немає незавершених рядків ProductPick для цього товару."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:674
+#: .\orderpiqrApp\views\scan_picklist_view.py:683
 msgid "PickList not found"
 msgstr "Лист комплектації не знайдено"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:713
+#: .\orderpiqrApp\views\scan_picklist_view.py:722
 #, python-format
 msgid "Requested %(wanted)s but only %(available)s unpicked rows available"
 msgstr ""
 "Запитано %(wanted)s, але доступно лише %(available)s нескомплектованих "
 "рядків"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:811
+#: .\orderpiqrApp\views\scan_picklist_view.py:820
 msgid "No picklist found for this device and order"
 msgstr "Для цього пристрою та замовлення не знайдено листа комплектації"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:819
+#: .\orderpiqrApp\views\scan_picklist_view.py:828
 msgid "Product not found for one of the product codes"
 msgstr "Для одного з кодів товарів товар не знайдено"
 
@@ -2848,6 +2914,91 @@ msgstr "Завантажити файл"
 #: .\templates\admin\orderpiqrApp\product\change_list.html:10
 msgid "Upload Product CSV/XLSX"
 msgstr "Завантажити CSV/XLSX товарів"
+
+#: .\templates\email\onboarding.txt:1
+#: .\templates\registration\password_reset_email.html:2
+#: .\templates\shopify\email\welcome.txt:1
+msgid "Hello,"
+msgstr "Вітаємо,"
+
+#: .\templates\email\onboarding.txt:3
+#, python-format
+msgid ""
+"Your OrderPiqr workspace for %(company)s is ready. You can reach it any time"
+" at the address below, signing in as %(admin_username)s."
+msgstr ""
+"Ваш робочий простір OrderPiqr для %(company)s готовий. Ви можете зайти в "
+"будь-який час за адресою нижче, увійшовши як %(admin_username)s."
+
+#: .\templates\email\onboarding.txt:7
+msgid ""
+"One thing is worth doing before your first order arrives. Picking does not "
+"happen in the admin you just saw — it happens in the picker app, on a phone."
+msgstr ""
+"Одну річ варто зробити до того, як надійде перше замовлення. Комплектація "
+"відбувається не в адмінпанелі, яку ви щойно бачили — вона відбувається в "
+"застосунку комплектувальника, на телефоні."
+
+#: .\templates\email\onboarding.txt:9
+#, python-format
+msgid ""
+"Your warehouse staff sign in there as %(picker_username)s. The quickest way "
+"to get someone started is a login QR they scan instead of typing a password,"
+" which you can create under Picker access:"
+msgstr ""
+"Ваші працівники складу входять туди як %(picker_username)s. Найшвидше — QR-"
+"код входу, який вони сканують замість того, щоб вводити пароль; створити "
+"його можна в розділі Доступ комплектувальника:"
+
+#: .\templates\email\onboarding.txt:11
+msgid ""
+"The quickest way to get someone started is a login QR they scan instead of "
+"typing a password, which you can create under Picker access:"
+msgstr ""
+"Найшвидше — QR-код входу, який вони сканують замість того, щоб вводити "
+"пароль; створити його можна в розділі Доступ комплектувальника:"
+
+#: .\templates\email\onboarding.txt:15
+msgid ""
+"Print it and keep it inside the warehouse. Whoever is picking scans it on "
+"their phone, then scans a picklist to claim it, then scans each product as "
+"they pick it."
+msgstr ""
+"Розпечатайте його й тримайте на складі. Той, хто комплектує, сканує його "
+"телефоном, потім сканує лист комплектації, щоб узяти його, а далі сканує "
+"кожен товар під час комплектації."
+
+#: .\templates\email\onboarding.txt:17
+msgid ""
+"A note about your products: anything without a SKU or a barcode still "
+"imports and can still be picked, but it arrives with no code to scan, so it "
+"has to be confirmed by hand until you give it one."
+msgstr ""
+"Кілька слів про ваші товари: усе без SKU чи штрих-коду все одно імпортується"
+" й може бути скомплектоване, але надходить без коду для сканування, тому "
+"потребує підтвердження вручну, доки ви не дасте йому код."
+
+#: .\templates\email\onboarding.txt:19
+#| msgid ""
+#| "Stuck on anything, or want us to walk through it with you? Just reply to "
+#| "this email."
+msgid ""
+"Stuck on anything, or would you like us to walk through it with you? Just "
+"reply to this email."
+msgstr ""
+"Десь застрягли або хочете, щоб ми пройшли це разом? Просто відповідайте на "
+"цей лист."
+
+#: .\templates\email\onboarding.txt:21
+#: .\templates\registration\password_reset_email.html:14
+#: .\templates\shopify\email\welcome.txt:19
+msgid "Best regards,"
+msgstr "З повагою,"
+
+#: .\templates\email\onboarding.txt:22
+#: .\templates\shopify\email\welcome.txt:20
+msgid "The OrderPiqr Team"
+msgstr "Команда OrderPiqr"
 
 #: .\templates\errors\base_error.html:265
 msgid "Something went wrong"
@@ -3093,7 +3244,7 @@ msgstr "Стан"
 
 #: .\templates\manage\base.html:128 .\templates\manage\base.html:141
 #: .\templates\manage\base.html:218
-#: .\templates\manage\integrations\list.html:57
+#: .\templates\manage\integrations\list.html:74
 #: .\templates\manage\settings.html:4 .\templates\manage\settings.html:5
 msgid "Settings"
 msgstr "Налаштування"
@@ -3509,6 +3660,8 @@ msgstr "Ніколи"
 
 #: .\templates\manage\devices\list.html:191
 #: .\templates\manage\health\list.html:503
+#: .\templates\manage\integrations\products.html:116
+#: .\templates\manage\integrations\products.html:182
 #: .\templates\manage\inventory\logs.html:136
 #: .\templates\manage\orders\list.html:168
 #: .\templates\manage\picklists\list.html:152
@@ -3981,7 +4134,7 @@ msgstr ""
 "Підключіть свій інтернет-магазин і синхронізуйте замовлення автоматично"
 
 #: .\templates\manage\integrations\list.html:11
-#: .\templates\manage\integrations\list.html:93
+#: .\templates\manage\integrations\list.html:110
 #: .\templates\manage\integrations\pairing_key.html:4
 #: .\templates\manage\integrations\pairing_key.html:5
 msgid "Connect WooCommerce"
@@ -4007,31 +4160,51 @@ msgstr "Пов’язано товарів"
 msgid "Last event"
 msgstr "Остання подія"
 
-#: .\templates\manage\integrations\list.html:53
+#: .\templates\manage\integrations\list.html:45
+#, python-format
+msgid "%(linked)s of %(known)s seen"
+msgstr "%(linked)s з %(known)s побачених"
+
+#: .\templates\manage\integrations\list.html:51
+#, python-format
+#| msgid "Codes that need attention"
+msgid "%(counter)s needs attention"
+msgid_plural "%(counter)s need attention"
+msgstr[0] "%(counter)s потребує уваги"
+msgstr[1] "%(counter)s потребують уваги"
+msgstr[2] "%(counter)s потребують уваги"
+msgstr[3] "%(counter)s потребують уваги"
+
+#: .\templates\manage\integrations\list.html:67
 msgid "Manage in Shopify"
 msgstr "Керувати в Shopify"
 
-#: .\templates\manage\integrations\list.html:62
+#: .\templates\manage\integrations\list.html:79
 msgid "Pause"
 msgstr "Призупинити"
 
-#: .\templates\manage\integrations\list.html:64
+#: .\templates\manage\integrations\list.html:81
 msgid "Resume"
 msgstr "Відновити"
 
-#: .\templates\manage\integrations\list.html:68
-msgid "Disconnect this store? Orders will no longer be imported."
-msgstr "Відключити цей магазин? Замовлення більше не імпортуватимуться."
+#: .\templates\manage\integrations\list.html:85
+#| msgid "Disconnect this store? Orders will no longer be imported."
+msgid ""
+"Disconnect this store? Orders will no longer be imported, and any orders "
+"still waiting in the queue will be cancelled."
+msgstr ""
+"Відключити цей магазин? Замовлення більше не імпортуватимуться, а ті, що ще "
+"чекають у черзі, буде скасовано."
 
-#: .\templates\manage\integrations\list.html:70
+#: .\templates\manage\integrations\list.html:87
 msgid "Disconnect"
 msgstr "Відключити"
 
-#: .\templates\manage\integrations\list.html:89
+#: .\templates\manage\integrations\list.html:106
 msgid "No integrations yet"
 msgstr "Інтеграцій поки немає"
 
-#: .\templates\manage\integrations\list.html:90
+#: .\templates\manage\integrations\list.html:107
 msgid ""
 "Connect your WooCommerce store to import orders into the picking queue "
 "automatically."
@@ -4039,40 +4212,40 @@ msgstr ""
 "Підключіть свій магазин WooCommerce, щоб автоматично імпортувати замовлення "
 "в чергу комплектації."
 
-#: .\templates\manage\integrations\list.html:96
+#: .\templates\manage\integrations\list.html:113
 msgid ""
 "Using Shopify? Install the OrderPiqr app from the Shopify App Store instead."
 msgstr ""
 "Користуєтесь Shopify? Натомість установіть застосунок OrderPiqr із Shopify "
 "App Store."
 
-#: .\templates\manage\integrations\list.html:106
+#: .\templates\manage\integrations\list.html:123
 msgid "API & Developer"
 msgstr "API та розробник"
 
-#: .\templates\manage\integrations\list.html:117
+#: .\templates\manage\integrations\list.html:134
 #: .\templates\manage\settings\api_tokens.html:4
 #: .\templates\manage\settings\api_tokens.html:5
 msgid "API Tokens"
 msgstr "Токени API"
 
-#: .\templates\manage\integrations\list.html:118
+#: .\templates\manage\integrations\list.html:135
 msgid "Create and revoke tokens for the REST API"
 msgstr "Створюйте та відкликайте токени для REST API"
 
-#: .\templates\manage\integrations\list.html:129
+#: .\templates\manage\integrations\list.html:146
 msgid "API Docs"
 msgstr "Документація API"
 
-#: .\templates\manage\integrations\list.html:130
+#: .\templates\manage\integrations\list.html:147
 msgid "Interactive Swagger documentation"
 msgstr "Інтерактивна документація Swagger"
 
-#: .\templates\manage\integrations\list.html:141
+#: .\templates\manage\integrations\list.html:158
 msgid "API Reference"
 msgstr "Довідник API"
 
-#: .\templates\manage\integrations\list.html:142
+#: .\templates\manage\integrations\list.html:159
 msgid "Full endpoint reference (ReDoc)"
 msgstr "Повний довідник ендпоінтів (ReDoc)"
 
@@ -4130,13 +4303,184 @@ msgstr ""
 "Вставте наведений вище ключ і натисніть «Підключити». Ваші товари та "
 "відкриті замовлення почнуть синхронізуватися автоматично."
 
-#: .\templates\manage\integrations\pairing_key.html:41
+#: .\templates\manage\integrations\pairing_key.html:39
+#| msgid "2. Get your warehouse onto a phone"
+msgid "Get your picker onto a phone"
+msgstr "Переведіть комплектувальника на телефон"
+
+#: .\templates\manage\integrations\pairing_key.html:40
+msgid ""
+"Picking happens in the picker app on a phone, not on this page. Create a "
+"login QR for your picker account, print it, and let your warehouse staff "
+"scan it to sign in."
+msgstr ""
+"Комплектація відбувається в застосунку на телефоні, а не на цій сторінці. "
+"Створіть QR-код входу для облікового запису комплектувальника, розпечатайте "
+"його й дайте працівникам складу відсканувати його для входу."
+
+#: .\templates\manage\integrations\pairing_key.html:42
+#| msgid "Picker access"
+msgid "Open picker access"
+msgstr "Відкрити доступ комплектувальника"
+
+#: .\templates\manage\integrations\pairing_key.html:47
+msgid ""
+"Products without a SKU or a barcode are imported too, and can still be "
+"picked, but they arrive with no code to scan and have to be confirmed by "
+"hand until you give them one."
+msgstr ""
+"Товари без SKU чи штрих-коду також імпортуються й можуть бути "
+"скомплектовані, але надходять без коду для сканування й потребують "
+"підтвердження вручну, доки ви не дасте їм код."
+
+#: .\templates\manage\integrations\pairing_key.html:51
+#: .\templates\manage\integrations\products.html:194
 msgid "Back to integrations"
 msgstr "Назад до інтеграцій"
 
-#: .\templates\manage\integrations\pairing_key.html:76
+#: .\templates\manage\integrations\pairing_key.html:90
 msgid "Pairing key copied to clipboard"
 msgstr "Ключ підключення скопійовано в буфер обміну"
+
+#: .\templates\manage\integrations\products.html:4
+#: .\templates\manage\integrations\products.html:5
+#| msgid "Product link"
+msgid "Product linking"
+msgstr "Зв’язування товарів"
+
+#: .\templates\manage\integrations\products.html:11
+#| msgid "Re-sync products"
+msgid "Re-sync catalogue"
+msgstr "Синхронізувати каталог повторно"
+
+#: .\templates\manage\integrations\products.html:21
+#| msgid "Scanner"
+msgid "Scannable"
+msgstr "Можна сканувати"
+
+#: .\templates\manage\integrations\products.html:22
+#| msgid "no product with that code"
+msgid "Linked to a product with a code on its label"
+msgstr "Пов’язано з товаром, код якого є на етикетці"
+
+#: .\templates\manage\integrations\products.html:26
+msgid "Need a code"
+msgstr "Потрібен код"
+
+#: .\templates\manage\integrations\products.html:27
+msgid "Pickable, but no barcode anyone can scan"
+msgstr "Можна комплектувати, але немає штрих-коду, який можна відсканувати"
+
+#: .\templates\manage\integrations\products.html:31
+#| msgid "Products linked"
+msgid "Not linked"
+msgstr "Не пов’язано"
+
+#: .\templates\manage\integrations\products.html:32
+#| msgid "Not in the catalogue"
+msgid "No product in your catalogue matched"
+msgstr "Жоден товар у вашому каталозі не підійшов"
+
+#: .\templates\manage\integrations\products.html:36
+#| msgid "Last seen"
+msgid "Variants seen"
+msgstr "Побачені варіанти"
+
+#: .\templates\manage\integrations\products.html:37
+msgid "Variants this store has sent us so far"
+msgstr "Варіанти, які цей магазин надіслав нам до цього часу"
+
+#: .\templates\manage\integrations\products.html:44
+msgid "Catalogue sync"
+msgstr "Синхронізація каталогу"
+
+#: .\templates\manage\integrations\products.html:51
+#, python-format
+msgid "%(processed)s of about %(total)s variants processed"
+msgstr "Опрацьовано %(processed)s з приблизно %(total)s варіантів"
+
+#: .\templates\manage\integrations\products.html:57
+msgid ""
+"The total is an estimate while the sync runs — a webshop can report how many"
+" products it has, but not how many variations are inside them."
+msgstr ""
+"Поки синхронізація триває, загальна кількість є приблизною — інтернет-"
+"магазин може повідомити, скільки в нього товарів, але не скільки варіантів у"
+" них усередині."
+
+#: .\templates\manage\integrations\products.html:65
+#| msgid "Product Barcode"
+msgid "Products that need a code"
+msgstr "Товари, яким потрібен код"
+
+#: .\templates\manage\integrations\products.html:69
+msgid ""
+"These variants had no barcode and no SKU in your webshop, so we gave them a "
+"temporary code to keep their orders pickable. A picker cannot scan them "
+"until you enter the code printed on the product — or add the barcode in your"
+" webshop and re-sync."
+msgstr ""
+"Ці варіанти не мали у вашому магазині ні штрих-коду, ні SKU, тому ми дали їм"
+" тимчасовий код, щоб їхні замовлення можна було комплектувати. "
+"Комплектувальник не зможе відсканувати їх, доки ви не введете код, "
+"надрукований на товарі — або не додасте штрих-код у магазині й не "
+"синхронізуєте повторно."
+
+#: .\templates\manage\integrations\products.html:79
+#: .\templates\manage\integrations\products.html:148
+msgid "Variant in your shop"
+msgstr "Варіант у вашому магазині"
+
+#: .\templates\manage\integrations\products.html:80
+msgid "Temporary code"
+msgstr "Тимчасовий код"
+
+#: .\templates\manage\integrations\products.html:81
+msgid "Code on the label"
+msgstr "Код на етикетці"
+
+#: .\templates\manage\integrations\products.html:98
+msgid "e.g. 8712345678906"
+msgstr "напр. 8712345678906"
+
+#: .\templates\manage\integrations\products.html:100
+msgid "Save"
+msgstr "Зберегти"
+
+#: .\templates\manage\integrations\products.html:126
+msgid "Every linked product has a code a picker can scan."
+msgstr ""
+"Кожен пов’язаний товар має код, який комплектувальник може відсканувати."
+
+#: .\templates\manage\integrations\products.html:135
+msgid "Variants that did not link"
+msgstr "Варіанти, які не вдалося пов’язати"
+
+#: .\templates\manage\integrations\products.html:139
+msgid ""
+"Nothing in your catalogue matched these variants. Enter the code of the "
+"product they belong to, and we will remember the link."
+msgstr ""
+"Ніщо у вашому каталозі не підійшло до цих варіантів. Введіть код товару, до "
+"якого вони належать, і ми запам’ятаємо зв’язок."
+
+#: .\templates\manage\integrations\products.html:147
+msgid "Variant"
+msgstr "Варіант"
+
+#: .\templates\manage\integrations\products.html:149
+#| msgid "Unique product code"
+msgid "Link to product code"
+msgstr "Пов’язати з кодом товару"
+
+#: .\templates\manage\integrations\products.html:165
+#| msgid "Unique product code"
+msgid "Existing product code"
+msgstr "Наявний код товару"
+
+#: .\templates\manage\integrations\products.html:166
+msgid "Link"
+msgstr "Пов’язати"
 
 #: .\templates\manage\inventory\add_correction.html:4
 #: .\templates\manage\inventory\add_correction.html:5
@@ -5559,11 +5903,6 @@ msgstr ""
 "Не отримали листа? Перевірте папку зі спамом або <a "
 "href=\"%(url)s\">спробуйте ще раз</a>"
 
-#: .\templates\registration\password_reset_email.html:2
-#: .\templates\shopify\email\welcome.txt:1
-msgid "Hello,"
-msgstr "Вітаємо,"
-
 #: .\templates\registration\password_reset_email.html:4
 #, python-format
 msgid ""
@@ -5588,11 +5927,6 @@ msgid ""
 msgstr ""
 "Якщо ви не запитували скидання пароля, просто проігноруйте цей лист. Ваш "
 "пароль не буде змінено."
-
-#: .\templates\registration\password_reset_email.html:14
-#: .\templates\shopify\email\welcome.txt:19
-msgid "Best regards,"
-msgstr "З повагою,"
 
 #: .\templates\registration\password_reset_email.html:15
 msgid "The OrderPiqR Team"
@@ -6025,7 +6359,6 @@ msgstr ""
 "допомогою цього облікового запису:"
 
 #: .\templates\shopify\app.html:258
-#| msgid "Admin Account"
 msgid "Your admin account"
 msgstr "Ваш акаунт адміністратора"
 
@@ -6040,7 +6373,6 @@ msgstr ""
 "міститься в повній консолі OrderPiqr, до якої ви входите цим акаунтом:"
 
 #: .\templates\shopify\app.html:269
-#| msgid "Open the OrderPiqr settings"
 msgid "Open the OrderPiqr console"
 msgstr "Відкрити консоль OrderPiqr"
 
@@ -6054,7 +6386,6 @@ msgstr ""
 "синхронізуються — ось як дістатися до решти."
 
 #: .\templates\shopify\email\welcome.txt:5
-#| msgid "Reset your password"
 msgid "1. Set your admin password"
 msgstr "1. Установіть пароль адміністратора"
 
@@ -6096,11 +6427,6 @@ msgid ""
 msgstr ""
 "Щось не виходить або хочете, щоб ми пройшли це разом? Просто відповідайте на"
 " цей лист."
-
-#: .\templates\shopify\email\welcome.txt:20
-#| msgid "The OrderPiqR Team"
-msgid "The OrderPiqr Team"
-msgstr "Команда OrderPiqr"
 
 #, python-format
 #~ msgid "A product with the code \"%(code)s\" already exists, cannot add duplicate."
