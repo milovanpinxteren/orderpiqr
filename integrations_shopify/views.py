@@ -5,7 +5,7 @@ import json
 import logging
 
 from django.conf import settings
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
@@ -68,12 +68,19 @@ def webhook(request):
         return HttpResponse(status=200)
 
     try:
-        WebhookInbox.objects.create(
-            connection=shop.connection,
-            topic=topic,
-            external_event_id=event_id,
-            payload=payload,
-        )
+        # Inside a savepoint, like the WooCommerce receiver: in autocommit the
+        # failed insert is its own transaction and this works either way, but
+        # without the savepoint a duplicate delivery poisons any surrounding
+        # transaction — so enabling ATOMIC_REQUESTS, or ever calling this view
+        # from inside an atomic block, would turn a routine redelivery into a
+        # 500 and make Shopify retry a webhook we had already stored.
+        with transaction.atomic():
+            WebhookInbox.objects.create(
+                connection=shop.connection,
+                topic=topic,
+                external_event_id=event_id,
+                payload=payload,
+            )
     except IntegrityError:
         pass  # duplicate delivery
 

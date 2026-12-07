@@ -557,23 +557,32 @@ def product_pick(request):
         # reclaim, clearing the reason); then a lost row (a late outbox flush
         # after completion reclaims it — truer health metric). Never touch
         # picked rows.
-        pp = (qs.filter(outcome=ProductPick.Outcome.PENDING).first()
-              or qs.filter(outcome=ProductPick.Outcome.SHORT).first()
-              or qs.filter(outcome=ProductPick.Outcome.LOST).first())
-        if not pp:
-            # Idempotent: nothing left to update for this product
-            return JsonResponse({"status": "noop", "message": _("No pending ProductPick rows for this product.")},
-                                status=200, )
+        #
+        # Under a row lock, exactly like the short branch below: two picks
+        # arriving together (a double tap, or an outbox flush landing beside a
+        # live scan) otherwise both read the same pending row and both write
+        # it. Two units leave the shelf, one row records it, the other stays
+        # pending for ever, and remaining_for_product sends the picker back for
+        # a unit already in the box.
+        with transaction.atomic():
+            pp = (qs.filter(outcome=ProductPick.Outcome.PENDING).select_for_update().first()
+                  or qs.filter(outcome=ProductPick.Outcome.SHORT).select_for_update().first()
+                  or qs.filter(outcome=ProductPick.Outcome.LOST).select_for_update().first())
+            if not pp:
+                # Idempotent: nothing left to update for this product
+                return JsonResponse({"status": "noop", "message": _("No pending ProductPick rows for this product.")},
+                                    status=200, )
 
-        pp.outcome = ProductPick.Outcome.PICKED
-        pp.short_reason = ''
-        pp.time_taken = time_taken
-        pp.client_pick_id = pick_id
-        # Recorded per row, so the share of picked lines that a scan actually
-        # verified is countable without inferring it from override events.
-        pp.scan_verified = not manual_override
-        pp.notes = f"{pp.notes}\n{stamp}" if pp.notes else stamp
-        pp.save(update_fields=update_fields + ["scan_verified"])
+            pp.outcome = ProductPick.Outcome.PICKED
+            pp.short_reason = ''
+            pp.time_taken = time_taken
+            pp.client_pick_id = pick_id
+            # Recorded per row, so the share of picked lines that a scan
+            # actually verified is countable without inferring it from
+            # override events.
+            pp.scan_verified = not manual_override
+            pp.notes = f"{pp.notes}\n{stamp}" if pp.notes else stamp
+            pp.save(update_fields=update_fields + ["scan_verified"])
         marked = [pp]
         outcome = ProductPick.Outcome.PICKED
     else:

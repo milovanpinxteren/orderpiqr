@@ -6,9 +6,12 @@ next embedded app load)."""
 
 import base64
 import hashlib
+import logging
 
 from cryptography.fernet import Fernet, InvalidToken
 from django.conf import settings
+
+logger = logging.getLogger(__name__)
 
 
 def _fernet():
@@ -28,4 +31,12 @@ def decrypt(value):
     try:
         return _fernet().decrypt(value.encode()).decode()
     except InvalidToken:
+        # Returning '' keeps a single unreadable credential from taking the
+        # worker down, but it is indistinguishable from "no credential set" at
+        # every call site — so the one signal that SECRET_KEY was rotated has
+        # to be logged here. Never log the ciphertext.
+        logger.warning(
+            "Stored credential could not be decrypted; SECRET_KEY may have "
+            "been rotated. The connection will not authenticate until it is "
+            "re-paired.")
         return ''
