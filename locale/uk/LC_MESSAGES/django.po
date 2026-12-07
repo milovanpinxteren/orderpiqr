@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 11:54+0100\n"
+"POT-Creation-Date: 2026-12-07 12:43+0100\n"
 "PO-Revision-Date: 2026-09-23 11:00+0200\n"
 "Last-Translator: Milo van Pinxteren <milo@example.com>\n"
 "Language-Team: Ukrainian <uk@li.org>\n"
@@ -19,8 +19,8 @@ msgid "A device with this fingerprint is already registered for your company."
 msgstr "Пристрій із таким відбитком уже зареєстровано для вашої компанії."
 
 #: .\api\serializers\order_serializer.py:55
-#: .\orderpiqrApp\views\manage_views.py:929
-#: .\orderpiqrApp\views\manage_views.py:1003
+#: .\orderpiqrApp\views\manage_views.py:935
+#: .\orderpiqrApp\views\manage_views.py:1009
 msgid "An order with this code already exists."
 msgstr "Замовлення з таким кодом уже існує."
 
@@ -55,7 +55,7 @@ msgstr ""
 "відв’яжіть користувача."
 
 #: .\api\views\device_views.py:166
-#: .\orderpiqrApp\views\scan_picklist_view.py:660
+#: .\orderpiqrApp\views\scan_picklist_view.py:679
 msgid "Device not found"
 msgstr "Пристрій не знайдено"
 
@@ -71,7 +71,7 @@ msgstr "Пристрій оновлено"
 msgid "User unassigned from device"
 msgstr "Користувача відв’язано від пристрою"
 
-#: .\api\views\health_views.py:98 .\api\views\queue_views.py:85
+#: .\api\views\health_views.py:113 .\api\views\queue_views.py:85
 #: .\api\views\queue_views.py:165 .\api\views\queue_views.py:238
 #: .\api\views\queue_views.py:319 .\api\views\queue_views.py:416
 #: .\api\views\queue_views.py:588 .\api\views\queue_views.py:670
@@ -98,8 +98,8 @@ msgstr "Керування запасами не увімкнено"
 #: .\api\views\product_views.py:195
 #: .\orderpiqrApp\views\inventory_views.py:133
 #: .\orderpiqrApp\views\inventory_views.py:194
-#: .\orderpiqrApp\views\scan_picklist_view.py:536
-#: .\orderpiqrApp\views\scan_picklist_view.py:712
+#: .\orderpiqrApp\views\scan_picklist_view.py:549
+#: .\orderpiqrApp\views\scan_picklist_view.py:738
 #: .\templates\inventory\picker.html:172
 msgid "Product not found"
 msgstr "Товар не знайдено"
@@ -137,7 +137,7 @@ msgid "Cannot add lines to order with status \"%(status)s\""
 msgstr "Неможливо додати рядки до замовлення зі статусом «%(status)s»"
 
 #: .\api\views\orderline_views.py:137 .\api\views\picklist_views.py:128
-#: .\api\views\productpick_views.py:116
+#: .\api\views\productpick_views.py:117
 msgid "Delete not allowed."
 msgstr "Видалення не дозволено."
 
@@ -149,11 +149,11 @@ msgstr "Лист комплектації завершено"
 msgid "Products updated successfully"
 msgstr "Товари успішно оновлено"
 
-#: .\api\views\productpick_views.py:156
+#: .\api\views\productpick_views.py:166
 msgid "Pick marked as successful"
 msgstr "Відбір позначено як успішний"
 
-#: .\api\views\productpick_views.py:197
+#: .\api\views\productpick_views.py:207
 msgid "Pick marked as failed"
 msgstr "Відбір позначено як невдалий"
 
@@ -185,7 +185,7 @@ msgid "This order is already being picked"
 msgstr "Це замовлення вже комплектується"
 
 #: .\api\views\queue_views.py:453 .\orderpiqrApp\views\queue_views.py:323
-#: .\orderpiqrApp\views\scan_picklist_view.py:298
+#: .\orderpiqrApp\views\scan_picklist_view.py:300
 msgid "This order has already been completed"
 msgstr "Це замовлення вже завершено"
 
@@ -346,7 +346,6 @@ msgid "no product with that code"
 msgstr "немає товару з таким кодом"
 
 #: .\integrations_shopify\views.py:390
-#| msgid "Invalid request"
 msgid "invalid request"
 msgstr "неприпустимий запит"
 
@@ -504,17 +503,17 @@ msgid "Delivery"
 msgstr "Доставка"
 
 #: .\orderpiqrApp\admin\email_admin.py:49
-#: .\orderpiqrApp\models\scan_events.py:71
-#: .\templates\manage\health\list.html:439
+#: .\orderpiqrApp\models\scan_events.py:79
+#: .\templates\manage\health\list.html:476
 msgid "Message"
 msgstr "Повідомлення"
 
 #: .\orderpiqrApp\admin\inventory_admin.py:33
 #: .\orderpiqrApp\admin\inventory_admin.py:69
 #: .\orderpiqrApp\models\inventory.py:32 .\orderpiqrApp\models\orders.py:64
-#: .\orderpiqrApp\models\picklists.py:87 .\orderpiqrApp\models\products.py:22
+#: .\orderpiqrApp\models\picklists.py:91 .\orderpiqrApp\models\products.py:22
 #: .\orderpiqrApp\models\products.py:57 .\templates\index.html:246
-#: .\templates\manage\integrations\products.html:78
+#: .\templates\manage\integrations\products.html:90
 #: .\templates\manage\inventory\add_correction.html:15
 #: .\templates\manage\inventory\logs.html:77
 #: .\templates\manage\orders\form.html:60
@@ -524,7 +523,7 @@ msgid "Product"
 msgstr "Товар"
 
 #: .\orderpiqrApp\admin\inventory_admin.py:51
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\manage\inventory\logs.html:78
 #: .\templates\manage\products\form.html:129
 #: .\templates\manage\products\form.html:169
@@ -534,7 +533,7 @@ msgstr "Зміна"
 #: .\orderpiqrApp\admin\inventory_admin.py:58
 #: .\orderpiqrApp\models\customers.py:24 .\orderpiqrApp\models\devices.py:17
 #: .\orderpiqrApp\models\inventory.py:38
-#: .\orderpiqrApp\views\manage_views.py:2324 .\templates\index.html:152
+#: .\orderpiqrApp\views\manage_views.py:2335 .\templates\index.html:152
 #: .\templates\manage\inventory\logs.html:80
 #: .\templates\manage\products\form.html:131
 #: .\templates\manage\products\form.html:171
@@ -546,13 +545,13 @@ msgstr "Користувач"
 #: .\orderpiqrApp\admin\inventory_admin.py:65
 #: .\orderpiqrApp\models\devices.py:38 .\orderpiqrApp\models\devices.py:59
 #: .\orderpiqrApp\models\inventory.py:45 .\orderpiqrApp\models\picklists.py:25
-#: .\orderpiqrApp\models\scan_events.py:61
-#: .\orderpiqrApp\views\manage_views.py:2324
+#: .\orderpiqrApp\models\scan_events.py:69
+#: .\orderpiqrApp\views\manage_views.py:2335
 #: .\templates\manage\dashboard.html:277
 #: .\templates\manage\devices\list.html:96
-#: .\templates\manage\health\list.html:173
-#: .\templates\manage\health\list.html:286
-#: .\templates\manage\health\list.html:438
+#: .\templates\manage\health\list.html:210
+#: .\templates\manage\health\list.html:323
+#: .\templates\manage\health\list.html:475
 #: .\templates\manage\picklists\detail.html:64
 #: .\templates\manage\picklists\list.html:77
 msgid "Device"
@@ -584,8 +583,8 @@ msgid "Generate QR PDF for selected Orders"
 msgstr "Створити QR-PDF для вибраних замовлень"
 
 #: .\orderpiqrApp\admin\order_admin.py:42
-#: .\orderpiqrApp\views\manage_views.py:805
-#: .\orderpiqrApp\views\manage_views.py:809
+#: .\orderpiqrApp\views\manage_views.py:811
+#: .\orderpiqrApp\views\manage_views.py:815
 msgid "No orders selected."
 msgstr "Не вибрано жодного замовлення."
 
@@ -781,7 +780,7 @@ msgid "Profile usernames must be different."
 msgstr "Імена користувачів профілів мають бути різними."
 
 #: .\orderpiqrApp\forms\accounts\signup_form.py:77
-#: .\orderpiqrApp\views\manage_views.py:2016
+#: .\orderpiqrApp\views\manage_views.py:2027
 msgid "Username is required."
 msgstr "Ім’я користувача обов’язкове."
 
@@ -818,7 +817,7 @@ msgstr "Опис"
 #: .\orderpiqrApp\models\picklists.py:22
 #: .\orderpiqrApp\models\preferences.py:87
 #: .\orderpiqrApp\models\products.py:13 .\orderpiqrApp\models\products.py:58
-#: .\orderpiqrApp\models\scan_events.py:59
+#: .\orderpiqrApp\models\scan_events.py:67
 msgid "Customer"
 msgstr "Клієнт"
 
@@ -875,7 +874,7 @@ msgstr "Встановлений застосунок"
 
 #: .\orderpiqrApp\models\devices.py:45 .\templates\manage\devices\list.html:24
 #: .\templates\manage\devices\list.html:137
-#: .\templates\manage\health\list.html:202
+#: .\templates\manage\health\list.html:239
 msgid "Browser tab"
 msgstr "Вкладка браузера"
 
@@ -969,11 +968,11 @@ msgid "Change Type"
 msgstr "Тип зміни"
 
 #: .\orderpiqrApp\models\inventory.py:55
-#: .\orderpiqrApp\models\scan_events.py:68
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\models\scan_events.py:76
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\inventory\picker.html:128
-#: .\templates\manage\health\list.html:240
-#: .\templates\manage\health\list.html:435
+#: .\templates\manage\health\list.html:277
+#: .\templates\manage\health\list.html:472
 #: .\templates\manage\inventory\add_correction.html:55
 #: .\templates\manage\inventory\logs.html:79
 #: .\templates\manage\products\form.html:130
@@ -982,8 +981,9 @@ msgid "Reason"
 msgstr "Причина"
 
 #: .\orderpiqrApp\models\inventory.py:59 .\orderpiqrApp\models\orders.py:21
-#: .\orderpiqrApp\models\picklists.py:38 .\orderpiqrApp\models\picklists.py:97
-#: .\orderpiqrApp\views\manage_views.py:2324
+#: .\orderpiqrApp\models\picklists.py:38
+#: .\orderpiqrApp\models\picklists.py:101
+#: .\orderpiqrApp\views\manage_views.py:2335
 #: .\templates\manage\inventory\logs.html:81
 #: .\templates\manage\orders\form.html:41
 #: .\templates\manage\orders\import.html:107
@@ -993,7 +993,7 @@ msgid "Notes"
 msgstr "Примітки"
 
 #: .\orderpiqrApp\models\inventory.py:60 .\orderpiqrApp\models\picklists.py:26
-#: .\orderpiqrApp\models\scan_events.py:78
+#: .\orderpiqrApp\models\scan_events.py:86
 msgid "Created At"
 msgstr "Дата створення"
 
@@ -1165,7 +1165,7 @@ msgstr ""
 
 #: .\orderpiqrApp\models\orders.py:48 .\orderpiqrApp\models\orders.py:63
 #: .\templates\manage\dashboard.html:221
-#: .\templates\manage\health\list.html:285
+#: .\templates\manage\health\list.html:322
 #: .\templates\manage\picklists\detail.html:9
 #: .\templates\manage\picklists\list.html:76 .\templates\shopify\app.html:210
 msgid "Order"
@@ -1178,7 +1178,7 @@ msgstr "Замовлення"
 msgid "Orders"
 msgstr "Замовлення"
 
-#: .\orderpiqrApp\models\orders.py:65 .\orderpiqrApp\models\picklists.py:90
+#: .\orderpiqrApp\models\orders.py:65 .\orderpiqrApp\models\picklists.py:94
 #: .\orderpiqrApp\utils\qr_pdf_generator.py:92
 #: .\templates\manage\inventory\add_correction.html:48
 #: .\templates\manage\orders\form.html:366
@@ -1204,7 +1204,7 @@ msgid "Source Order"
 msgstr "Вихідне замовлення"
 
 #: .\orderpiqrApp\models\picklists.py:24
-#: .\orderpiqrApp\models\scan_events.py:70
+#: .\orderpiqrApp\models\scan_events.py:78
 msgid "Picklist Code"
 msgstr "Код листа комплектації"
 
@@ -1221,15 +1221,15 @@ msgstr "Початок комплектації"
 msgid "Pick Time"
 msgstr "Час комплектації"
 
-#: .\orderpiqrApp\models\picklists.py:33 .\orderpiqrApp\models\picklists.py:91
+#: .\orderpiqrApp\models\picklists.py:33 .\orderpiqrApp\models\picklists.py:95
 msgid "Time Taken"
 msgstr "Витрачений час"
 
-#: .\orderpiqrApp\models\picklists.py:34 .\orderpiqrApp\models\picklists.py:92
+#: .\orderpiqrApp\models\picklists.py:34 .\orderpiqrApp\models\picklists.py:96
 msgid "Successful"
 msgstr "Успішно"
 
-#: .\orderpiqrApp\models\picklists.py:41 .\orderpiqrApp\models\picklists.py:89
+#: .\orderpiqrApp\models\picklists.py:41 .\orderpiqrApp\models\picklists.py:93
 msgid "Pick List"
 msgstr "Лист комплектації"
 
@@ -1271,32 +1271,48 @@ msgstr "Недостатньо запасів"
 msgid "Wrong product"
 msgstr "Не той товар"
 
-#: .\orderpiqrApp\models\picklists.py:93
+#: .\orderpiqrApp\models\picklists.py:76
+#| msgid "confirmed by hand, not scanned"
+msgid "Confirmed by hand"
+msgstr "Підтверджено вручну"
+
+#: .\orderpiqrApp\models\picklists.py:77
+#: .\templates\manage\health\list.html:112
+#| msgid "Barcode does not scan"
+msgid "No code to scan"
+msgstr "Немає коду для сканування"
+
+#: .\orderpiqrApp\models\picklists.py:97
 msgid "Outcome"
 msgstr "Результат"
 
-#: .\orderpiqrApp\models\picklists.py:95
+#: .\orderpiqrApp\models\picklists.py:99
 msgid "Short Reason"
 msgstr "Причина нестачі"
 
-#: .\orderpiqrApp\models\picklists.py:103
+#: .\orderpiqrApp\models\picklists.py:107
 msgid "Client Pick Id"
 msgstr "ID комплектації (пристрій)"
 
-#: .\orderpiqrApp\models\picklists.py:119
+#: .\orderpiqrApp\models\picklists.py:123
 msgid "Scan Verified"
 msgstr "Сканування підтверджено"
 
-#: .\orderpiqrApp\models\picklists.py:122
+#: .\orderpiqrApp\models\picklists.py:140
+#| msgid "Invalid reason"
+msgid "Unverified Reason"
+msgstr "Причина відсутності перевірки"
+
+#: .\orderpiqrApp\models\picklists.py:145
 msgid "Product Pick"
 msgstr "Комплектація товару"
 
-#: .\orderpiqrApp\models\picklists.py:123
+#: .\orderpiqrApp\models\picklists.py:146
 #: .\templates\manage\picklists\detail.html:112
 msgid "Product Picks"
 msgstr "Комплектації товарів"
 
-#: .\orderpiqrApp\models\picklists.py:149
+#: .\orderpiqrApp\models\picklists.py:172
 #, python-format
 msgid "Pick of %(product)s in PickList %(picklist_id)s"
 msgstr "Комплектація %(product)s у листі комплектації %(picklist_id)s"
@@ -1370,10 +1386,10 @@ msgid "Additional description or guidance for this setting."
 msgstr "Додатковий опис або вказівки щодо цього параметра."
 
 #: .\orderpiqrApp\models\preferences.py:27
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\manage\dashboard.html:275
-#: .\templates\manage\health\list.html:239
-#: .\templates\manage\health\list.html:434
+#: .\templates\manage\health\list.html:276
+#: .\templates\manage\health\list.html:471
 #: .\templates\manage\settings\api_tokens.html:52
 msgid "Type"
 msgstr "Тип"
@@ -1423,7 +1439,7 @@ msgid "Customer setting values"
 msgstr "Значення параметрів клієнта"
 
 #: .\orderpiqrApp\models\products.py:10
-#: .\orderpiqrApp\views\manage_views.py:2322 .\templates\index.html:237
+#: .\orderpiqrApp\views\manage_views.py:2333 .\templates\index.html:237
 #: .\templates\manage\products\form.html:19
 msgid "Product Code"
 msgstr "Код товару"
@@ -1521,44 +1537,48 @@ msgid "Short pick declared"
 msgstr "Заявлено нестачу"
 
 #: .\orderpiqrApp\models\scan_events.py:38
+msgid "Line had no code to scan"
+msgstr "Позиція не мала коду для сканування"
+
+#: .\orderpiqrApp\models\scan_events.py:45
 msgid "Info"
 msgstr "Інформація"
 
-#: .\orderpiqrApp\models\scan_events.py:39
+#: .\orderpiqrApp\models\scan_events.py:46
 msgid "Warning"
 msgstr "Попередження"
 
-#: .\orderpiqrApp\models\scan_events.py:40
+#: .\orderpiqrApp\models\scan_events.py:47
 #: .\templates\errors\base_error.html:8 .\templates\errors\base_error.html:264
 msgid "Error"
 msgstr "Помилка"
 
-#: .\orderpiqrApp\models\scan_events.py:62
+#: .\orderpiqrApp\models\scan_events.py:70
 msgid "Event Type"
 msgstr "Тип події"
 
-#: .\orderpiqrApp\models\scan_events.py:63
+#: .\orderpiqrApp\models\scan_events.py:71
 msgid "Severity"
 msgstr "Рівень"
 
-#: .\orderpiqrApp\models\scan_events.py:69
-#: .\templates\manage\health\list.html:436
+#: .\orderpiqrApp\models\scan_events.py:77
+#: .\templates\manage\health\list.html:473
 msgid "Scanned Code"
 msgstr "Відсканований код"
 
-#: .\orderpiqrApp\models\scan_events.py:74
+#: .\orderpiqrApp\models\scan_events.py:82
 msgid "Build"
 msgstr "Збірка"
 
-#: .\orderpiqrApp\models\scan_events.py:77
+#: .\orderpiqrApp\models\scan_events.py:85
 msgid "Client Timestamp"
 msgstr "Час на пристрої"
 
-#: .\orderpiqrApp\models\scan_events.py:81
+#: .\orderpiqrApp\models\scan_events.py:89
 msgid "Scan Event"
 msgstr "Подія сканування"
 
-#: .\orderpiqrApp\models\scan_events.py:82
+#: .\orderpiqrApp\models\scan_events.py:90
 msgid "Scan Events"
 msgstr "Події сканування"
 
@@ -1648,7 +1668,7 @@ msgstr "Назва"
 
 #: .\orderpiqrApp\utils\qr_pdf_generator.py:92
 #: .\templates\manage\dashboard.html:276
-#: .\templates\manage\health\list.html:362
+#: .\templates\manage\health\list.html:399
 #: .\templates\manage\products\list.html:96
 msgid "Code"
 msgstr "Код"
@@ -1867,7 +1887,7 @@ msgstr "У нас технічні неполадки. Спробуйте ще �
 
 #: .\orderpiqrApp\views\integration_views.py:39
 #: .\orderpiqrApp\views\integration_views.py:78
-#: .\orderpiqrApp\views\integration_views.py:304
+#: .\orderpiqrApp\views\integration_views.py:305
 #: .\orderpiqrApp\views\manage_views.py:79
 msgid "No customer profile found for your account."
 msgstr "Для вашого облікового запису не знайдено профілю клієнта."
@@ -1914,26 +1934,23 @@ msgstr ""
 "Цього товару більше немає в списку. Синхронізуйте ще раз і спробуйте знову."
 
 #: .\orderpiqrApp\views\integration_views.py:192
-#| msgid "no product with that code"
 msgid "No product in your catalogue has that code."
 msgstr "Жоден товар у вашому каталозі не має такого коду."
 
 #: .\orderpiqrApp\views\integration_views.py:193
-#| msgid "A short description of the product"
 msgid "Enter the code printed on the product."
 msgstr "Введіть код, надрукований на товарі."
 
 #: .\orderpiqrApp\views\integration_views.py:194
-#| msgid "no product with that code"
 msgid "Another product already uses that code."
 msgstr "Інший товар уже використовує цей код."
 
 #: .\orderpiqrApp\views\integration_views.py:195
-#: .\orderpiqrApp\views\integration_views.py:269
+#: .\orderpiqrApp\views\integration_views.py:270
 msgid "That change could not be applied."
 msgstr "Не вдалося застосувати цю зміну."
 
-#: .\orderpiqrApp\views\integration_views.py:239
+#: .\orderpiqrApp\views\integration_views.py:240
 msgid ""
 "Re-sync queued. It runs in the background; the counts on this page update as"
 " it works through your catalogue."
@@ -1941,22 +1958,22 @@ msgstr ""
 "Повторну синхронізацію додано в чергу. Вона виконується у фоновому режимі; "
 "показники на цій сторінці оновлюються, доки вона опрацьовує ваш каталог."
 
-#: .\orderpiqrApp\views\integration_views.py:261
+#: .\orderpiqrApp\views\integration_views.py:262
 #, python-format
 msgid "%(product)s can now be scanned as %(code)s."
 msgstr "%(product)s тепер можна сканувати як %(code)s."
 
-#: .\orderpiqrApp\views\integration_views.py:267
+#: .\orderpiqrApp\views\integration_views.py:268
 #, python-format
 msgid "Variant linked to %(code)s."
 msgstr "Варіант пов’язано з %(code)s."
 
-#: .\orderpiqrApp\views\integration_views.py:321
+#: .\orderpiqrApp\views\integration_views.py:322
 msgid "API token created. Copy it now – it will not be shown again."
 msgstr ""
 "Токен API створено. Скопіюйте його зараз — він більше не відображатиметься."
 
-#: .\orderpiqrApp\views\integration_views.py:327
+#: .\orderpiqrApp\views\integration_views.py:328
 msgid "API token revoked."
 msgstr "Токен API відкликано."
 
@@ -1990,84 +2007,84 @@ msgstr "Значення має бути числом"
 msgid "Inventory updated"
 msgstr "Запаси оновлено"
 
-#: .\orderpiqrApp\views\manage_views.py:185
+#: .\orderpiqrApp\views\manage_views.py:191
 #, python-brace-format
 msgid "Barcode '{code}' is the same as the product code."
 msgstr "Штрих-код '{code}' збігається з кодом товару."
 
-#: .\orderpiqrApp\views\manage_views.py:187
+#: .\orderpiqrApp\views\manage_views.py:193
 #, python-brace-format
 msgid "Barcode '{code}' is already in use by another product."
 msgstr "Штрих-код '{code}' вже використовує інший товар."
 
-#: .\orderpiqrApp\views\manage_views.py:271
-#: .\orderpiqrApp\views\manage_views.py:336
+#: .\orderpiqrApp\views\manage_views.py:277
+#: .\orderpiqrApp\views\manage_views.py:342
 msgid "Product code is required."
 msgstr "Код товару обов’язковий."
 
-#: .\orderpiqrApp\views\manage_views.py:273
-#: .\orderpiqrApp\views\manage_views.py:338
-#: .\orderpiqrApp\views\manage_views.py:528
+#: .\orderpiqrApp\views\manage_views.py:279
+#: .\orderpiqrApp\views\manage_views.py:344
+#: .\orderpiqrApp\views\manage_views.py:534
 msgid "A product with this code already exists."
 msgstr "Товар із таким кодом уже існує."
 
-#: .\orderpiqrApp\views\manage_views.py:275
-#: .\orderpiqrApp\views\manage_views.py:340
+#: .\orderpiqrApp\views\manage_views.py:281
+#: .\orderpiqrApp\views\manage_views.py:346
 msgid "Description is required."
 msgstr "Опис обов’язковий."
 
-#: .\orderpiqrApp\views\manage_views.py:292
+#: .\orderpiqrApp\views\manage_views.py:298
 #, python-brace-format
 msgid "Product '{code}' created successfully."
 msgstr "Товар '{code}' успішно створено."
 
-#: .\orderpiqrApp\views\manage_views.py:359
+#: .\orderpiqrApp\views\manage_views.py:365
 #, python-brace-format
 msgid "Product '{code}' updated successfully."
 msgstr "Товар '{code}' успішно оновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:371
-#: .\orderpiqrApp\views\manage_views.py:391
-#: .\orderpiqrApp\views\manage_views.py:483
-#: .\orderpiqrApp\views\manage_views.py:791
-#: .\orderpiqrApp\views\manage_views.py:1044
-#: .\orderpiqrApp\views\manage_views.py:1284
-#: .\orderpiqrApp\views\manage_views.py:1861
-#: .\orderpiqrApp\views\manage_views.py:2228
+#: .\orderpiqrApp\views\manage_views.py:377
+#: .\orderpiqrApp\views\manage_views.py:397
+#: .\orderpiqrApp\views\manage_views.py:489
+#: .\orderpiqrApp\views\manage_views.py:797
+#: .\orderpiqrApp\views\manage_views.py:1050
+#: .\orderpiqrApp\views\manage_views.py:1290
+#: .\orderpiqrApp\views\manage_views.py:1872
+#: .\orderpiqrApp\views\manage_views.py:2239
 msgid "No customer found."
 msgstr "Клієнта не знайдено."
 
-#: .\orderpiqrApp\views\manage_views.py:378
+#: .\orderpiqrApp\views\manage_views.py:384
 #, python-brace-format
 msgid "Product '{code}' deleted."
 msgstr "Товар '{code}' видалено."
 
-#: .\orderpiqrApp\views\manage_views.py:380
-#: .\orderpiqrApp\views\manage_views.py:387
-#: .\orderpiqrApp\views\manage_views.py:479
-#: .\orderpiqrApp\views\manage_views.py:787
-#: .\orderpiqrApp\views\manage_views.py:1053
-#: .\orderpiqrApp\views\manage_views.py:1280
-#: .\orderpiqrApp\views\manage_views.py:1857
-#: .\orderpiqrApp\views\manage_views.py:2224
+#: .\orderpiqrApp\views\manage_views.py:386
+#: .\orderpiqrApp\views\manage_views.py:393
+#: .\orderpiqrApp\views\manage_views.py:485
+#: .\orderpiqrApp\views\manage_views.py:793
+#: .\orderpiqrApp\views\manage_views.py:1059
+#: .\orderpiqrApp\views\manage_views.py:1286
+#: .\orderpiqrApp\views\manage_views.py:1868
+#: .\orderpiqrApp\views\manage_views.py:2235
 msgid "Invalid request method."
 msgstr "Недійсний метод запиту."
 
-#: .\orderpiqrApp\views\manage_views.py:396
-#: .\orderpiqrApp\views\manage_views.py:490
-#: .\orderpiqrApp\views\manage_views.py:796
-#: .\orderpiqrApp\views\manage_views.py:1289
-#: .\orderpiqrApp\views\manage_views.py:1866
-#: .\orderpiqrApp\views\manage_views.py:2237
+#: .\orderpiqrApp\views\manage_views.py:402
+#: .\orderpiqrApp\views\manage_views.py:496
+#: .\orderpiqrApp\views\manage_views.py:802
+#: .\orderpiqrApp\views\manage_views.py:1295
+#: .\orderpiqrApp\views\manage_views.py:1877
+#: .\orderpiqrApp\views\manage_views.py:2248
 msgid "Invalid request."
 msgstr "Недійсний запит."
 
-#: .\orderpiqrApp\views\manage_views.py:407
-#: .\orderpiqrApp\views\manage_views.py:411
+#: .\orderpiqrApp\views\manage_views.py:413
+#: .\orderpiqrApp\views\manage_views.py:417
 msgid "No products selected."
 msgstr "Не вибрано жодного товару."
 
-#: .\orderpiqrApp\views\manage_views.py:421
+#: .\orderpiqrApp\views\manage_views.py:427
 #, python-format
 msgid "%(count)s product deleted."
 msgid_plural "%(count)s products deleted."
@@ -2076,7 +2093,7 @@ msgstr[1] "Видалено %(count)s товари."
 msgstr[2] "Видалено %(count)s товарів."
 msgstr[3] "Видалено %(count)s товарів."
 
-#: .\orderpiqrApp\views\manage_views.py:426
+#: .\orderpiqrApp\views\manage_views.py:432
 #, python-format
 msgid "%(count)s product skipped because it is used in orders."
 msgid_plural "%(count)s products skipped because they are used in orders."
@@ -2088,7 +2105,7 @@ msgstr[2] ""
 msgstr[3] ""
 "Пропущено %(count)s товарів, бо вони використовуються в замовленнях."
 
-#: .\orderpiqrApp\views\manage_views.py:433
+#: .\orderpiqrApp\views\manage_views.py:439
 #, python-format
 msgid "%(count)s product activated."
 msgid_plural "%(count)s products activated."
@@ -2097,7 +2114,7 @@ msgstr[1] "Активовано %(count)s товари."
 msgstr[2] "Активовано %(count)s товарів."
 msgstr[3] "Активовано %(count)s товарів."
 
-#: .\orderpiqrApp\views\manage_views.py:439
+#: .\orderpiqrApp\views\manage_views.py:445
 #, python-format
 msgid "%(count)s product deactivated."
 msgid_plural "%(count)s products deactivated."
@@ -2106,7 +2123,7 @@ msgstr[1] "Деактивовано %(count)s товари."
 msgstr[2] "Деактивовано %(count)s товарів."
 msgstr[3] "Деактивовано %(count)s товарів."
 
-#: .\orderpiqrApp\views\manage_views.py:446
+#: .\orderpiqrApp\views\manage_views.py:452
 #, python-format
 msgid "%(count)s product updated."
 msgid_plural "%(count)s products updated."
@@ -2115,20 +2132,20 @@ msgstr[1] "Оновлено %(count)s товари."
 msgstr[2] "Оновлено %(count)s товарів."
 msgstr[3] "Оновлено %(count)s товарів."
 
-#: .\orderpiqrApp\views\manage_views.py:454
+#: .\orderpiqrApp\views\manage_views.py:460
 msgid "Enter the product code to merge into."
 msgstr "Введіть код товару, у який об’єднати."
 
-#: .\orderpiqrApp\views\manage_views.py:458
+#: .\orderpiqrApp\views\manage_views.py:464
 #, python-brace-format
 msgid "No product with code '{code}' found."
 msgstr "Товар з кодом '{code}' не знайдено."
 
-#: .\orderpiqrApp\views\manage_views.py:461
+#: .\orderpiqrApp\views\manage_views.py:467
 msgid "Select at least one other product to merge."
 msgstr "Виберіть щонайменше один інший товар для об’єднання."
 
-#: .\orderpiqrApp\views\manage_views.py:468
+#: .\orderpiqrApp\views\manage_views.py:474
 #, python-format
 msgid ""
 "%(count)s product merged into '%(code)s'. Its code remains scannable as a "
@@ -2149,64 +2166,64 @@ msgstr[3] ""
 "Об’єднано %(count)s товарів у «%(code)s». Їхні коди залишаються скануваними "
 "як штрих-коди."
 
-#: .\orderpiqrApp\views\manage_views.py:472
-#: .\orderpiqrApp\views\manage_views.py:901
+#: .\orderpiqrApp\views\manage_views.py:478
+#: .\orderpiqrApp\views\manage_views.py:907
 msgid "Unknown action."
 msgstr "Невідома дія."
 
-#: .\orderpiqrApp\views\manage_views.py:497
+#: .\orderpiqrApp\views\manage_views.py:503
 msgid "Invalid field."
 msgstr "Недійсне поле."
 
-#: .\orderpiqrApp\views\manage_views.py:502
-#: .\orderpiqrApp\views\manage_views.py:2231
-#: .\orderpiqrApp\views\manage_views.py:2289
-#: .\orderpiqrApp\views\manage_views.py:2355
+#: .\orderpiqrApp\views\manage_views.py:508
+#: .\orderpiqrApp\views\manage_views.py:2242
+#: .\orderpiqrApp\views\manage_views.py:2300
+#: .\orderpiqrApp\views\manage_views.py:2366
 msgid "Inventory management is not enabled."
 msgstr "Керування запасами не увімкнено."
 
-#: .\orderpiqrApp\views\manage_views.py:506
+#: .\orderpiqrApp\views\manage_views.py:512
 msgid "Quantity cannot be negative."
 msgstr "Кількість не може бути від’ємною."
 
-#: .\orderpiqrApp\views\manage_views.py:508
-#: .\orderpiqrApp\views\manage_views.py:2388
+#: .\orderpiqrApp\views\manage_views.py:514
+#: .\orderpiqrApp\views\manage_views.py:2399
 msgid "Invalid quantity value."
 msgstr "Недійсне значення кількості."
 
-#: .\orderpiqrApp\views\manage_views.py:517
+#: .\orderpiqrApp\views\manage_views.py:523
 msgid "Inline edit from admin panel"
 msgstr "Швидке редагування з панелі адміністратора"
 
-#: .\orderpiqrApp\views\manage_views.py:519
+#: .\orderpiqrApp\views\manage_views.py:525
 msgid "Inventory updated."
 msgstr "Запаси оновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:526
+#: .\orderpiqrApp\views\manage_views.py:532
 msgid "This field cannot be empty."
 msgstr "Це поле не може бути порожнім."
 
-#: .\orderpiqrApp\views\manage_views.py:536
+#: .\orderpiqrApp\views\manage_views.py:542
 msgid "Updated. The previous code remains scannable as an extra barcode."
 msgstr ""
 "Оновлено. Попередній код залишається скануваним як додатковий штрих-код."
 
-#: .\orderpiqrApp\views\manage_views.py:537
 #: .\orderpiqrApp\views\manage_views.py:543
+#: .\orderpiqrApp\views\manage_views.py:549
 msgid "Updated."
 msgstr "Оновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:558
-#: .\orderpiqrApp\views\manage_views.py:1068
+#: .\orderpiqrApp\views\manage_views.py:564
+#: .\orderpiqrApp\views\manage_views.py:1074
 msgid "Please select a CSV file."
 msgstr "Виберіть файл CSV."
 
-#: .\orderpiqrApp\views\manage_views.py:562
-#: .\orderpiqrApp\views\manage_views.py:1072
+#: .\orderpiqrApp\views\manage_views.py:568
+#: .\orderpiqrApp\views\manage_views.py:1078
 msgid "Please upload a valid CSV file."
 msgstr "Завантажте дійсний файл CSV."
 
-#: .\orderpiqrApp\views\manage_views.py:614
+#: .\orderpiqrApp\views\manage_views.py:620
 msgid ""
 "No products were imported: every row is missing a product code or "
 "description. Please check the CSV format below."
@@ -2214,12 +2231,12 @@ msgstr ""
 "Жодного товару не імпортовано: у кожному рядку бракує коду товару або опису."
 " Перевірте формат CSV нижче."
 
-#: .\orderpiqrApp\views\manage_views.py:619
+#: .\orderpiqrApp\views\manage_views.py:625
 #, python-brace-format
 msgid "Import completed: {created} created, {updated} updated."
 msgstr "Імпорт завершено: створено {created}, оновлено {updated}."
 
-#: .\orderpiqrApp\views\manage_views.py:624
+#: .\orderpiqrApp\views\manage_views.py:630
 #, python-format
 msgid ""
 "%(count)s row was skipped because the product code or description was empty "
@@ -2240,13 +2257,13 @@ msgstr[3] ""
 "Пропущено %(count)s рядків, бо в них не було коду товару або опису (рядки: "
 "%(rows)s)."
 
-#: .\orderpiqrApp\views\manage_views.py:640
-#: .\orderpiqrApp\views\manage_views.py:1151
+#: .\orderpiqrApp\views\manage_views.py:646
+#: .\orderpiqrApp\views\manage_views.py:1157
 #, python-brace-format
 msgid "Error processing CSV: {error}"
 msgstr "Помилка обробки CSV: {error}"
 
-#: .\orderpiqrApp\views\manage_views.py:817
+#: .\orderpiqrApp\views\manage_views.py:823
 #, python-format
 msgid "%(count)s order deleted."
 msgid_plural "%(count)s orders deleted."
@@ -2255,7 +2272,7 @@ msgstr[1] "Видалено %(count)s замовлення."
 msgstr[2] "Видалено %(count)s замовлень."
 msgstr[3] "Видалено %(count)s замовлень."
 
-#: .\orderpiqrApp\views\manage_views.py:822
+#: .\orderpiqrApp\views\manage_views.py:828
 #, python-format
 msgid "%(count)s in-progress order skipped."
 msgid_plural "%(count)s in-progress orders skipped."
@@ -2264,7 +2281,7 @@ msgstr[1] "Пропущено %(count)s замовлення, що викону�
 msgstr[2] "Пропущено %(count)s замовлень, що виконуються."
 msgstr[3] "Пропущено %(count)s замовлень, що виконуються."
 
-#: .\orderpiqrApp\views\manage_views.py:842
+#: .\orderpiqrApp\views\manage_views.py:848
 #, python-format
 msgid "%(count)s order added to the queue."
 msgid_plural "%(count)s orders added to the queue."
@@ -2273,7 +2290,7 @@ msgstr[1] "До черги додано %(count)s замовлення."
 msgstr[2] "До черги додано %(count)s замовлень."
 msgstr[3] "До черги додано %(count)s замовлень."
 
-#: .\orderpiqrApp\views\manage_views.py:847
+#: .\orderpiqrApp\views\manage_views.py:853
 #, python-format
 msgid "%(count)s order skipped (not draft)."
 msgid_plural "%(count)s orders skipped (not draft)."
@@ -2282,7 +2299,7 @@ msgstr[1] "Пропущено %(count)s замовлення (не чернет�
 msgstr[2] "Пропущено %(count)s замовлень (не чернетки)."
 msgstr[3] "Пропущено %(count)s замовлень (не чернетки)."
 
-#: .\orderpiqrApp\views\manage_views.py:857
+#: .\orderpiqrApp\views\manage_views.py:863
 #, python-format
 msgid "%(count)s order removed from the queue."
 msgid_plural "%(count)s orders removed from the queue."
@@ -2291,7 +2308,7 @@ msgstr[1] "З черги вилучено %(count)s замовлення."
 msgstr[2] "З черги вилучено %(count)s замовлень."
 msgstr[3] "З черги вилучено %(count)s замовлень."
 
-#: .\orderpiqrApp\views\manage_views.py:862
+#: .\orderpiqrApp\views\manage_views.py:868
 #, python-format
 msgid "%(count)s order skipped (not queued)."
 msgid_plural "%(count)s orders skipped (not queued)."
@@ -2300,7 +2317,7 @@ msgstr[1] "Пропущено %(count)s замовлення (не в черзі
 msgstr[2] "Пропущено %(count)s замовлень (не в черзі)."
 msgstr[3] "Пропущено %(count)s замовлень (не в черзі)."
 
-#: .\orderpiqrApp\views\manage_views.py:891
+#: .\orderpiqrApp\views\manage_views.py:897
 #, python-format
 msgid "%(count)s order reset to draft."
 msgid_plural "%(count)s orders reset to draft."
@@ -2309,7 +2326,7 @@ msgstr[1] "Повернуто до чернетки %(count)s замовленн
 msgstr[2] "Повернуто до чернетки %(count)s замовлень."
 msgstr[3] "Повернуто до чернетки %(count)s замовлень."
 
-#: .\orderpiqrApp\views\manage_views.py:896
+#: .\orderpiqrApp\views\manage_views.py:902
 #, python-format
 msgid "%(count)s order skipped (already draft, completed or cancelled)."
 msgid_plural ""
@@ -2323,79 +2340,79 @@ msgstr[2] ""
 msgstr[3] ""
 "Пропущено %(count)s замовлень (уже чернетки, завершені або скасовані)."
 
-#: .\orderpiqrApp\views\manage_views.py:927
-#: .\orderpiqrApp\views\manage_views.py:1001
+#: .\orderpiqrApp\views\manage_views.py:933
+#: .\orderpiqrApp\views\manage_views.py:1007
 msgid "Order code is required."
 msgstr "Код замовлення обов’язковий."
 
-#: .\orderpiqrApp\views\manage_views.py:932
-#: .\orderpiqrApp\views\manage_views.py:1006
+#: .\orderpiqrApp\views\manage_views.py:938
+#: .\orderpiqrApp\views\manage_views.py:1012
 msgid "At least one product is required."
 msgstr "Потрібен щонайменше один товар."
 
-#: .\orderpiqrApp\views\manage_views.py:968
+#: .\orderpiqrApp\views\manage_views.py:974
 #, python-brace-format
 msgid "Order '{code}' created successfully."
 msgstr "Замовлення '{code}' успішно створено."
 
-#: .\orderpiqrApp\views\manage_views.py:1032
+#: .\orderpiqrApp\views\manage_views.py:1038
 #, python-brace-format
 msgid "Order '{code}' updated successfully."
 msgstr "Замовлення '{code}' успішно оновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:1051
+#: .\orderpiqrApp\views\manage_views.py:1057
 #, python-brace-format
 msgid "Order '{code}' deleted."
 msgstr "Замовлення '{code}' видалено."
 
-#: .\orderpiqrApp\views\manage_views.py:1091
+#: .\orderpiqrApp\views\manage_views.py:1097
 #, python-brace-format
 msgid "row {row}: missing order code or product code"
 msgstr "рядок {row}: відсутній код замовлення або код товару"
 
-#: .\orderpiqrApp\views\manage_views.py:1107
+#: .\orderpiqrApp\views\manage_views.py:1113
 #, python-brace-format
 msgid "order {order} already exists"
 msgstr "замовлення {order} уже існує"
 
-#: .\orderpiqrApp\views\manage_views.py:1130
+#: .\orderpiqrApp\views\manage_views.py:1136
 #, python-brace-format
 msgid "order {order}: unknown product {product}"
 msgstr "замовлення {order}: невідомий товар {product}"
 
-#: .\orderpiqrApp\views\manage_views.py:1135
+#: .\orderpiqrApp\views\manage_views.py:1141
 #, python-brace-format
 msgid "No orders were imported: {reasons}"
 msgstr "Жодного замовлення не імпортовано: {reasons}"
 
-#: .\orderpiqrApp\views\manage_views.py:1136
+#: .\orderpiqrApp\views\manage_views.py:1142
 msgid "the file contains no valid rows."
 msgstr "файл не містить дійсних рядків."
 
-#: .\orderpiqrApp\views\manage_views.py:1139
+#: .\orderpiqrApp\views\manage_views.py:1145
 #, python-brace-format
 msgid "Import completed: {orders} orders created with {lines} lines."
 msgstr "Імпорт завершено: створено замовлень — {orders}, рядків — {lines}."
 
-#: .\orderpiqrApp\views\manage_views.py:1143
+#: .\orderpiqrApp\views\manage_views.py:1149
 #, python-brace-format
 msgid "Some rows could not be imported: {reasons}"
 msgstr "Деякі рядки не вдалося імпортувати: {reasons}"
 
-#: .\orderpiqrApp\views\manage_views.py:1257
+#: .\orderpiqrApp\views\manage_views.py:1263
 msgid "Picklist marked as completed."
 msgstr "Лист комплектації позначено як завершений."
 
-#: .\orderpiqrApp\views\manage_views.py:1263
+#: .\orderpiqrApp\views\manage_views.py:1269
 msgid "Picklist archived."
 msgstr "Лист комплектації заархівовано."
 
-#: .\orderpiqrApp\views\manage_views.py:1298
-#: .\orderpiqrApp\views\manage_views.py:1302
+#: .\orderpiqrApp\views\manage_views.py:1304
+#: .\orderpiqrApp\views\manage_views.py:1308
 msgid "No picklists selected."
 msgstr "Не вибрано жодного листа комплектації."
 
-#: .\orderpiqrApp\views\manage_views.py:1327
+#: .\orderpiqrApp\views\manage_views.py:1333
 #, python-format
 msgid "%(count)s picklist marked as completed."
 msgid_plural "%(count)s picklists marked as completed."
@@ -2404,7 +2421,7 @@ msgstr[1] "%(count)s листи комплектації позначено як
 msgstr[2] "%(count)s листів комплектації позначено як завершені."
 msgstr[3] "%(count)s листа комплектації позначено як завершені."
 
-#: .\orderpiqrApp\views\manage_views.py:1332
+#: .\orderpiqrApp\views\manage_views.py:1338
 #, python-format
 msgid "%(count)s picklist skipped (already marked)."
 msgid_plural "%(count)s picklists skipped (already marked)."
@@ -2413,7 +2430,7 @@ msgstr[1] "%(count)s листи комплектації пропущено (в�
 msgstr[2] "%(count)s листів комплектації пропущено (вже позначено)."
 msgstr[3] "%(count)s листа комплектації пропущено (вже позначено)."
 
-#: .\orderpiqrApp\views\manage_views.py:1350
+#: .\orderpiqrApp\views\manage_views.py:1356
 #, python-format
 msgid "%(count)s picklist archived."
 msgid_plural "%(count)s picklists archived."
@@ -2422,7 +2439,7 @@ msgstr[1] "%(count)s листи комплектації заархівован�
 msgstr[2] "%(count)s листів комплектації заархівовано."
 msgstr[3] "%(count)s листа комплектації заархівовано."
 
-#: .\orderpiqrApp\views\manage_views.py:1355
+#: .\orderpiqrApp\views\manage_views.py:1361
 #, python-format
 msgid "%(count)s picklist skipped (already archived)."
 msgid_plural "%(count)s picklists skipped (already archived)."
@@ -2431,37 +2448,37 @@ msgstr[1] "%(count)s листи комплектації пропущено (в�
 msgstr[2] "%(count)s листів комплектації пропущено (вже заархівовано)."
 msgstr[3] "%(count)s листа комплектації пропущено (вже заархівовано)."
 
-#: .\orderpiqrApp\views\manage_views.py:1361
-#: .\orderpiqrApp\views\manage_views.py:1926
+#: .\orderpiqrApp\views\manage_views.py:1367
+#: .\orderpiqrApp\views\manage_views.py:1937
 msgid "Invalid action."
 msgstr "Неприпустима дія."
 
-#: .\orderpiqrApp\views\manage_views.py:1422
+#: .\orderpiqrApp\views\manage_views.py:1433
 msgid "Unknown device"
 msgstr "Невідомий пристрій"
 
-#: .\orderpiqrApp\views\manage_views.py:1801
+#: .\orderpiqrApp\views\manage_views.py:1812
 msgid "Device archived."
 msgstr "Пристрій заархівовано."
 
-#: .\orderpiqrApp\views\manage_views.py:1820
+#: .\orderpiqrApp\views\manage_views.py:1831
 msgid "Device restored."
 msgstr "Пристрій відновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:1842
+#: .\orderpiqrApp\views\manage_views.py:1853
 msgid "Devices with picked lists can only be archived."
 msgstr "Пристрої з відібраними листами можна лише заархівувати."
 
-#: .\orderpiqrApp\views\manage_views.py:1846
+#: .\orderpiqrApp\views\manage_views.py:1857
 msgid "Device deleted."
 msgstr "Пристрій видалено."
 
-#: .\orderpiqrApp\views\manage_views.py:1875
-#: .\orderpiqrApp\views\manage_views.py:1879
+#: .\orderpiqrApp\views\manage_views.py:1886
+#: .\orderpiqrApp\views\manage_views.py:1890
 msgid "No devices selected."
 msgstr "Не вибрано жодного пристрою."
 
-#: .\orderpiqrApp\views\manage_views.py:1885
+#: .\orderpiqrApp\views\manage_views.py:1896
 #, python-format
 msgid "%(count)s device archived."
 msgid_plural "%(count)s devices archived."
@@ -2470,7 +2487,7 @@ msgstr[1] "%(count)s пристрої заархівовано."
 msgstr[2] "%(count)s пристроїв заархівовано."
 msgstr[3] "%(count)s пристрою заархівовано."
 
-#: .\orderpiqrApp\views\manage_views.py:1890
+#: .\orderpiqrApp\views\manage_views.py:1901
 #, python-format
 msgid "%(count)s device skipped (already archived)."
 msgid_plural "%(count)s devices skipped (already archived)."
@@ -2479,7 +2496,7 @@ msgstr[1] "%(count)s пристрої пропущено (вже заархів�
 msgstr[2] "%(count)s пристроїв пропущено (вже заархівовано)."
 msgstr[3] "%(count)s пристрою пропущено (вже заархівовано)."
 
-#: .\orderpiqrApp\views\manage_views.py:1899
+#: .\orderpiqrApp\views\manage_views.py:1910
 #, python-format
 msgid "%(count)s device restored."
 msgid_plural "%(count)s devices restored."
@@ -2488,7 +2505,7 @@ msgstr[1] "%(count)s пристрої відновлено."
 msgstr[2] "%(count)s пристроїв відновлено."
 msgstr[3] "%(count)s пристрою відновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:1904
+#: .\orderpiqrApp\views\manage_views.py:1915
 #, python-format
 msgid "%(count)s device skipped (not archived)."
 msgid_plural "%(count)s devices skipped (not archived)."
@@ -2497,7 +2514,7 @@ msgstr[1] "%(count)s пристрої пропущено (не заархіво�
 msgstr[2] "%(count)s пристроїв пропущено (не заархівовано)."
 msgstr[3] "%(count)s пристрою пропущено (не заархівовано)."
 
-#: .\orderpiqrApp\views\manage_views.py:1915
+#: .\orderpiqrApp\views\manage_views.py:1926
 #, python-format
 msgid "%(count)s device deleted."
 msgid_plural "%(count)s devices deleted."
@@ -2506,7 +2523,7 @@ msgstr[1] "%(count)s пристрої видалено."
 msgstr[2] "%(count)s пристроїв видалено."
 msgstr[3] "%(count)s пристрою видалено."
 
-#: .\orderpiqrApp\views\manage_views.py:1920
+#: .\orderpiqrApp\views\manage_views.py:1931
 #, python-format
 msgid "%(count)s device with picked lists skipped (archive it instead)."
 msgid_plural ""
@@ -2524,60 +2541,60 @@ msgstr[3] ""
 "%(count)s пристрою з відібраними листами пропущено (натомість заархівуйте "
 "їх)."
 
-#: .\orderpiqrApp\views\manage_views.py:1959
+#: .\orderpiqrApp\views\manage_views.py:1970
 msgid "First name is required."
 msgstr "Ім’я обов’язкове."
 
-#: .\orderpiqrApp\views\manage_views.py:1961
+#: .\orderpiqrApp\views\manage_views.py:1972
 msgid "Email is required."
 msgstr "Email обов’язковий."
 
-#: .\orderpiqrApp\views\manage_views.py:1971
+#: .\orderpiqrApp\views\manage_views.py:1982
 msgid "Profile updated successfully."
 msgstr "Профіль успішно оновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:1980
+#: .\orderpiqrApp\views\manage_views.py:1991
 msgid "Current password is incorrect."
 msgstr "Поточний пароль неправильний."
 
-#: .\orderpiqrApp\views\manage_views.py:1982
+#: .\orderpiqrApp\views\manage_views.py:1993
 msgid "New password must be at least 8 characters."
 msgstr "Новий пароль має містити щонайменше 8 символів."
 
-#: .\orderpiqrApp\views\manage_views.py:1984
+#: .\orderpiqrApp\views\manage_views.py:1995
 msgid "New passwords do not match."
 msgstr "Нові паролі не збігаються."
 
-#: .\orderpiqrApp\views\manage_views.py:1993
+#: .\orderpiqrApp\views\manage_views.py:2004
 msgid "Password changed successfully."
 msgstr "Пароль успішно змінено."
 
-#: .\orderpiqrApp\views\manage_views.py:2000
-#: .\orderpiqrApp\views\manage_views.py:2035
-#: .\orderpiqrApp\views\manage_views.py:2057
+#: .\orderpiqrApp\views\manage_views.py:2011
+#: .\orderpiqrApp\views\manage_views.py:2046
+#: .\orderpiqrApp\views\manage_views.py:2068
 msgid "Picker account not found."
 msgstr "Обліковий запис комплектувальника не знайдено."
 
-#: .\orderpiqrApp\views\manage_views.py:2002
-#: .\orderpiqrApp\views\manage_views.py:2020
+#: .\orderpiqrApp\views\manage_views.py:2013
+#: .\orderpiqrApp\views\manage_views.py:2031
 msgid "Password must be at least 8 characters."
 msgstr "Пароль має містити щонайменше 8 символів."
 
-#: .\orderpiqrApp\views\manage_views.py:2007
+#: .\orderpiqrApp\views\manage_views.py:2018
 #, python-brace-format
 msgid "Password for picker account '{username}' updated."
 msgstr "Пароль для облікового запису комплектувальника '{username}' оновлено."
 
-#: .\orderpiqrApp\views\manage_views.py:2018
+#: .\orderpiqrApp\views\manage_views.py:2029
 msgid "This username is already taken."
 msgstr "Це ім’я користувача вже зайняте."
 
-#: .\orderpiqrApp\views\manage_views.py:2027
+#: .\orderpiqrApp\views\manage_views.py:2038
 #, python-brace-format
 msgid "Picker account '{username}' created."
 msgstr "Обліковий запис комплектувальника '{username}' створено."
 
-#: .\orderpiqrApp\views\manage_views.py:2050
+#: .\orderpiqrApp\views\manage_views.py:2061
 #, python-brace-format
 msgid ""
 "Login QR created for '{username}'. Print it now – it cannot be shown again."
@@ -2585,30 +2602,30 @@ msgstr ""
 "QR-код входу для '{username}' створено. Роздрукуйте його зараз — він більше "
 "не відображатиметься."
 
-#: .\orderpiqrApp\views\manage_views.py:2063
+#: .\orderpiqrApp\views\manage_views.py:2074
 #, python-brace-format
 msgid "Login QR for '{username}' revoked. Printed copies no longer work."
 msgstr ""
 "QR-код входу для '{username}' відкликано. Роздруковані копії більше не "
 "діють."
 
-#: .\orderpiqrApp\views\manage_views.py:2147
+#: .\orderpiqrApp\views\manage_views.py:2158
 msgid "Settings saved successfully."
 msgstr "Налаштування успішно збережено."
 
-#: .\orderpiqrApp\views\manage_views.py:2167
+#: .\orderpiqrApp\views\manage_views.py:2178
 msgid "Inventory management is not enabled for your account."
 msgstr "Керування запасами не увімкнено для вашого облікового запису."
 
-#: .\orderpiqrApp\views\manage_views.py:2240
+#: .\orderpiqrApp\views\manage_views.py:2251
 msgid "No logs selected."
 msgstr "Не вибрано жодного запису журналу."
 
-#: .\orderpiqrApp\views\manage_views.py:2250
+#: .\orderpiqrApp\views\manage_views.py:2261
 msgid "No valid logs found."
 msgstr "Дійсних записів журналу не знайдено."
 
-#: .\orderpiqrApp\views\manage_views.py:2274
+#: .\orderpiqrApp\views\manage_views.py:2285
 #, python-format
 msgid "%(count)s log entry deleted and inventory reverted."
 msgid_plural "%(count)s log entries deleted and inventory reverted."
@@ -2617,32 +2634,32 @@ msgstr[1] "Видалено %(count)s записи журналу, зміни з
 msgstr[2] "Видалено %(count)s записів журналу, зміни запасів скасовано."
 msgstr[3] "Видалено %(count)s записів журналу, зміни запасів скасовано."
 
-#: .\orderpiqrApp\views\manage_views.py:2322
+#: .\orderpiqrApp\views\manage_views.py:2333
 #: .\templates\manage\inventory\logs.html:76
 msgid "Date/Time"
 msgstr "Дата/час"
 
-#: .\orderpiqrApp\views\manage_views.py:2322
+#: .\orderpiqrApp\views\manage_views.py:2333
 msgid "Product Description"
 msgstr "Опис товару"
 
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 msgid "Old Qty"
 msgstr "Стара к-сть"
 
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 msgid "New Qty"
 msgstr "Нова к-сть"
 
-#: .\orderpiqrApp\views\manage_views.py:2382
+#: .\orderpiqrApp\views\manage_views.py:2393
 msgid "Inventory correction added successfully."
 msgstr "Коригування запасів успішно додано."
 
-#: .\orderpiqrApp\views\manage_views.py:2386
+#: .\orderpiqrApp\views\manage_views.py:2397
 msgid "Product not found."
 msgstr "Товар не знайдено."
 
-#: .\orderpiqrApp\views\manage_views.py:2401
+#: .\orderpiqrApp\views\manage_views.py:2412
 msgid "You have been logged out successfully."
 msgstr "Ви успішно вийшли з системи."
 
@@ -2696,24 +2713,24 @@ msgstr "Замовлення не виконується"
 msgid "Order unlocked"
 msgstr "Замовлення розблоковано"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:54
+#: .\orderpiqrApp\views\scan_picklist_view.py:56
 msgid "This device is registered for multiple companies. Please log in."
 msgstr ""
 "Цей пристрій зареєстровано для кількох компаній. Будь ласка, увійдіть."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:213
+#: .\orderpiqrApp\views\scan_picklist_view.py:215
 msgid "Device not found and user not authenticated"
 msgstr "Пристрій не знайдено, а користувача не автентифіковано"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:226
+#: .\orderpiqrApp\views\scan_picklist_view.py:228
 msgid "User has no customer profile"
 msgstr "Користувач не має профілю клієнта"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:282
+#: .\orderpiqrApp\views\scan_picklist_view.py:284
 msgid "This order is already being picked by another device"
 msgstr "Це замовлення вже комплектує інший пристрій"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:384
+#: .\orderpiqrApp\views\scan_picklist_view.py:386
 #, python-format
 msgid ""
 "Unknown product code '%(code)s'. Add it to your products and scan the list "
@@ -2722,42 +2739,42 @@ msgstr ""
 "Невідомий код товару «%(code)s». Додайте його до своїх товарів і відскануйте"
 " лист знову."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:400
-#: .\orderpiqrApp\views\scan_picklist_view.py:784
-#: .\orderpiqrApp\views\scan_picklist_view.py:823
+#: .\orderpiqrApp\views\scan_picklist_view.py:402
+#: .\orderpiqrApp\views\scan_picklist_view.py:813
+#: .\orderpiqrApp\views\scan_picklist_view.py:852
 msgid "Picklist processed successfully"
 msgstr "Лист комплектації успішно оброблено"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:482
-#: .\orderpiqrApp\views\scan_picklist_view.py:826
+#: .\orderpiqrApp\views\scan_picklist_view.py:484
+#: .\orderpiqrApp\views\scan_picklist_view.py:855
 msgid "Device not found with given fingerprint"
 msgstr "Пристрій із вказаним відбитком не знайдено"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:503
+#: .\orderpiqrApp\views\scan_picklist_view.py:511
 msgid "PickList not found for device/customer"
 msgstr "Лист комплектації не знайдено для цього пристрою/клієнта"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:573
-#: .\orderpiqrApp\views\scan_picklist_view.py:600
+#: .\orderpiqrApp\views\scan_picklist_view.py:586
+#: .\orderpiqrApp\views\scan_picklist_view.py:619
 msgid "No pending ProductPick rows for this product."
 msgstr "Немає незавершених рядків ProductPick для цього товару."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:683
+#: .\orderpiqrApp\views\scan_picklist_view.py:706
 msgid "PickList not found"
 msgstr "Лист комплектації не знайдено"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:722
+#: .\orderpiqrApp\views\scan_picklist_view.py:748
 #, python-format
 msgid "Requested %(wanted)s but only %(available)s unpicked rows available"
 msgstr ""
 "Запитано %(wanted)s, але доступно лише %(available)s нескомплектованих "
 "рядків"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:820
+#: .\orderpiqrApp\views\scan_picklist_view.py:849
 msgid "No picklist found for this device and order"
 msgstr "Для цього пристрою та замовлення не знайдено листа комплектації"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:828
+#: .\orderpiqrApp\views\scan_picklist_view.py:857
 msgid "Product not found for one of the product codes"
 msgstr "Для одного з кодів товарів товар не знайдено"
 
@@ -2979,9 +2996,6 @@ msgstr ""
 "потребує підтвердження вручну, доки ви не дасте йому код."
 
 #: .\templates\email\onboarding.txt:19
-#| msgid ""
-#| "Stuck on anything, or want us to walk through it with you? Just reply to "
-#| "this email."
 msgid ""
 "Stuck on anything, or would you like us to walk through it with you? Just "
 "reply to this email."
@@ -3103,8 +3117,8 @@ msgstr "Закрити пошук"
 msgid "Enable camera"
 msgstr "Увімкнути камеру"
 
-#: .\templates\index.html:226 .\templates\manage\health\list.html:284
-#: .\templates\manage\health\list.html:437
+#: .\templates\index.html:226 .\templates\manage\health\list.html:321
+#: .\templates\manage\health\list.html:474
 #: .\templates\manage\picklists\list.html:75
 msgid "Picklist"
 msgstr "Лист комплектації"
@@ -3407,9 +3421,9 @@ msgstr "Переглянути всі"
 
 #: .\templates\manage\dashboard.html:237 .\templates\manage\dashboard.html:283
 #: .\templates\manage\devices\list.html:154
-#: .\templates\manage\health\list.html:215
-#: .\templates\manage\health\list.html:317
-#: .\templates\manage\health\list.html:446
+#: .\templates\manage\health\list.html:252
+#: .\templates\manage\health\list.html:354
+#: .\templates\manage\health\list.html:483
 #: .\templates\manage\orders\list.html:123
 #: .\templates\manage\picklists\list.html:125
 #: .\templates\manage\queue\list.html:106 .\templates\queue\manage.html:96
@@ -3426,7 +3440,7 @@ msgid "Recent Scan Issues"
 msgstr "Нещодавні проблеми зі скануванням"
 
 #: .\templates\manage\dashboard.html:266
-#: .\templates\manage\health\list.html:276
+#: .\templates\manage\health\list.html:313
 #, python-format
 msgid "%(counter)s picklist in progress for over 4 hours."
 msgid_plural "%(counter)s picklists in progress for over 4 hours."
@@ -3436,7 +3450,7 @@ msgstr[2] "%(counter)s листів комплектації виконують�
 msgstr[3] "%(counter)s листів комплектації виконуються понад 4 години."
 
 #: .\templates\manage\dashboard.html:274
-#: .\templates\manage\health\list.html:433
+#: .\templates\manage\health\list.html:470
 msgid "When"
 msgstr "Коли"
 
@@ -3534,7 +3548,7 @@ msgstr "Вибрано: <span id=\"bulk-count\">0</span>"
 
 #: .\templates\manage\devices\list.html:75
 #: .\templates\manage\devices\list.html:171
-#: .\templates\manage\health\list.html:334
+#: .\templates\manage\health\list.html:371
 #: .\templates\manage\picklists\detail.html:31
 #: .\templates\manage\picklists\list.html:59
 msgid "Archive"
@@ -3564,12 +3578,12 @@ msgid "counts are last 24 hours"
 msgstr "дані за останні 24 години"
 
 #: .\templates\manage\devices\list.html:98
-#: .\templates\manage\health\list.html:174
+#: .\templates\manage\health\list.html:211
 msgid "Phone"
 msgstr "Телефон"
 
 #: .\templates\manage\devices\list.html:99
-#: .\templates\manage\health\list.html:175
+#: .\templates\manage\health\list.html:212
 msgid "App"
 msgstr "Застосунок"
 
@@ -3586,7 +3600,7 @@ msgid "Last Seen"
 msgstr "Востаннє в мережі"
 
 #: .\templates\manage\devices\list.html:103
-#: .\templates\manage\health\list.html:290
+#: .\templates\manage\health\list.html:327
 #: .\templates\manage\integrations\list.html:30
 #: .\templates\manage\orders\list.html:98
 #: .\templates\manage\picklists\list.html:81
@@ -3618,12 +3632,12 @@ msgid "never named"
 msgstr "без назви"
 
 #: .\templates\manage\devices\list.html:130
-#: .\templates\manage\health\list.html:195
+#: .\templates\manage\health\list.html:232
 msgid "unknown"
 msgstr "невідомо"
 
 #: .\templates\manage\devices\list.html:135
-#: .\templates\manage\health\list.html:200
+#: .\templates\manage\health\list.html:237
 msgid "Installed"
 msgstr "Встановлено"
 
@@ -3659,9 +3673,9 @@ msgid "Never"
 msgstr "Ніколи"
 
 #: .\templates\manage\devices\list.html:191
-#: .\templates\manage\health\list.html:503
-#: .\templates\manage\integrations\products.html:116
-#: .\templates\manage\integrations\products.html:182
+#: .\templates\manage\health\list.html:540
+#: .\templates\manage\integrations\products.html:138
+#: .\templates\manage\integrations\products.html:204
 #: .\templates\manage\inventory\logs.html:136
 #: .\templates\manage\orders\list.html:168
 #: .\templates\manage\picklists\list.html:152
@@ -3808,80 +3822,103 @@ msgstr "Ручні підтвердження"
 msgid "confirmed by hand, not scanned"
 msgstr "підтверджено вручну, не відскановано"
 
-#: .\templates\manage\health\list.html:113
+#: .\templates\manage\health\list.html:121
+#| msgid "No product with code '{code}' found."
+msgid "products with no barcode to scan"
+msgstr "товари без штрих-коду для сканування"
+
+#: .\templates\manage\health\list.html:130
 msgid "Picking outcomes"
 msgstr "Результати комплектації"
 
-#: .\templates\manage\health\list.html:120
+#: .\templates\manage\health\list.html:137
 msgid "lists completed"
 msgstr "завершено листів"
 
-#: .\templates\manage\health\list.html:124
+#: .\templates\manage\health\list.html:141
 msgid "still open"
 msgstr "ще відкриті"
 
-#: .\templates\manage\health\list.html:128
+#: .\templates\manage\health\list.html:145
 msgid "picks not recorded"
 msgstr "незаписані відбори"
 
-#: .\templates\manage\health\list.html:132
+#: .\templates\manage\health\list.html:149
 msgid "lines on abandoned lists"
 msgstr "рядки у покинутих списках"
 
-#: .\templates\manage\health\list.html:136
+#: .\templates\manage\health\list.html:157
+msgid ""
+"Out of the picked lines that had a code to scan. Lines with no scannable "
+"code are counted separately."
+msgstr ""
+"Із зібраних позицій, які мали код для сканування. Позиції без коду для "
+"сканування рахуються окремо."
+
+#: .\templates\manage\health\list.html:159
 msgid "confirmed without a scan"
 msgstr "підтверджено без сканування"
 
-#: .\templates\manage\health\list.html:140
+#: .\templates\manage\health\list.html:163
+#| msgid "Barcode does not scan"
+msgid "no barcode to scan"
+msgstr "немає штрих-коду для сканування"
+
+#: .\templates\manage\health\list.html:172
+#| msgid "picks not recorded"
+msgid "unscanned, reason not recorded"
+msgstr "не відскановано, причину не записано"
+
+#: .\templates\manage\health\list.html:177
 msgid "lines short"
 msgstr "рядки з нестачею"
 
-#: .\templates\manage\health\list.html:144
+#: .\templates\manage\health\list.html:181
 msgid "lists restarted"
 msgstr "перезапущено листів"
 
-#: .\templates\manage\health\list.html:148
+#: .\templates\manage\health\list.html:185
 msgid "lines picked"
 msgstr "зібрано позицій"
 
-#: .\templates\manage\health\list.html:152
+#: .\templates\manage\health\list.html:189
 msgid "devices used"
 msgstr "використано пристроїв"
 
-#: .\templates\manage\health\list.html:156
+#: .\templates\manage\health\list.html:193
 msgid "on an old app version"
 msgstr "зі старою версією застосунку"
 
-#: .\templates\manage\health\list.html:165
+#: .\templates\manage\health\list.html:202
 msgid "By device"
 msgstr "За пристроєм"
 
-#: .\templates\manage\health\list.html:176
+#: .\templates\manage\health\list.html:213
 msgid "Lists"
 msgstr "Листи"
 
-#: .\templates\manage\health\list.html:177
+#: .\templates\manage\health\list.html:214
 msgid "Errors"
 msgstr "Помилки"
 
-#: .\templates\manage\health\list.html:178
+#: .\templates\manage\health\list.html:215
 msgid "Logouts"
 msgstr "Виходи"
 
-#: .\templates\manage\health\list.html:179
-#: .\templates\manage\health\list.html:288
+#: .\templates\manage\health\list.html:216
+#: .\templates\manage\health\list.html:325
 msgid "Restarts"
 msgstr "Перезапуски"
 
-#: .\templates\manage\health\list.html:180
+#: .\templates\manage\health\list.html:217
 msgid "Overrides"
 msgstr "Підтвердження"
 
-#: .\templates\manage\health\list.html:181
+#: .\templates\manage\health\list.html:218
 msgid "Last seen"
 msgstr "Востаннє в мережі"
 
-#: .\templates\manage\health\list.html:202
+#: .\templates\manage\health\list.html:239
 msgid ""
 "A browser tab can lose its stored identity, which locks the picker out of "
 "their own list."
@@ -3889,28 +3926,28 @@ msgstr ""
 "Вкладка браузера може втратити збережену ідентичність, і комплектувальник "
 "втрачає доступ до власного листа."
 
-#: .\templates\manage\health\list.html:213
+#: .\templates\manage\health\list.html:250
 #, python-format
 msgid "%(rate)s/list"
 msgstr "%(rate)s/лист"
 
-#: .\templates\manage\health\list.html:218
+#: .\templates\manage\health\list.html:255
 msgid "No device activity in this period."
 msgstr "Немає активності пристроїв за цей період."
 
-#: .\templates\manage\health\list.html:231
+#: .\templates\manage\health\list.html:268
 msgid "What exactly went wrong"
 msgstr "Що саме сталося"
 
-#: .\templates\manage\health\list.html:241
+#: .\templates\manage\health\list.html:278
 msgid "Events"
 msgstr "Події"
 
-#: .\templates\manage\health\list.html:263
+#: .\templates\manage\health\list.html:300
 msgid "Stale Picklists"
 msgstr "Застряглі листи комплектації"
 
-#: .\templates\manage\health\list.html:277
+#: .\templates\manage\health\list.html:314
 #, python-format
 msgid "%(counter)s line still unpicked."
 msgid_plural "%(counter)s lines still unpicked."
@@ -3919,31 +3956,31 @@ msgstr[1] "%(counter)s рядки досі не скомплектовано."
 msgstr[2] "%(counter)s рядків досі не скомплектовано."
 msgstr[3] "%(counter)s рядків досі не скомплектовано."
 
-#: .\templates\manage\health\list.html:278
+#: .\templates\manage\health\list.html:315
 msgid "shown live, not filtered by the date range above"
 msgstr "показано в реальному часі, без фільтра дат вище"
 
-#: .\templates\manage\health\list.html:287
+#: .\templates\manage\health\list.html:324
 msgid "Unpicked"
 msgstr "Не зібрано"
 
-#: .\templates\manage\health\list.html:289
+#: .\templates\manage\health\list.html:326
 msgid "Started"
 msgstr "Розпочато"
 
-#: .\templates\manage\health\list.html:320
+#: .\templates\manage\health\list.html:357
 #: .\templates\manage\picklists\detail.html:16
 msgid "Mark this picklist as completed? This also completes the linked order."
 msgstr ""
 "Позначити цей лист комплектації як завершений? Це також завершить пов’язане "
 "замовлення."
 
-#: .\templates\manage\health\list.html:326
+#: .\templates\manage\health\list.html:363
 #: .\templates\manage\picklists\detail.html:22
 msgid "Mark completed"
 msgstr "Позначити як завершений"
 
-#: .\templates\manage\health\list.html:328
+#: .\templates\manage\health\list.html:365
 #: .\templates\manage\picklists\detail.html:25
 msgid ""
 "Archive this picklist? It stays in your history but no longer counts as "
@@ -3952,87 +3989,87 @@ msgstr ""
 "Заархівувати цей лист комплектації? Він залишиться в історії, але більше не "
 "вважатиметься застряглим."
 
-#: .\templates\manage\health\list.html:354
+#: .\templates\manage\health\list.html:391
 msgid "Codes that need attention"
 msgstr "Коди, що потребують уваги"
 
-#: .\templates\manage\health\list.html:363
+#: .\templates\manage\health\list.html:400
 msgid "What is wrong"
 msgstr "Що не так"
 
-#: .\templates\manage\health\list.html:364
+#: .\templates\manage\health\list.html:401
 msgid "Details"
 msgstr "Деталі"
 
-#: .\templates\manage\health\list.html:365
+#: .\templates\manage\health\list.html:402
 msgid "Fix"
 msgstr "Виправити"
 
-#: .\templates\manage\health\list.html:377
+#: .\templates\manage\health\list.html:414
 msgid "extra barcode"
 msgstr "додатковий штрих-код"
 
-#: .\templates\manage\health\list.html:382
+#: .\templates\manage\health\list.html:419
 msgid "Not in the catalogue"
 msgstr "Немає в каталозі"
 
-#: .\templates\manage\health\list.html:383
+#: .\templates\manage\health\list.html:420
 msgid "scanned, but no product has this code"
 msgstr "відскановано, але жоден товар не має цього коду"
 
-#: .\templates\manage\health\list.html:385
+#: .\templates\manage\health\list.html:422
 msgid "Barcode does not scan"
 msgstr "Штрих-код не сканується"
 
-#: .\templates\manage\health\list.html:386
+#: .\templates\manage\health\list.html:423
 msgid "pickers keep confirming it by hand"
 msgstr "комплектувальники постійно підтверджують його вручну"
 
-#: .\templates\manage\health\list.html:388
+#: .\templates\manage\health\list.html:425
 msgid "Scanned outside its order"
 msgstr "Відскановано поза своїм замовленням"
 
-#: .\templates\manage\health\list.html:389
+#: .\templates\manage\health\list.html:426
 msgid "the product exists, but was not on that list"
 msgstr "товар існує, але його не було в цьому листі"
 
-#: .\templates\manage\health\list.html:391
+#: .\templates\manage\health\list.html:428
 msgid "Picks not recorded"
 msgstr "Відбори не записані"
 
-#: .\templates\manage\health\list.html:392
+#: .\templates\manage\health\list.html:429
 msgid "the server refused the pick"
 msgstr "сервер відхилив відбір"
 
-#: .\templates\manage\health\list.html:394
+#: .\templates\manage\health\list.html:431
 msgid "Unreadable or wrong product"
 msgstr "Нечитаний або неправильний товар"
 
-#: .\templates\manage\health\list.html:398
+#: .\templates\manage\health\list.html:435
 #, python-format
 msgid "%(num)s&times; confirmed by hand"
 msgstr "%(num)s&times; підтверджено вручну"
 
-#: .\templates\manage\health\list.html:399
+#: .\templates\manage\health\list.html:436
 #, python-format
 msgid "%(num)s&times; not found on the list"
 msgstr "%(num)s&times; не знайдено в листі"
 
-#: .\templates\manage\health\list.html:400
+#: .\templates\manage\health\list.html:437
 #, python-format
 msgid "%(num)s&times; not recorded"
 msgstr "%(num)s&times; не записано"
 
-#: .\templates\manage\health\list.html:401
+#: .\templates\manage\health\list.html:438
 #, python-format
 msgid "%(num)s&times; unreadable"
 msgstr "%(num)s&times; не прочитано"
 
-#: .\templates\manage\health\list.html:406
+#: .\templates\manage\health\list.html:443
 msgid "Add as product"
 msgstr "Додати як товар"
 
-#: .\templates\manage\health\list.html:410
+#: .\templates\manage\health\list.html:447
 msgid ""
 "Add the code that is physically on the label as an extra barcode, so pickers"
 " can scan it instead of confirming by hand."
@@ -4040,24 +4077,24 @@ msgstr ""
 "Додайте код, який фізично є на етикетці, як додатковий штрих-код, щоб "
 "комплектувальники могли сканувати, а не підтверджувати вручну."
 
-#: .\templates\manage\health\list.html:410
+#: .\templates\manage\health\list.html:447
 msgid "Add extra barcode"
 msgstr "Додати штрих-код"
 
-#: .\templates\manage\health\list.html:413
+#: .\templates\manage\health\list.html:450
 msgid "Open product"
 msgstr "Відкрити товар"
 
-#: .\templates\manage\health\list.html:482
+#: .\templates\manage\health\list.html:519
 #, python-format
 msgid "build %(build)s"
 msgstr "збірка %(build)s"
 
-#: .\templates\manage\health\list.html:518
+#: .\templates\manage\health\list.html:555
 msgid "No scan issues found"
 msgstr "Проблем зі скануванням не знайдено"
 
-#: .\templates\manage\health\list.html:519
+#: .\templates\manage\health\list.html:556
 msgid ""
 "Failed scans, rejected picklists and manual overrides will appear here."
 msgstr ""
@@ -4167,7 +4204,6 @@ msgstr "%(linked)s з %(known)s побачених"
 
 #: .\templates\manage\integrations\list.html:51
 #, python-format
-#| msgid "Codes that need attention"
 msgid "%(counter)s needs attention"
 msgid_plural "%(counter)s need attention"
 msgstr[0] "%(counter)s потребує уваги"
@@ -4188,7 +4224,6 @@ msgid "Resume"
 msgstr "Відновити"
 
 #: .\templates\manage\integrations\list.html:85
-#| msgid "Disconnect this store? Orders will no longer be imported."
 msgid ""
 "Disconnect this store? Orders will no longer be imported, and any orders "
 "still waiting in the queue will be cancelled."
@@ -4304,7 +4339,6 @@ msgstr ""
 "відкриті замовлення почнуть синхронізуватися автоматично."
 
 #: .\templates\manage\integrations\pairing_key.html:39
-#| msgid "2. Get your warehouse onto a phone"
 msgid "Get your picker onto a phone"
 msgstr "Переведіть комплектувальника на телефон"
 
@@ -4319,7 +4353,6 @@ msgstr ""
 "його й дайте працівникам складу відсканувати його для входу."
 
 #: .\templates\manage\integrations\pairing_key.html:42
-#| msgid "Picker access"
 msgid "Open picker access"
 msgstr "Відкрити доступ комплектувальника"
 
@@ -4334,7 +4367,7 @@ msgstr ""
 "підтвердження вручну, доки ви не дасте їм код."
 
 #: .\templates\manage\integrations\pairing_key.html:51
-#: .\templates\manage\integrations\products.html:194
+#: .\templates\manage\integrations\products.html:216
 msgid "Back to integrations"
 msgstr "Назад до інтеграцій"
 
@@ -4344,22 +4377,18 @@ msgstr "Ключ підключення скопійовано в буфер о�
 
 #: .\templates\manage\integrations\products.html:4
 #: .\templates\manage\integrations\products.html:5
-#| msgid "Product link"
 msgid "Product linking"
 msgstr "Зв’язування товарів"
 
 #: .\templates\manage\integrations\products.html:11
-#| msgid "Re-sync products"
 msgid "Re-sync catalogue"
 msgstr "Синхронізувати каталог повторно"
 
 #: .\templates\manage\integrations\products.html:21
-#| msgid "Scanner"
 msgid "Scannable"
 msgstr "Можна сканувати"
 
 #: .\templates\manage\integrations\products.html:22
-#| msgid "no product with that code"
 msgid "Linked to a product with a code on its label"
 msgstr "Пов’язано з товаром, код якого є на етикетці"
 
@@ -4372,17 +4401,14 @@ msgid "Pickable, but no barcode anyone can scan"
 msgstr "Можна комплектувати, але немає штрих-коду, який можна відсканувати"
 
 #: .\templates\manage\integrations\products.html:31
-#| msgid "Products linked"
 msgid "Not linked"
 msgstr "Не пов’язано"
 
 #: .\templates\manage\integrations\products.html:32
-#| msgid "Not in the catalogue"
 msgid "No product in your catalogue matched"
 msgstr "Жоден товар у вашому каталозі не підійшов"
 
 #: .\templates\manage\integrations\products.html:36
-#| msgid "Last seen"
 msgid "Variants seen"
 msgstr "Побачені варіанти"
 
@@ -4409,7 +4435,6 @@ msgstr ""
 " них усередині."
 
 #: .\templates\manage\integrations\products.html:65
-#| msgid "Product Barcode"
 msgid "Products that need a code"
 msgstr "Товари, яким потрібен код"
 
@@ -4426,37 +4451,69 @@ msgstr ""
 "надрукований на товарі — або не додасте штрих-код у магазині й не "
 "синхронізуєте повторно."
 
-#: .\templates\manage\integrations\products.html:79
-#: .\templates\manage\integrations\products.html:148
+#: .\templates\manage\integrations\products.html:74
+#, python-format
+msgid ""
+"In the last 30 days a picker ran into %(counter)s of the %(total)s products "
+"below. Those are the ones being ordered, so they are worth fixing first — "
+"they are listed at the top."
+msgstr ""
+"За останні 30 днів комплектувальник натрапив на %(counter)s із %(total)s "
+"товарів нижче. Саме їх замовляють, тому їх варто виправити першими — вони у "
+"верхній частині списку."
+
+#: .\templates\manage\integrations\products.html:81
+msgid ""
+"A product with nothing in the last column may simply not have been ordered "
+"since we started counting. It does not mean nobody wants it."
+msgstr ""
+"Товар без позначки в останньому стовпці, можливо, просто не замовляли з того"
+" часу, як ми почали рахувати. Це не означає, що він нікому не потрібен."
+
+#: .\templates\manage\integrations\products.html:91
+#: .\templates\manage\integrations\products.html:170
 msgid "Variant in your shop"
 msgstr "Варіант у вашому магазині"
 
-#: .\templates\manage\integrations\products.html:80
+#: .\templates\manage\integrations\products.html:92
 msgid "Temporary code"
 msgstr "Тимчасовий код"
 
-#: .\templates\manage\integrations\products.html:81
+#: .\templates\manage\integrations\products.html:93
+msgid ""
+"Order lines in the last 30 days that a picker had to confirm by hand, "
+"because this product has no code to scan."
+msgstr ""
+"Рядки замовлень за останні 30 днів, які комплектувальник мусив підтвердити "
+"вручну, бо цей товар не має коду для сканування."
+
+#: .\templates\manage\integrations\products.html:94
+#| msgid "Picker Login QRs"
+msgid "Picker ran into this"
+msgstr "Комплектувальник натрапив на це"
+
+#: .\templates\manage\integrations\products.html:96
 msgid "Code on the label"
 msgstr "Код на етикетці"
 
-#: .\templates\manage\integrations\products.html:98
+#: .\templates\manage\integrations\products.html:120
 msgid "e.g. 8712345678906"
 msgstr "напр. 8712345678906"
 
-#: .\templates\manage\integrations\products.html:100
+#: .\templates\manage\integrations\products.html:122
 msgid "Save"
 msgstr "Зберегти"
 
-#: .\templates\manage\integrations\products.html:126
+#: .\templates\manage\integrations\products.html:148
 msgid "Every linked product has a code a picker can scan."
 msgstr ""
 "Кожен пов’язаний товар має код, який комплектувальник може відсканувати."
 
-#: .\templates\manage\integrations\products.html:135
+#: .\templates\manage\integrations\products.html:157
 msgid "Variants that did not link"
 msgstr "Варіанти, які не вдалося пов’язати"
 
-#: .\templates\manage\integrations\products.html:139
+#: .\templates\manage\integrations\products.html:161
 msgid ""
 "Nothing in your catalogue matched these variants. Enter the code of the "
 "product they belong to, and we will remember the link."
@@ -4464,21 +4521,19 @@ msgstr ""
 "Ніщо у вашому каталозі не підійшло до цих варіантів. Введіть код товару, до "
 "якого вони належать, і ми запам’ятаємо зв’язок."
 
-#: .\templates\manage\integrations\products.html:147
+#: .\templates\manage\integrations\products.html:169
 msgid "Variant"
 msgstr "Варіант"
 
-#: .\templates\manage\integrations\products.html:149
-#| msgid "Unique product code"
+#: .\templates\manage\integrations\products.html:171
 msgid "Link to product code"
 msgstr "Пов’язати з кодом товару"
 
-#: .\templates\manage\integrations\products.html:165
-#| msgid "Unique product code"
+#: .\templates\manage\integrations\products.html:187
 msgid "Existing product code"
 msgstr "Наявний код товару"
 
-#: .\templates\manage\integrations\products.html:166
+#: .\templates\manage\integrations\products.html:188
 msgid "Link"
 msgstr "Пов’язати"
 

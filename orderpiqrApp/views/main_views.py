@@ -31,8 +31,25 @@ def index(request):
             customer=customer, active=True, barcodes__isnull=False
     ).values_list('product_id', 'barcodes__code'):
         aliases.setdefault(product_id, []).append(alias_code)
+    # Which products nothing in the warehouse bears a code for: a variant that
+    # arrived from a webshop with no SKU and no barcode carries a code we
+    # invented, and showing that to a picker as though it were scannable is
+    # what sends them to the triple-tap override. One query for the whole
+    # catalogue, not one per product — this view runs on every app open and a
+    # Shopify catalogue here is ~4,800 rows.
+    from integrations.models import ProductLink
+    from integrations.services.intake import PLACEHOLDER_MATCH
+    placeholder_ids = set(
+        ProductLink.objects
+        .filter(product__customer=customer, match_method=PLACEHOLDER_MATCH)
+        .values_list('product_id', flat=True))
     for product in product_data:
         product['barcodes'] = aliases.get(product['product_id'], [])
+        # Mirrors intake.code_is_placeholder: any real alias makes it scannable
+        # again, which is how a product stops being flagged the moment the
+        # merchant gives it a barcode.
+        product['scannable'] = bool(product['barcodes']) or \
+            product['product_id'] not in placeholder_ids
     settings = get_customer_settings(customer)
     # The build id this page was rendered with; the client polls
     # /orderpiqr/client-version and reloads itself when it changes.

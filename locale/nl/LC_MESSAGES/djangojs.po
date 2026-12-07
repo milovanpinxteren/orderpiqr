@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 12:03+0100\n"
+"POT-Creation-Date: 2026-12-07 12:43+0100\n"
 "PO-Revision-Date: 2025-05-31 15:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:31
 msgid "Devices show who scanned and picked. Use this page to track activity."
 msgstr ""
-"Apparaten laten zien wie heeft gescand en gepickt. Gebruik deze pagina om de "
-"activiteit te volgen."
+"Apparaten laten zien wie heeft gescand en gepickt. Gebruik deze pagina om de"
+" activiteit te volgen."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:36
 msgid "Name — device or scanner name shown to admins."
@@ -32,7 +32,8 @@ msgstr "Omschrijving — optionele notities over het apparaat of de locatie."
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:46
 msgid "Last login — when this device last authenticated/was used."
 msgstr ""
-"Laatste login — wanneer dit apparaat voor het laatst is gebruikt of ingelogd."
+"Laatste login — wanneer dit apparaat voor het laatst is gebruikt of "
+"ingelogd."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:51
 msgid "Lists picked — how many picklists this device/user completed."
@@ -60,44 +61,44 @@ msgstr "Open een apparaat om de details te bekijken."
 msgid ""
 "<h1>🎉 All set! You’ve completed the Orderpiqr tour.</h1><br>        Next "
 "steps:<br>        • <b>Add your products</b> in the admin panel.<br>        "
-"• <b>Create an order</b> and <b>generate a PDF picklist</b> for your team."
-"<br>        • On your phone, visit <a href='https://app.orderpiqr.nl' "
+"• <b>Create an order</b> and <b>generate a PDF picklist</b> for your "
+"team.<br>        • On your phone, visit <a href='https://app.orderpiqr.nl' "
 "target='_blank'>app.orderpiqr.nl</a>         and log in with your order "
 "picker account.<br>        • <b>Scan the QR code</b> on your newly created "
-"picklist.<br>        • Start picking your first order!"
-"<br><br>                <h2>Important information</h2>        We recommend "
-"using <b>Google Chrome</b> for full functionality — you can also         "
-"<b>install the web app</b> directly from your browser for quick access."
-"<br><br>        On your phone, you can adjust settings such as <b>language</"
-"b>, <b>picking order</b>,         and <b>sorting order</b>. If you’d like us "
-"to set up default preferences for you, just let us know.<br><br>        If "
-"you have any questions or would like additional features, email         <a "
-"href='mailto:info@orderpiqr.nl'>info@orderpiqr.nl</a> or schedule a call "
-"via         <a href='https://www.orderpiqr.nl' "
+"picklist.<br>        • Start picking your first order!<br><br>"
+"                <h2>Important information</h2>        We recommend using "
+"<b>Google Chrome</b> for full functionality — you can also         "
+"<b>install the web app</b> directly from your browser for quick "
+"access.<br><br>        On your phone, you can adjust settings such as "
+"<b>language</b>, <b>picking order</b>,         and <b>sorting order</b>. If "
+"you’d like us to set up default preferences for you, just let us "
+"know.<br><br>        If you have any questions or would like additional "
+"features, email         <a "
+"href='mailto:info@orderpiqr.nl'>info@orderpiqr.nl</a> or schedule a call via"
+"         <a href='https://www.orderpiqr.nl' "
 "target='_blank'>www.orderpiqr.nl</a>.<br><br>        Your first <b>50 "
-"picklists per month are free</b>! After that, you’ll receive a "
-"notification         before any billing begins — no subscriptions, no hidden "
-"costs."
+"picklists per month are free</b>! After that, you’ll receive a notification"
+"         before any billing begins — no subscriptions, no hidden costs."
 msgstr ""
 "<h1>🎉 Alles ingesteld! Je hebt de Orderpiqr-tour voltooid.</h1><br>Volgende "
-"stappen:<br>• <b>Voeg je producten toe</b> in het beheerpaneel.<br>• <b>Maak "
-"een order aan</b> en <b>genereer een PDF-picklijst</b> voor je team.<br>• "
+"stappen:<br>• <b>Voeg je producten toe</b> in het beheerpaneel.<br>• <b>Maak"
+" een order aan</b> en <b>genereer een PDF-picklijst</b> voor je team.<br>• "
 "Open op je telefoon <a href='https://app.orderpiqr.nl' "
-"target='_blank'>app.orderpiqr.nl</a> en log in met je orderpicker-account."
-"<br>• <b>Scan de QR-code</b> op je nieuw aangemaakte picklijst.<br>• Begin "
-"met het picken van je eerste order!<br><br><h2>Belangrijke informatie</h2>We "
-"raden aan om <b>Google Chrome</b> te gebruiken voor volledige "
-"functionaliteit — je kunt de webapp ook <b>direct vanuit je browser "
-"installeren</b> voor snelle toegang.<br><br>Op je telefoon kun je "
+"target='_blank'>app.orderpiqr.nl</a> en log in met je orderpicker-"
+"account.<br>• <b>Scan de QR-code</b> op je nieuw aangemaakte picklijst.<br>•"
+" Begin met het picken van je eerste order!<br><br><h2>Belangrijke "
+"informatie</h2>We raden aan om <b>Google Chrome</b> te gebruiken voor "
+"volledige functionaliteit — je kunt de webapp ook <b>direct vanuit je "
+"browser installeren</b> voor snelle toegang.<br><br>Op je telefoon kun je "
 "instellingen aanpassen, zoals <b>taal</b>, <b>pickingvolgorde</b> en "
 "<b>sorteervolgorde</b>. Wil je dat wij standaardinstellingen voor je "
 "instellen? Laat het ons weten.<br><br>Heb je vragen of wil je extra "
 "functies? Stuur een e-mail naar <a "
 "href='mailto:info@orderpiqr.nl'>info@orderpiqr.nl</a> of plan een gesprek "
-"via <a href='https://www.orderpiqr.nl' target='_blank'>www.orderpiqr.nl</a>."
-"<br><br>Je eerste <b>50 picklijsten per maand zijn gratis</b>! Daarna "
-"ontvang je een melding voordat er kosten worden berekend — geen "
-"abonnementen, geen verborgen kosten."
+"via <a href='https://www.orderpiqr.nl' "
+"target='_blank'>www.orderpiqr.nl</a>.<br><br>Je eerste <b>50 picklijsten per"
+" maand zijn gratis</b>! Daarna ontvang je een melding voordat er kosten "
+"worden berekend — geen abonnementen, geen verborgen kosten."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:107
 msgid "Finish"
@@ -139,10 +140,10 @@ msgid ""
 "rejected. Existing orders with the same code are overwritten (their lines "
 "are replaced)."
 msgstr ""
-"Importeer meerdere orders via CSV/XLSX. Vereiste kolommen: <code>order_code</"
-"code>, <code>product_code</code>, <code>quantity</code>. Onbekende "
-"productcodes worden geweigerd. Bestaande orders met dezelfde code worden "
-"overschreven (hun regels worden vervangen)."
+"Importeer meerdere orders via CSV/XLSX. Vereiste kolommen: "
+"<code>order_code</code>, <code>product_code</code>, <code>quantity</code>. "
+"Onbekende productcodes worden geweigerd. Bestaande orders met dezelfde code "
+"worden overschreven (hun regels worden vervangen)."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\order.js:76
 msgid "Search by order code (and other fields) to find orders quickly."
@@ -158,8 +159,8 @@ msgstr "Selecteer een of meer orders en kies vervolgens “%(label)s”."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\order.js:91
 msgid ""
-"Select one or more orders, then choose “%(label)s” to generate a batch of QR "
-"PDFs."
+"Select one or more orders, then choose “%(label)s” to generate a batch of QR"
+" PDFs."
 msgstr ""
 "Selecteer een of meer orders en kies vervolgens “%(label)s” om een batch QR-"
 "PDF’s te genereren."
@@ -208,8 +209,8 @@ msgid ""
 "from Orders, or auto-created when scanning a QR that doesn't exist yet."
 msgstr ""
 "Dit zijn je Picklijsten — de daadwerkelijke picktaken. Ze kunnen worden "
-"gegenereerd vanuit Orders of automatisch worden aangemaakt wanneer je een QR "
-"scant die nog niet bestaat."
+"gegenereerd vanuit Orders of automatisch worden aangemaakt wanneer je een QR"
+" scant die nog niet bestaat."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\picklist.js:45
 msgid "Picklist code — unique ID used in the app/QRs."
@@ -248,10 +249,11 @@ msgstr ""
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\picklist.js:83
 msgid ""
-"Next: <b>Devices</b> — manage which devices can scan and see who picked what."
+"Next: <b>Devices</b> — manage which devices can scan and see who picked "
+"what."
 msgstr ""
-"Volgende: <b>Apparaten</b> — beheer welke apparaten mogen scannen en zie wie "
-"wat heeft gepickt."
+"Volgende: <b>Apparaten</b> — beheer welke apparaten mogen scannen en zie wie"
+" wat heeft gepickt."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\picklist.js:86
 msgid "Next: open <b>Devices</b> to manage scanners and see who picked what."
@@ -285,7 +287,8 @@ msgstr "Algemeen succes — snelle status in één oogopslag."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\picklist.js:183
 msgid ""
-"Item-level results (Product Picks). Each row shows what happened per product."
+"Item-level results (Product Picks). Each row shows what happened per "
+"product."
 msgstr ""
 "Resultaten per item (Product Picks). Elke rij toont wat er per product is "
 "gebeurd."
@@ -355,11 +358,11 @@ msgstr ""
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:61
 msgid ""
-"You can also enable a CSV/XLSX upload on this page. When present, it adds or "
-"overwrites by product code for the current customer."
+"You can also enable a CSV/XLSX upload on this page. When present, it adds or"
+" overwrites by product code for the current customer."
 msgstr ""
-"Je kunt op deze pagina ook een CSV/XLSX-upload inschakelen. Als die aanwezig "
-"is, worden producten voor de huidige klant toegevoegd of overschreven op "
+"Je kunt op deze pagina ook een CSV/XLSX-upload inschakelen. Als die aanwezig"
+" is, worden producten voor de huidige klant toegevoegd of overschreven op "
 "basis van productcode."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:66
@@ -378,8 +381,8 @@ msgid ""
 "All set here. Continue to <b>Orders</b> to generate an order. Make sure you "
 "have created/imported products before you do."
 msgstr ""
-"Hier is alles klaar. Ga verder naar <b>Orders</b> om een order te genereren. "
-"Zorg dat je eerst producten hebt aangemaakt/geïmporteerd."
+"Hier is alles klaar. Ga verder naar <b>Orders</b> om een order te genereren."
+" Zorg dat je eerst producten hebt aangemaakt/geïmporteerd."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:116
 msgid "Go to Orders"
@@ -394,8 +397,8 @@ msgid ""
 "👋 Quick tour of the essentials. If you prefer talking to an employee, you "
 "can schedule a meeting or contact us at www.orderpiqr.nl"
 msgstr ""
-"👋 Een snelle rondleiding langs de basis. Praat je liever met een "
-"medewerker? Plan een afspraak of neem contact op via www.orderpiqr.nl."
+"👋 Een snelle rondleiding langs de basis. Praat je liever met een medewerker?"
+" Plan een afspraak of neem contact op via www.orderpiqr.nl."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\start.js:42
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\start.js:44
@@ -421,8 +424,8 @@ msgid ""
 "Pick Lists — The actual picking tasks. Generate from Orders, or have them "
 "created automatically when a QR is scanned."
 msgstr ""
-"Picklijsten — De daadwerkelijke picktaken. Genereer ze vanuit Orders of laat "
-"ze automatisch aanmaken wanneer een QR wordt gescand."
+"Picklijsten — De daadwerkelijke picktaken. Genereer ze vanuit Orders of laat"
+" ze automatisch aanmaken wanneer een QR wordt gescand."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\start.js:60
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\start.js:62
@@ -501,8 +504,8 @@ msgid ""
 "An unexpected error occurred, please try again. If this issue persists, "
 "contact support"
 msgstr ""
-"Er is een onverwachte fout opgetreden. Probeer het opnieuw. Als het probleem "
-"blijft bestaan, neem dan contact op met support."
+"Er is een onverwachte fout opgetreden. Probeer het opnieuw. Als het probleem"
+" blijft bestaan, neem dan contact op met support."
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\camera_page.js:482
 #: .\orderpiqrApp\static\orderpiqrApp\js\camera_page.js:666
@@ -609,11 +612,23 @@ msgstr "Kan order niet laden: productgegevens niet beschikbaar"
 msgid "Order loaded from queue"
 msgstr "Order geladen vanuit wachtrij"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:61
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:72
+msgid "Confirm without scanning"
+msgstr "Bevestigen zonder scannen"
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:73
+msgid "Confirm"
+msgstr "Bevestigen"
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:80
+msgid "No barcode"
+msgstr "Geen barcode"
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:100
 msgid "Report missing"
 msgstr "Ontbrekend melden"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:133
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:199
 msgid "Missing — %(reason)s"
 msgstr "Ontbreekt — %(reason)s"
 
@@ -674,11 +689,11 @@ msgstr "Wissen"
 msgid "No matches"
 msgstr "Geen resultaten"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:50
+#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:62
 msgid "Manual override: %(product)s confirmed"
 msgstr "Handmatige override: %(product)s bevestigd"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:53
+#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:65
 msgid "Manual override: %(code)s confirmed"
 msgstr "Handmatige override: %(code)s bevestigd"
 
@@ -735,8 +750,8 @@ msgstr "Ongeldige structuur van de QR-code. Controleer het formaat"
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\picklistHandler.js:261
 msgid ""
-"Ambiguous picklist: both fields look like product codes. Set the picklist QR "
-"format in your settings to resolve this."
+"Ambiguous picklist: both fields look like product codes. Set the picklist QR"
+" format in your settings to resolve this."
 msgstr ""
 "Onduidelijke picklijst: beide velden lijken op productcodes. Stel het "
 "formaat van de picklijst-QR in bij je instellingen om dit op te lossen."
@@ -769,8 +784,8 @@ msgstr ""
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\picklistSearch.js:87
 msgid ""
-"This order is being picked by someone else. Take it over? Picks they already "
-"recorded are kept."
+"This order is being picked by someone else. Take it over? Picks they already"
+" recorded are kept."
 msgstr ""
 "Deze order wordt door iemand anders gepickt. Overnemen? Al geregistreerde "
 "picks blijven bewaard."
@@ -934,6 +949,11 @@ msgstr "offline"
 msgid "All picks synced"
 msgstr "Alle picks gesynchroniseerd"
 
+#: .\orderpiqrApp\static\orderpiqrApp\js\unscannableConfirm.js:41
+#| msgid "Found after all: %(product)s"
+msgid "Confirmed by hand: %(product)s"
+msgstr "Met de hand bevestigd: %(product)s"
+
 #: .\templates\manage\devices\list.html:332
 msgid "Archive %(count)s device?"
 msgid_plural "Archive %(count)s devices?"
@@ -1001,7 +1021,8 @@ msgstr[1] ""
 "toegevoegd."
 
 #: .\templates\manage\orders\list.html:321
-msgid "Remove %(count)s order from the queue? Only queued orders are affected."
+msgid ""
+"Remove %(count)s order from the queue? Only queued orders are affected."
 msgid_plural ""
 "Remove %(count)s orders from the queue? Only queued orders are affected."
 msgstr[0] ""

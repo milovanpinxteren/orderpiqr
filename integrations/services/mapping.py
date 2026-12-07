@@ -13,14 +13,30 @@ Shared by the Shopify embedded console and the WooCommerce portal console: the
 rule for what may be mapped to what exists once, so the two cannot drift.
 """
 
+from datetime import timedelta
+
 from django.db import transaction
 from django.db.models import Count, Q
+from django.utils import timezone
 
 from integrations.models import ProductLink, SyncJob
 from integrations.services.intake import PLACEHOLDER_MATCH
 from orderpiqrApp.utils.products import (
     code_conflict, resolve_product, set_primary_code,
 )
+
+# How far back a picker's encounter still counts as a reason to fix a product
+# first. Long enough that a weekly-ordered item keeps its place, short enough
+# that last season's variants drop off.
+PICKER_HIT_WINDOW = timedelta(days=30)
+
+#: ``ProductPick.unverified_reason`` for a pick confirmed by hand because the
+#: product carried no code anyone could scan — as opposed to ``'override'``,
+#: where a barcode existed and a human asserted the pick anyway. The literal
+#: lives here rather than being imported so this service does not depend on
+#: orderpiqrApp's model internals; ``test_mapping_priority`` asserts the two
+#: never drift.
+NO_SCANNABLE_CODE = 'no_scannable_code'
 
 
 class MappingError(Exception):
@@ -49,6 +65,50 @@ def placeholder_links(connection):
             .exclude(product__barcodes__isnull=False)
             .select_related('product')
             .order_by('title', 'external_variant_id'))
+
+
+def placeholder_links_by_priority(connection, now=None):
+    """``placeholder_links`` with the rows a picker actually hit first.
+
+    A merchant with 245 codeless products will not type 245 barcodes, but will
+    happily fix the twenty that are being ordered. ``picker_hits`` counts the
+    order lines in the last 30 days that had to be confirmed by hand because
+    this product has nothing to scan, which is the only evidence we have of
+    which ones cost somebody time in the warehouse.
+
+    Annotated, not looped: one aggregate keyed by link, so a 4,779-variant
+    catalog costs the same single query as a 20-variant one. Rows with no hits
+    keep ``placeholder_links``' own order, so the list stays stable and nothing
+    disappears off the end of it.
+    """
+    cutoff = (now or timezone.now()) - PICKER_HIT_WINDOW
+    return (placeholder_links(connection)
+            .annotate(picker_hits=Count(
+                'product__productpick',
+                filter=Q(
+                    product__productpick__unverified_reason=NO_SCANNABLE_CODE,
+                    # ProductPick carries no timestamp of its own; the list it
+                    # belongs to is when the picking happened. created_at, not
+                    # updated_at — the latter is auto_now and every pick on a
+                    # list moves it.
+                    product__productpick__picklist__created_at__gte=cutoff)))
+            .order_by('-picker_hits', 'title', 'external_variant_id'))
+
+
+def placeholder_hit_summary(connection, now=None):
+    """How much of the needs-a-code pile is actually in anybody's way.
+
+    Counted over the whole population rather than the page, through the same
+    queryset the rows come from, so the number above the table cannot disagree
+    with the table. Deliberately not folded into ``linkage_summary``: that one
+    runs once per connection on the integrations list, and this costs a join
+    nobody there needs.
+    """
+    ranked = placeholder_links_by_priority(connection, now)
+    return {
+        'hit': ranked.filter(picker_hits__gt=0).count(),
+        'total': placeholder_links(connection).count(),
+    }
 
 
 def unresolved_links(connection, limit=None):

@@ -5,7 +5,7 @@ actually happened", read from two places.
 """
 from datetime import datetime, time, timedelta
 
-from django.db.models import Q, Sum
+from django.db.models import Count, Q, Sum
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.utils.dateparse import parse_date
@@ -109,10 +109,35 @@ def pick_outcomes(customer, start, end):
     # verification is known (scan_verified is NULL for everything recorded
     # before the column existed), so the percentage describes the rows it can
     # actually speak for instead of diluting itself with history.
+    #
+    # Split by *why* it was not verified, because one number was answering two
+    # unrelated questions. A line asserted over an existing barcode is a
+    # verification problem — scanner, label or habit — and worth chasing. A
+    # line whose product carries no scannable code at all could not have been
+    # scanned by anyone, so counting it as unverified made a barcode-less
+    # merchant look like a compliance disaster: Fatma's catalogue would read
+    # ~100% unverified while her pickers did nothing wrong.
     picked_rows = ProductPick.objects.filter(picklist__in=picklists, outcome='picked')
-    verified_lines = picked_rows.filter(scan_verified=True).count()
-    unverified_lines = picked_rows.filter(scan_verified=False).count()
+    verification = picked_rows.aggregate(
+        verified=Count('pk', filter=Q(scan_verified=True)),
+        unverified=Count('pk', filter=Q(scan_verified=False)),
+        no_code=Count('pk', filter=Q(scan_verified=False,
+                                     unverified_reason='no_scannable_code')),
+        overridden=Count('pk', filter=Q(scan_verified=False,
+                                        unverified_reason='override')),
+    )
+    verified_lines = verification['verified']
+    unverified_lines = verification['unverified']
+    no_code_lines = verification['no_code']
+    override_lines = verification['overridden']
     known_verification = verified_lines + unverified_lines
+    # Rows marked unverified before the reason column existed. Left explicit
+    # rather than folded into either bucket: they are genuinely unknown, and
+    # the override rate below excludes them for that reason.
+    unattributed_lines = unverified_lines - no_code_lines - override_lines
+    # Denominator is the lines that *could* have been scanned, so this stays
+    # meaningful for a merchant with no barcodes instead of saturating.
+    scannable_known = verified_lines + override_lines
 
     restarted = picklists.filter(notes__contains='Restarted by device')
 
@@ -132,9 +157,16 @@ def pick_outcomes(customer, start, end):
         'lines_lost_pct': round(100.0 * lost_lines / total_lines, 1) if total_lines else 0.0,
         'lines_abandoned': abandoned_lines,
         'lines_scan_verified': verified_lines,
+        # Kept as it was, including its denominator: external consumers filter
+        # on these two. The three fields below say *why*.
         'lines_unverified': unverified_lines,
         'lines_unverified_pct': (round(100.0 * unverified_lines / known_verification, 1)
                                  if known_verification else 0.0),
+        'lines_no_scannable_code': no_code_lines,
+        'lines_override': override_lines,
+        'lines_unverified_unattributed': unattributed_lines,
+        'lines_override_pct': (round(100.0 * override_lines / scannable_known, 1)
+                               if scannable_known else 0.0),
         'lists_restarted': restarted.count(),
         'devices_used': devices_used,
         'devices_on_old_build': Device.objects.filter(

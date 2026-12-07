@@ -24,7 +24,9 @@ from orderpiqrApp.utils.devices import (
 )
 from orderpiqrApp.utils.inventory import decrement_inventory_for_picklist
 from orderpiqrApp.utils.products import resolve_product
-from orderpiqrApp.utils.scan_events import log_scan_event
+from orderpiqrApp.utils.scan_events import (
+    assertion_event_type, log_scan_event, unverified_reason_for,
+)
 
 # How long a picklist lock survives its holder going silent. Device.last_login
 # is stamped on every pick, so a live picker refreshes this continuously; only
@@ -490,8 +492,14 @@ def product_pick(request):
         if manual_override:
             # The override signal must survive even when the pick itself cannot
             # be recorded (every override was silently lost for two weeks
-            # because this log sat behind the picklist 404).
-            log_scan_event(device.customer, device, 'manual_override',
+            # because this log sat behind the picklist 404). Classified like
+            # the main path, so a hand-confirm of a codeless line is not filed
+            # as an override just because the list had already gone.
+            try:
+                asserted = resolve_product(device.customer, product_code)
+            except Product.DoesNotExist:
+                asserted = None
+            log_scan_event(device.customer, device, assertion_event_type(asserted),
                            scanned_code=product_code, picklist_code=order_id,
                            message="Pick confirmed manually instead of by scan")
         log_scan_event(device.customer, device, 'sync_error',
@@ -520,16 +528,21 @@ def product_pick(request):
                 outcome=ProductPick.Outcome.PENDING).count(),
         }, status=200)
 
+    # Resolved before the override log so the event can record WHICH kind of
+    # assertion this was, while still being logged ahead of the
+    # product-not-found return — the signal has to survive a pick that cannot
+    # be recorded.
+    try:
+        product = resolve_product(device.customer, product_code)
+    except Product.DoesNotExist:
+        product = None
+
     if manual_override:
-        log_scan_event(device.customer, device, 'manual_override',
+        log_scan_event(device.customer, device, assertion_event_type(product),
                        scanned_code=product_code, picklist_code=order_id,
                        message="Pick confirmed manually instead of by scan")
 
-    try:
-        product = resolve_product(device.customer, product_code)
-        if not product:
-            raise Product.DoesNotExist()
-    except Product.DoesNotExist:
+    if not product:
         log_scan_event(device.customer, device, 'sync_error',
                        scanned_code=product_code, picklist_code=order_id,
                        message=f"Pick registered but product '{product_code}' does not exist for this customer")
@@ -581,8 +594,14 @@ def product_pick(request):
             # actually verified is countable without inferring it from
             # override events.
             pp.scan_verified = not manual_override
+            # ...and, when it was asserted, why it could not be verified: a
+            # line with no code to scan is the merchant's catalogue, not a
+            # picker cutting a corner.
+            pp.unverified_reason = ('' if not manual_override
+                                    else unverified_reason_for(product))
             pp.notes = f"{pp.notes}\n{stamp}" if pp.notes else stamp
-            pp.save(update_fields=update_fields + ["scan_verified"])
+            pp.save(update_fields=update_fields
+                    + ["scan_verified", "unverified_reason"])
         marked = [pp]
         outcome = ProductPick.Outcome.PICKED
     else:
@@ -670,7 +689,11 @@ def bulk_product_pick(request):
             # a triple-tap on an unscannable line — and it was counted as zero,
             # so every override figure we have under-reports the products that
             # cannot be scanned.
-            log_scan_event(device.customer, device, 'manual_override',
+            try:
+                asserted = resolve_product(device.customer, product_code)
+            except Product.DoesNotExist:
+                asserted = None
+            log_scan_event(device.customer, device, assertion_event_type(asserted),
                            scanned_code=product_code, picklist_code=order_id,
                            message=f"{quantity} units confirmed manually instead of by scan")
         # Without this the bulk path's stop-the-line 404 was only ever recorded
@@ -699,15 +722,18 @@ def bulk_product_pick(request):
                 outcome=ProductPick.Outcome.PENDING).count(),
         }, status=200)
 
+    # Resolved ahead of the override log so the event can say which kind of
+    # assertion this was; see the same reordering in product_pick.
+    product = resolve_product(device.customer, product_code)
+
     if manual_override:
         # After the duplicate check on purpose: the first attempt logged this
         # override, and a replayed one would count the same unscannable line
         # twice.
-        log_scan_event(device.customer, device, 'manual_override',
+        log_scan_event(device.customer, device, assertion_event_type(product),
                        scanned_code=product_code, picklist_code=order_id,
                        message=f"{quantity} units confirmed manually instead of by scan")
 
-    product = resolve_product(device.customer, product_code)
     if not product:
         return JsonResponse({"status": "error", "message": _("Product not found")}, status=404)
 
@@ -737,11 +763,14 @@ def bulk_product_pick(request):
             # alone understates unverified work by whatever the bulk sizes
             # happen to be.
             pp.scan_verified = not manual_override
+            pp.unverified_reason = ('' if not manual_override
+                                    else unverified_reason_for(product))
             # Every row this operation marks carries the id, so the duplicate
             # check above finds it no matter which row it looks at.
             pp.client_pick_id = pick_id
             pp.save(update_fields=["outcome", "successful", "time_taken", "notes",
-                                   "client_pick_id", "scan_verified"])
+                                   "client_pick_id", "scan_verified",
+                                   "unverified_reason"])
 
     _touch_picklist(picklist)
 

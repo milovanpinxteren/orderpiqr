@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 11:54+0100\n"
+"POT-Creation-Date: 2026-12-07 12:43+0100\n"
 "PO-Revision-Date: 2025-05-31 15:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,8 +20,8 @@ msgstr ""
 "dumneavoastră."
 
 #: .\api\serializers\order_serializer.py:55
-#: .\orderpiqrApp\views\manage_views.py:929
-#: .\orderpiqrApp\views\manage_views.py:1003
+#: .\orderpiqrApp\views\manage_views.py:935
+#: .\orderpiqrApp\views\manage_views.py:1009
 msgid "An order with this code already exists."
 msgstr "O comandă cu acest cod există deja."
 
@@ -57,7 +57,7 @@ msgstr ""
 "Dezasociați utilizatorul în schimb."
 
 #: .\api\views\device_views.py:166
-#: .\orderpiqrApp\views\scan_picklist_view.py:660
+#: .\orderpiqrApp\views\scan_picklist_view.py:679
 msgid "Device not found"
 msgstr "Dispozitiv negăsit"
 
@@ -73,7 +73,7 @@ msgstr "Dispozitiv actualizat"
 msgid "User unassigned from device"
 msgstr "Utilizator dezasociat de dispozitiv"
 
-#: .\api\views\health_views.py:98 .\api\views\queue_views.py:85
+#: .\api\views\health_views.py:113 .\api\views\queue_views.py:85
 #: .\api\views\queue_views.py:165 .\api\views\queue_views.py:238
 #: .\api\views\queue_views.py:319 .\api\views\queue_views.py:416
 #: .\api\views\queue_views.py:588 .\api\views\queue_views.py:670
@@ -100,8 +100,8 @@ msgstr "Gestionarea inventarului nu este activată"
 #: .\api\views\product_views.py:195
 #: .\orderpiqrApp\views\inventory_views.py:133
 #: .\orderpiqrApp\views\inventory_views.py:194
-#: .\orderpiqrApp\views\scan_picklist_view.py:536
-#: .\orderpiqrApp\views\scan_picklist_view.py:712
+#: .\orderpiqrApp\views\scan_picklist_view.py:549
+#: .\orderpiqrApp\views\scan_picklist_view.py:738
 #: .\templates\inventory\picker.html:172
 msgid "Product not found"
 msgstr "Produs negăsit"
@@ -139,7 +139,7 @@ msgid "Cannot add lines to order with status \"%(status)s\""
 msgstr "Nu se pot adăuga linii la o comandă cu starea \"%(status)s\""
 
 #: .\api\views\orderline_views.py:137 .\api\views\picklist_views.py:128
-#: .\api\views\productpick_views.py:116
+#: .\api\views\productpick_views.py:117
 msgid "Delete not allowed."
 msgstr "Ștergerea nu este permisă."
 
@@ -151,11 +151,11 @@ msgstr "Listă de preluare finalizată"
 msgid "Products updated successfully"
 msgstr "Produsele au fost actualizate cu succes"
 
-#: .\api\views\productpick_views.py:156
+#: .\api\views\productpick_views.py:166
 msgid "Pick marked as successful"
 msgstr "Preluare marcată ca reușită"
 
-#: .\api\views\productpick_views.py:197
+#: .\api\views\productpick_views.py:207
 msgid "Pick marked as failed"
 msgstr "Preluare marcată ca eșuată"
 
@@ -189,7 +189,7 @@ msgid "This order is already being picked"
 msgstr "Această comandă este deja în curs de preluare"
 
 #: .\api\views\queue_views.py:453 .\orderpiqrApp\views\queue_views.py:323
-#: .\orderpiqrApp\views\scan_picklist_view.py:298
+#: .\orderpiqrApp\views\scan_picklist_view.py:300
 msgid "This order has already been completed"
 msgstr "Această comandă a fost deja finalizată"
 
@@ -351,7 +351,6 @@ msgid "no product with that code"
 msgstr "niciun produs cu acest cod"
 
 #: .\integrations_shopify\views.py:390
-#| msgid "Invalid request"
 msgid "invalid request"
 msgstr "cerere invalidă"
 
@@ -511,17 +510,17 @@ msgid "Delivery"
 msgstr "Livrare"
 
 #: .\orderpiqrApp\admin\email_admin.py:49
-#: .\orderpiqrApp\models\scan_events.py:71
-#: .\templates\manage\health\list.html:439
+#: .\orderpiqrApp\models\scan_events.py:79
+#: .\templates\manage\health\list.html:476
 msgid "Message"
 msgstr "Mesaj"
 
 #: .\orderpiqrApp\admin\inventory_admin.py:33
 #: .\orderpiqrApp\admin\inventory_admin.py:69
 #: .\orderpiqrApp\models\inventory.py:32 .\orderpiqrApp\models\orders.py:64
-#: .\orderpiqrApp\models\picklists.py:87 .\orderpiqrApp\models\products.py:22
+#: .\orderpiqrApp\models\picklists.py:91 .\orderpiqrApp\models\products.py:22
 #: .\orderpiqrApp\models\products.py:57 .\templates\index.html:246
-#: .\templates\manage\integrations\products.html:78
+#: .\templates\manage\integrations\products.html:90
 #: .\templates\manage\inventory\add_correction.html:15
 #: .\templates\manage\inventory\logs.html:77
 #: .\templates\manage\orders\form.html:60
@@ -531,7 +530,7 @@ msgid "Product"
 msgstr "Produs"
 
 #: .\orderpiqrApp\admin\inventory_admin.py:51
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\manage\inventory\logs.html:78
 #: .\templates\manage\products\form.html:129
 #: .\templates\manage\products\form.html:169
@@ -541,7 +540,7 @@ msgstr "Modificare"
 #: .\orderpiqrApp\admin\inventory_admin.py:58
 #: .\orderpiqrApp\models\customers.py:24 .\orderpiqrApp\models\devices.py:17
 #: .\orderpiqrApp\models\inventory.py:38
-#: .\orderpiqrApp\views\manage_views.py:2324 .\templates\index.html:152
+#: .\orderpiqrApp\views\manage_views.py:2335 .\templates\index.html:152
 #: .\templates\manage\inventory\logs.html:80
 #: .\templates\manage\products\form.html:131
 #: .\templates\manage\products\form.html:171
@@ -553,13 +552,13 @@ msgstr "Utilizator"
 #: .\orderpiqrApp\admin\inventory_admin.py:65
 #: .\orderpiqrApp\models\devices.py:38 .\orderpiqrApp\models\devices.py:59
 #: .\orderpiqrApp\models\inventory.py:45 .\orderpiqrApp\models\picklists.py:25
-#: .\orderpiqrApp\models\scan_events.py:61
-#: .\orderpiqrApp\views\manage_views.py:2324
+#: .\orderpiqrApp\models\scan_events.py:69
+#: .\orderpiqrApp\views\manage_views.py:2335
 #: .\templates\manage\dashboard.html:277
 #: .\templates\manage\devices\list.html:96
-#: .\templates\manage\health\list.html:173
-#: .\templates\manage\health\list.html:286
-#: .\templates\manage\health\list.html:438
+#: .\templates\manage\health\list.html:210
+#: .\templates\manage\health\list.html:323
+#: .\templates\manage\health\list.html:475
 #: .\templates\manage\picklists\detail.html:64
 #: .\templates\manage\picklists\list.html:77
 msgid "Device"
@@ -590,8 +589,8 @@ msgid "Generate QR PDF for selected Orders"
 msgstr "Generează PDF QR pentru comenzile selectate"
 
 #: .\orderpiqrApp\admin\order_admin.py:42
-#: .\orderpiqrApp\views\manage_views.py:805
-#: .\orderpiqrApp\views\manage_views.py:809
+#: .\orderpiqrApp\views\manage_views.py:811
+#: .\orderpiqrApp\views\manage_views.py:815
 msgid "No orders selected."
 msgstr "Nicio comandă selectată."
 
@@ -784,7 +783,7 @@ msgid "Profile usernames must be different."
 msgstr "Numele de utilizator ale profilurilor trebuie să fie diferite."
 
 #: .\orderpiqrApp\forms\accounts\signup_form.py:77
-#: .\orderpiqrApp\views\manage_views.py:2016
+#: .\orderpiqrApp\views\manage_views.py:2027
 msgid "Username is required."
 msgstr "Numele de utilizator este obligatoriu."
 
@@ -821,7 +820,7 @@ msgstr "Descriere"
 #: .\orderpiqrApp\models\picklists.py:22
 #: .\orderpiqrApp\models\preferences.py:87
 #: .\orderpiqrApp\models\products.py:13 .\orderpiqrApp\models\products.py:58
-#: .\orderpiqrApp\models\scan_events.py:59
+#: .\orderpiqrApp\models\scan_events.py:67
 msgid "Customer"
 msgstr "Client"
 
@@ -878,7 +877,7 @@ msgstr "Aplicație instalată"
 
 #: .\orderpiqrApp\models\devices.py:45 .\templates\manage\devices\list.html:24
 #: .\templates\manage\devices\list.html:137
-#: .\templates\manage\health\list.html:202
+#: .\templates\manage\health\list.html:239
 msgid "Browser tab"
 msgstr "Filă de browser"
 
@@ -972,11 +971,11 @@ msgid "Change Type"
 msgstr "Tip modificare"
 
 #: .\orderpiqrApp\models\inventory.py:55
-#: .\orderpiqrApp\models\scan_events.py:68
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\models\scan_events.py:76
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\inventory\picker.html:128
-#: .\templates\manage\health\list.html:240
-#: .\templates\manage\health\list.html:435
+#: .\templates\manage\health\list.html:277
+#: .\templates\manage\health\list.html:472
 #: .\templates\manage\inventory\add_correction.html:55
 #: .\templates\manage\inventory\logs.html:79
 #: .\templates\manage\products\form.html:130
@@ -985,8 +984,9 @@ msgid "Reason"
 msgstr "Motiv"
 
 #: .\orderpiqrApp\models\inventory.py:59 .\orderpiqrApp\models\orders.py:21
-#: .\orderpiqrApp\models\picklists.py:38 .\orderpiqrApp\models\picklists.py:97
-#: .\orderpiqrApp\views\manage_views.py:2324
+#: .\orderpiqrApp\models\picklists.py:38
+#: .\orderpiqrApp\models\picklists.py:101
+#: .\orderpiqrApp\views\manage_views.py:2335
 #: .\templates\manage\inventory\logs.html:81
 #: .\templates\manage\orders\form.html:41
 #: .\templates\manage\orders\import.html:107
@@ -996,7 +996,7 @@ msgid "Notes"
 msgstr "Note"
 
 #: .\orderpiqrApp\models\inventory.py:60 .\orderpiqrApp\models\picklists.py:26
-#: .\orderpiqrApp\models\scan_events.py:78
+#: .\orderpiqrApp\models\scan_events.py:86
 msgid "Created At"
 msgstr "Creat la"
 
@@ -1169,7 +1169,7 @@ msgstr ""
 
 #: .\orderpiqrApp\models\orders.py:48 .\orderpiqrApp\models\orders.py:63
 #: .\templates\manage\dashboard.html:221
-#: .\templates\manage\health\list.html:285
+#: .\templates\manage\health\list.html:322
 #: .\templates\manage\picklists\detail.html:9
 #: .\templates\manage\picklists\list.html:76 .\templates\shopify\app.html:210
 msgid "Order"
@@ -1182,7 +1182,7 @@ msgstr "Comandă"
 msgid "Orders"
 msgstr "Comenzi"
 
-#: .\orderpiqrApp\models\orders.py:65 .\orderpiqrApp\models\picklists.py:90
+#: .\orderpiqrApp\models\orders.py:65 .\orderpiqrApp\models\picklists.py:94
 #: .\orderpiqrApp\utils\qr_pdf_generator.py:92
 #: .\templates\manage\inventory\add_correction.html:48
 #: .\templates\manage\orders\form.html:366
@@ -1208,7 +1208,7 @@ msgid "Source Order"
 msgstr "Comandă sursă"
 
 #: .\orderpiqrApp\models\picklists.py:24
-#: .\orderpiqrApp\models\scan_events.py:70
+#: .\orderpiqrApp\models\scan_events.py:78
 msgid "Picklist Code"
 msgstr "Cod listă de preluare"
 
@@ -1225,15 +1225,15 @@ msgstr "Preluare începută"
 msgid "Pick Time"
 msgstr "Timp preluare"
 
-#: .\orderpiqrApp\models\picklists.py:33 .\orderpiqrApp\models\picklists.py:91
+#: .\orderpiqrApp\models\picklists.py:33 .\orderpiqrApp\models\picklists.py:95
 msgid "Time Taken"
 msgstr "Durată"
 
-#: .\orderpiqrApp\models\picklists.py:34 .\orderpiqrApp\models\picklists.py:92
+#: .\orderpiqrApp\models\picklists.py:34 .\orderpiqrApp\models\picklists.py:96
 msgid "Successful"
 msgstr "Reușit"
 
-#: .\orderpiqrApp\models\picklists.py:41 .\orderpiqrApp\models\picklists.py:89
+#: .\orderpiqrApp\models\picklists.py:41 .\orderpiqrApp\models\picklists.py:93
 msgid "Pick List"
 msgstr "Listă de preluare"
 
@@ -1275,32 +1275,48 @@ msgstr "Stoc insuficient"
 msgid "Wrong product"
 msgstr "Produs greșit"
 
-#: .\orderpiqrApp\models\picklists.py:93
+#: .\orderpiqrApp\models\picklists.py:76
+#| msgid "confirmed by hand, not scanned"
+msgid "Confirmed by hand"
+msgstr "Confirmat manual"
+
+#: .\orderpiqrApp\models\picklists.py:77
+#: .\templates\manage\health\list.html:112
+#| msgid "Barcode does not scan"
+msgid "No code to scan"
+msgstr "Niciun cod de scanat"
+
+#: .\orderpiqrApp\models\picklists.py:97
 msgid "Outcome"
 msgstr "Rezultat"
 
-#: .\orderpiqrApp\models\picklists.py:95
+#: .\orderpiqrApp\models\picklists.py:99
 msgid "Short Reason"
 msgstr "Motivul lipsei"
 
-#: .\orderpiqrApp\models\picklists.py:103
+#: .\orderpiqrApp\models\picklists.py:107
 msgid "Client Pick Id"
 msgstr "ID de preluare client"
 
-#: .\orderpiqrApp\models\picklists.py:119
+#: .\orderpiqrApp\models\picklists.py:123
 msgid "Scan Verified"
 msgstr "Scanare verificată"
 
-#: .\orderpiqrApp\models\picklists.py:122
+#: .\orderpiqrApp\models\picklists.py:140
+#| msgid "Invalid reason"
+msgid "Unverified Reason"
+msgstr "Motivul neverificării"
+
+#: .\orderpiqrApp\models\picklists.py:145
 msgid "Product Pick"
 msgstr "Preluare produs"
 
-#: .\orderpiqrApp\models\picklists.py:123
+#: .\orderpiqrApp\models\picklists.py:146
 #: .\templates\manage\picklists\detail.html:112
 msgid "Product Picks"
 msgstr "Preluări produs"
 
-#: .\orderpiqrApp\models\picklists.py:149
+#: .\orderpiqrApp\models\picklists.py:172
 #, python-format
 msgid "Pick of %(product)s in PickList %(picklist_id)s"
 msgstr "Preluare a %(product)s în lista %(picklist_id)s"
@@ -1374,10 +1390,10 @@ msgid "Additional description or guidance for this setting."
 msgstr "Descriere sau îndrumări suplimentare pentru această setare."
 
 #: .\orderpiqrApp\models\preferences.py:27
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\manage\dashboard.html:275
-#: .\templates\manage\health\list.html:239
-#: .\templates\manage\health\list.html:434
+#: .\templates\manage\health\list.html:276
+#: .\templates\manage\health\list.html:471
 #: .\templates\manage\settings\api_tokens.html:52
 msgid "Type"
 msgstr "Tip"
@@ -1427,7 +1443,7 @@ msgid "Customer setting values"
 msgstr "Valori setări client"
 
 #: .\orderpiqrApp\models\products.py:10
-#: .\orderpiqrApp\views\manage_views.py:2322 .\templates\index.html:237
+#: .\orderpiqrApp\views\manage_views.py:2333 .\templates\index.html:237
 #: .\templates\manage\products\form.html:19
 msgid "Product Code"
 msgstr "Cod produs"
@@ -1525,44 +1541,48 @@ msgid "Short pick declared"
 msgstr "Lipsă declarată"
 
 #: .\orderpiqrApp\models\scan_events.py:38
+msgid "Line had no code to scan"
+msgstr "Linia nu avea niciun cod de scanat"
+
+#: .\orderpiqrApp\models\scan_events.py:45
 msgid "Info"
 msgstr "Informație"
 
-#: .\orderpiqrApp\models\scan_events.py:39
+#: .\orderpiqrApp\models\scan_events.py:46
 msgid "Warning"
 msgstr "Avertisment"
 
-#: .\orderpiqrApp\models\scan_events.py:40
+#: .\orderpiqrApp\models\scan_events.py:47
 #: .\templates\errors\base_error.html:8 .\templates\errors\base_error.html:264
 msgid "Error"
 msgstr "Eroare"
 
-#: .\orderpiqrApp\models\scan_events.py:62
+#: .\orderpiqrApp\models\scan_events.py:70
 msgid "Event Type"
 msgstr "Tip de eveniment"
 
-#: .\orderpiqrApp\models\scan_events.py:63
+#: .\orderpiqrApp\models\scan_events.py:71
 msgid "Severity"
 msgstr "Severitate"
 
-#: .\orderpiqrApp\models\scan_events.py:69
-#: .\templates\manage\health\list.html:436
+#: .\orderpiqrApp\models\scan_events.py:77
+#: .\templates\manage\health\list.html:473
 msgid "Scanned Code"
 msgstr "Cod scanat"
 
-#: .\orderpiqrApp\models\scan_events.py:74
+#: .\orderpiqrApp\models\scan_events.py:82
 msgid "Build"
 msgstr "Versiune"
 
-#: .\orderpiqrApp\models\scan_events.py:77
+#: .\orderpiqrApp\models\scan_events.py:85
 msgid "Client Timestamp"
 msgstr "Marcaj de timp client"
 
-#: .\orderpiqrApp\models\scan_events.py:81
+#: .\orderpiqrApp\models\scan_events.py:89
 msgid "Scan Event"
 msgstr "Eveniment de scanare"
 
-#: .\orderpiqrApp\models\scan_events.py:82
+#: .\orderpiqrApp\models\scan_events.py:90
 msgid "Scan Events"
 msgstr "Evenimente de scanare"
 
@@ -1649,7 +1669,7 @@ msgstr "Denumire"
 
 #: .\orderpiqrApp\utils\qr_pdf_generator.py:92
 #: .\templates\manage\dashboard.html:276
-#: .\templates\manage\health\list.html:362
+#: .\templates\manage\health\list.html:399
 #: .\templates\manage\products\list.html:96
 msgid "Code"
 msgstr "Cod"
@@ -1869,7 +1889,7 @@ msgstr ""
 
 #: .\orderpiqrApp\views\integration_views.py:39
 #: .\orderpiqrApp\views\integration_views.py:78
-#: .\orderpiqrApp\views\integration_views.py:304
+#: .\orderpiqrApp\views\integration_views.py:305
 #: .\orderpiqrApp\views\manage_views.py:79
 msgid "No customer profile found for your account."
 msgstr "Niciun profil de client găsit pentru contul dumneavoastră."
@@ -1914,26 +1934,23 @@ msgid "That product is no longer in the list. Re-sync and try again."
 msgstr "Produsul nu mai este în listă. Resincronizează și încearcă din nou."
 
 #: .\orderpiqrApp\views\integration_views.py:192
-#| msgid "no product with that code"
 msgid "No product in your catalogue has that code."
 msgstr "Niciun produs din catalogul tău nu are acest cod."
 
 #: .\orderpiqrApp\views\integration_views.py:193
-#| msgid "A short description of the product"
 msgid "Enter the code printed on the product."
 msgstr "Introdu codul tipărit pe produs."
 
 #: .\orderpiqrApp\views\integration_views.py:194
-#| msgid "no product with that code"
 msgid "Another product already uses that code."
 msgstr "Un alt produs folosește deja acest cod."
 
 #: .\orderpiqrApp\views\integration_views.py:195
-#: .\orderpiqrApp\views\integration_views.py:269
+#: .\orderpiqrApp\views\integration_views.py:270
 msgid "That change could not be applied."
 msgstr "Modificarea nu a putut fi aplicată."
 
-#: .\orderpiqrApp\views\integration_views.py:239
+#: .\orderpiqrApp\views\integration_views.py:240
 msgid ""
 "Re-sync queued. It runs in the background; the counts on this page update as"
 " it works through your catalogue."
@@ -1941,21 +1958,21 @@ msgstr ""
 "Resincronizarea a fost pusă în coadă. Rulează în fundal; cifrele de pe "
 "această pagină se actualizează pe măsură ce parcurge catalogul."
 
-#: .\orderpiqrApp\views\integration_views.py:261
+#: .\orderpiqrApp\views\integration_views.py:262
 #, python-format
 msgid "%(product)s can now be scanned as %(code)s."
 msgstr "%(product)s poate fi scanat acum ca %(code)s."
 
-#: .\orderpiqrApp\views\integration_views.py:267
+#: .\orderpiqrApp\views\integration_views.py:268
 #, python-format
 msgid "Variant linked to %(code)s."
 msgstr "Variantă asociată cu %(code)s."
 
-#: .\orderpiqrApp\views\integration_views.py:321
+#: .\orderpiqrApp\views\integration_views.py:322
 msgid "API token created. Copy it now – it will not be shown again."
 msgstr "Token API creat. Copiați-l acum – nu va mai fi afișat."
 
-#: .\orderpiqrApp\views\integration_views.py:327
+#: .\orderpiqrApp\views\integration_views.py:328
 msgid "API token revoked."
 msgstr "Token API revocat."
 
@@ -1989,84 +2006,84 @@ msgstr "Valoarea trebuie să fie un număr"
 msgid "Inventory updated"
 msgstr "Inventar actualizat"
 
-#: .\orderpiqrApp\views\manage_views.py:185
+#: .\orderpiqrApp\views\manage_views.py:191
 #, python-brace-format
 msgid "Barcode '{code}' is the same as the product code."
 msgstr "Codul de bare '{code}' este identic cu codul produsului."
 
-#: .\orderpiqrApp\views\manage_views.py:187
+#: .\orderpiqrApp\views\manage_views.py:193
 #, python-brace-format
 msgid "Barcode '{code}' is already in use by another product."
 msgstr "Codul de bare '{code}' este deja folosit de alt produs."
 
-#: .\orderpiqrApp\views\manage_views.py:271
-#: .\orderpiqrApp\views\manage_views.py:336
+#: .\orderpiqrApp\views\manage_views.py:277
+#: .\orderpiqrApp\views\manage_views.py:342
 msgid "Product code is required."
 msgstr "Codul produsului este obligatoriu."
 
-#: .\orderpiqrApp\views\manage_views.py:273
-#: .\orderpiqrApp\views\manage_views.py:338
-#: .\orderpiqrApp\views\manage_views.py:528
+#: .\orderpiqrApp\views\manage_views.py:279
+#: .\orderpiqrApp\views\manage_views.py:344
+#: .\orderpiqrApp\views\manage_views.py:534
 msgid "A product with this code already exists."
 msgstr "Un produs cu acest cod există deja."
 
-#: .\orderpiqrApp\views\manage_views.py:275
-#: .\orderpiqrApp\views\manage_views.py:340
+#: .\orderpiqrApp\views\manage_views.py:281
+#: .\orderpiqrApp\views\manage_views.py:346
 msgid "Description is required."
 msgstr "Descrierea este obligatorie."
 
-#: .\orderpiqrApp\views\manage_views.py:292
+#: .\orderpiqrApp\views\manage_views.py:298
 #, python-brace-format
 msgid "Product '{code}' created successfully."
 msgstr "Produsul '{code}' a fost creat cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:359
+#: .\orderpiqrApp\views\manage_views.py:365
 #, python-brace-format
 msgid "Product '{code}' updated successfully."
 msgstr "Produsul '{code}' a fost actualizat cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:371
-#: .\orderpiqrApp\views\manage_views.py:391
-#: .\orderpiqrApp\views\manage_views.py:483
-#: .\orderpiqrApp\views\manage_views.py:791
-#: .\orderpiqrApp\views\manage_views.py:1044
-#: .\orderpiqrApp\views\manage_views.py:1284
-#: .\orderpiqrApp\views\manage_views.py:1861
-#: .\orderpiqrApp\views\manage_views.py:2228
+#: .\orderpiqrApp\views\manage_views.py:377
+#: .\orderpiqrApp\views\manage_views.py:397
+#: .\orderpiqrApp\views\manage_views.py:489
+#: .\orderpiqrApp\views\manage_views.py:797
+#: .\orderpiqrApp\views\manage_views.py:1050
+#: .\orderpiqrApp\views\manage_views.py:1290
+#: .\orderpiqrApp\views\manage_views.py:1872
+#: .\orderpiqrApp\views\manage_views.py:2239
 msgid "No customer found."
 msgstr "Niciun client găsit."
 
-#: .\orderpiqrApp\views\manage_views.py:378
+#: .\orderpiqrApp\views\manage_views.py:384
 #, python-brace-format
 msgid "Product '{code}' deleted."
 msgstr "Produsul '{code}' a fost șters."
 
-#: .\orderpiqrApp\views\manage_views.py:380
-#: .\orderpiqrApp\views\manage_views.py:387
-#: .\orderpiqrApp\views\manage_views.py:479
-#: .\orderpiqrApp\views\manage_views.py:787
-#: .\orderpiqrApp\views\manage_views.py:1053
-#: .\orderpiqrApp\views\manage_views.py:1280
-#: .\orderpiqrApp\views\manage_views.py:1857
-#: .\orderpiqrApp\views\manage_views.py:2224
+#: .\orderpiqrApp\views\manage_views.py:386
+#: .\orderpiqrApp\views\manage_views.py:393
+#: .\orderpiqrApp\views\manage_views.py:485
+#: .\orderpiqrApp\views\manage_views.py:793
+#: .\orderpiqrApp\views\manage_views.py:1059
+#: .\orderpiqrApp\views\manage_views.py:1286
+#: .\orderpiqrApp\views\manage_views.py:1868
+#: .\orderpiqrApp\views\manage_views.py:2235
 msgid "Invalid request method."
 msgstr "Metodă de cerere invalidă."
 
-#: .\orderpiqrApp\views\manage_views.py:396
-#: .\orderpiqrApp\views\manage_views.py:490
-#: .\orderpiqrApp\views\manage_views.py:796
-#: .\orderpiqrApp\views\manage_views.py:1289
-#: .\orderpiqrApp\views\manage_views.py:1866
-#: .\orderpiqrApp\views\manage_views.py:2237
+#: .\orderpiqrApp\views\manage_views.py:402
+#: .\orderpiqrApp\views\manage_views.py:496
+#: .\orderpiqrApp\views\manage_views.py:802
+#: .\orderpiqrApp\views\manage_views.py:1295
+#: .\orderpiqrApp\views\manage_views.py:1877
+#: .\orderpiqrApp\views\manage_views.py:2248
 msgid "Invalid request."
 msgstr "Cerere invalidă."
 
-#: .\orderpiqrApp\views\manage_views.py:407
-#: .\orderpiqrApp\views\manage_views.py:411
+#: .\orderpiqrApp\views\manage_views.py:413
+#: .\orderpiqrApp\views\manage_views.py:417
 msgid "No products selected."
 msgstr "Niciun produs selectat."
 
-#: .\orderpiqrApp\views\manage_views.py:421
+#: .\orderpiqrApp\views\manage_views.py:427
 #, python-format
 msgid "%(count)s product deleted."
 msgid_plural "%(count)s products deleted."
@@ -2074,7 +2091,7 @@ msgstr[0] "%(count)s produs șters."
 msgstr[1] "%(count)s produse șterse."
 msgstr[2] "%(count)s de produse șterse."
 
-#: .\orderpiqrApp\views\manage_views.py:426
+#: .\orderpiqrApp\views\manage_views.py:432
 #, python-format
 msgid "%(count)s product skipped because it is used in orders."
 msgid_plural "%(count)s products skipped because they are used in orders."
@@ -2082,7 +2099,7 @@ msgstr[0] "%(count)s produs omis deoarece este folosit în comenzi."
 msgstr[1] "%(count)s produse omise deoarece sunt folosite în comenzi."
 msgstr[2] "%(count)s de produse omise deoarece sunt folosite în comenzi."
 
-#: .\orderpiqrApp\views\manage_views.py:433
+#: .\orderpiqrApp\views\manage_views.py:439
 #, python-format
 msgid "%(count)s product activated."
 msgid_plural "%(count)s products activated."
@@ -2090,7 +2107,7 @@ msgstr[0] "%(count)s produs activat."
 msgstr[1] "%(count)s produse activate."
 msgstr[2] "%(count)s de produse activate."
 
-#: .\orderpiqrApp\views\manage_views.py:439
+#: .\orderpiqrApp\views\manage_views.py:445
 #, python-format
 msgid "%(count)s product deactivated."
 msgid_plural "%(count)s products deactivated."
@@ -2098,7 +2115,7 @@ msgstr[0] "%(count)s produs dezactivat."
 msgstr[1] "%(count)s produse dezactivate."
 msgstr[2] "%(count)s de produse dezactivate."
 
-#: .\orderpiqrApp\views\manage_views.py:446
+#: .\orderpiqrApp\views\manage_views.py:452
 #, python-format
 msgid "%(count)s product updated."
 msgid_plural "%(count)s products updated."
@@ -2106,20 +2123,20 @@ msgstr[0] "%(count)s produs actualizat."
 msgstr[1] "%(count)s produse actualizate."
 msgstr[2] "%(count)s de produse actualizate."
 
-#: .\orderpiqrApp\views\manage_views.py:454
+#: .\orderpiqrApp\views\manage_views.py:460
 msgid "Enter the product code to merge into."
 msgstr "Introduceți codul produsului în care se îmbină."
 
-#: .\orderpiqrApp\views\manage_views.py:458
+#: .\orderpiqrApp\views\manage_views.py:464
 #, python-brace-format
 msgid "No product with code '{code}' found."
 msgstr "Nu s-a găsit niciun produs cu codul '{code}'."
 
-#: .\orderpiqrApp\views\manage_views.py:461
+#: .\orderpiqrApp\views\manage_views.py:467
 msgid "Select at least one other product to merge."
 msgstr "Selectați cel puțin un alt produs pentru îmbinare."
 
-#: .\orderpiqrApp\views\manage_views.py:468
+#: .\orderpiqrApp\views\manage_views.py:474
 #, python-format
 msgid ""
 "%(count)s product merged into '%(code)s'. Its code remains scannable as a "
@@ -2137,64 +2154,64 @@ msgstr[2] ""
 "%(count)s de produse îmbinate în '%(code)s'. Codurile lor rămân scanabile ca"
 " coduri de bare."
 
-#: .\orderpiqrApp\views\manage_views.py:472
-#: .\orderpiqrApp\views\manage_views.py:901
+#: .\orderpiqrApp\views\manage_views.py:478
+#: .\orderpiqrApp\views\manage_views.py:907
 msgid "Unknown action."
 msgstr "Acțiune necunoscută."
 
-#: .\orderpiqrApp\views\manage_views.py:497
+#: .\orderpiqrApp\views\manage_views.py:503
 msgid "Invalid field."
 msgstr "Câmp invalid."
 
-#: .\orderpiqrApp\views\manage_views.py:502
-#: .\orderpiqrApp\views\manage_views.py:2231
-#: .\orderpiqrApp\views\manage_views.py:2289
-#: .\orderpiqrApp\views\manage_views.py:2355
+#: .\orderpiqrApp\views\manage_views.py:508
+#: .\orderpiqrApp\views\manage_views.py:2242
+#: .\orderpiqrApp\views\manage_views.py:2300
+#: .\orderpiqrApp\views\manage_views.py:2366
 msgid "Inventory management is not enabled."
 msgstr "Gestionarea inventarului nu este activată."
 
-#: .\orderpiqrApp\views\manage_views.py:506
+#: .\orderpiqrApp\views\manage_views.py:512
 msgid "Quantity cannot be negative."
 msgstr "Cantitatea nu poate fi negativă."
 
-#: .\orderpiqrApp\views\manage_views.py:508
-#: .\orderpiqrApp\views\manage_views.py:2388
+#: .\orderpiqrApp\views\manage_views.py:514
+#: .\orderpiqrApp\views\manage_views.py:2399
 msgid "Invalid quantity value."
 msgstr "Valoare cantitate invalidă."
 
-#: .\orderpiqrApp\views\manage_views.py:517
+#: .\orderpiqrApp\views\manage_views.py:523
 msgid "Inline edit from admin panel"
 msgstr "Editare inline din panoul de administrare"
 
-#: .\orderpiqrApp\views\manage_views.py:519
+#: .\orderpiqrApp\views\manage_views.py:525
 msgid "Inventory updated."
 msgstr "Inventar actualizat."
 
-#: .\orderpiqrApp\views\manage_views.py:526
+#: .\orderpiqrApp\views\manage_views.py:532
 msgid "This field cannot be empty."
 msgstr "Acest câmp nu poate fi gol."
 
-#: .\orderpiqrApp\views\manage_views.py:536
+#: .\orderpiqrApp\views\manage_views.py:542
 msgid "Updated. The previous code remains scannable as an extra barcode."
 msgstr ""
 "Actualizat. Codul anterior rămâne scanabil ca cod de bare suplimentar."
 
-#: .\orderpiqrApp\views\manage_views.py:537
 #: .\orderpiqrApp\views\manage_views.py:543
+#: .\orderpiqrApp\views\manage_views.py:549
 msgid "Updated."
 msgstr "Actualizat."
 
-#: .\orderpiqrApp\views\manage_views.py:558
-#: .\orderpiqrApp\views\manage_views.py:1068
+#: .\orderpiqrApp\views\manage_views.py:564
+#: .\orderpiqrApp\views\manage_views.py:1074
 msgid "Please select a CSV file."
 msgstr "Vă rugăm să selectați un fișier CSV."
 
-#: .\orderpiqrApp\views\manage_views.py:562
-#: .\orderpiqrApp\views\manage_views.py:1072
+#: .\orderpiqrApp\views\manage_views.py:568
+#: .\orderpiqrApp\views\manage_views.py:1078
 msgid "Please upload a valid CSV file."
 msgstr "Vă rugăm să încărcați un fișier CSV valid."
 
-#: .\orderpiqrApp\views\manage_views.py:614
+#: .\orderpiqrApp\views\manage_views.py:620
 msgid ""
 "No products were imported: every row is missing a product code or "
 "description. Please check the CSV format below."
@@ -2202,12 +2219,12 @@ msgstr ""
 "Nu a fost importat niciun produs: fiecărui rând îi lipsește codul produsului"
 " sau descrierea. Vă rugăm să verificați formatul CSV de mai jos."
 
-#: .\orderpiqrApp\views\manage_views.py:619
+#: .\orderpiqrApp\views\manage_views.py:625
 #, python-brace-format
 msgid "Import completed: {created} created, {updated} updated."
 msgstr "Import finalizat: {created} create, {updated} actualizate."
 
-#: .\orderpiqrApp\views\manage_views.py:624
+#: .\orderpiqrApp\views\manage_views.py:630
 #, python-format
 msgid ""
 "%(count)s row was skipped because the product code or description was empty "
@@ -2225,13 +2242,13 @@ msgstr[2] ""
 "%(count)s de rânduri au fost omise deoarece codul de produs sau descrierea "
 "lipsea (rânduri: %(rows)s)."
 
-#: .\orderpiqrApp\views\manage_views.py:640
-#: .\orderpiqrApp\views\manage_views.py:1151
+#: .\orderpiqrApp\views\manage_views.py:646
+#: .\orderpiqrApp\views\manage_views.py:1157
 #, python-brace-format
 msgid "Error processing CSV: {error}"
 msgstr "Eroare la procesarea CSV: {error}"
 
-#: .\orderpiqrApp\views\manage_views.py:817
+#: .\orderpiqrApp\views\manage_views.py:823
 #, python-format
 msgid "%(count)s order deleted."
 msgid_plural "%(count)s orders deleted."
@@ -2239,7 +2256,7 @@ msgstr[0] "%(count)s comandă ștearsă."
 msgstr[1] "%(count)s comenzi șterse."
 msgstr[2] "%(count)s de comenzi șterse."
 
-#: .\orderpiqrApp\views\manage_views.py:822
+#: .\orderpiqrApp\views\manage_views.py:828
 #, python-format
 msgid "%(count)s in-progress order skipped."
 msgid_plural "%(count)s in-progress orders skipped."
@@ -2247,7 +2264,7 @@ msgstr[0] "%(count)s comandă în curs omisă."
 msgstr[1] "%(count)s comenzi în curs omise."
 msgstr[2] "%(count)s de comenzi în curs omise."
 
-#: .\orderpiqrApp\views\manage_views.py:842
+#: .\orderpiqrApp\views\manage_views.py:848
 #, python-format
 msgid "%(count)s order added to the queue."
 msgid_plural "%(count)s orders added to the queue."
@@ -2255,7 +2272,7 @@ msgstr[0] "%(count)s comandă adăugată în coadă."
 msgstr[1] "%(count)s comenzi adăugate în coadă."
 msgstr[2] "%(count)s de comenzi adăugate în coadă."
 
-#: .\orderpiqrApp\views\manage_views.py:847
+#: .\orderpiqrApp\views\manage_views.py:853
 #, python-format
 msgid "%(count)s order skipped (not draft)."
 msgid_plural "%(count)s orders skipped (not draft)."
@@ -2263,7 +2280,7 @@ msgstr[0] "%(count)s comandă omisă (nu este schiță)."
 msgstr[1] "%(count)s comenzi omise (nu sunt schițe)."
 msgstr[2] "%(count)s de comenzi omise (nu sunt schițe)."
 
-#: .\orderpiqrApp\views\manage_views.py:857
+#: .\orderpiqrApp\views\manage_views.py:863
 #, python-format
 msgid "%(count)s order removed from the queue."
 msgid_plural "%(count)s orders removed from the queue."
@@ -2271,7 +2288,7 @@ msgstr[0] "%(count)s comandă eliminată din coadă."
 msgstr[1] "%(count)s comenzi eliminate din coadă."
 msgstr[2] "%(count)s de comenzi eliminate din coadă."
 
-#: .\orderpiqrApp\views\manage_views.py:862
+#: .\orderpiqrApp\views\manage_views.py:868
 #, python-format
 msgid "%(count)s order skipped (not queued)."
 msgid_plural "%(count)s orders skipped (not queued)."
@@ -2279,7 +2296,7 @@ msgstr[0] "%(count)s comandă omisă (nu este în coadă)."
 msgstr[1] "%(count)s comenzi omise (nu sunt în coadă)."
 msgstr[2] "%(count)s de comenzi omise (nu sunt în coadă)."
 
-#: .\orderpiqrApp\views\manage_views.py:891
+#: .\orderpiqrApp\views\manage_views.py:897
 #, python-format
 msgid "%(count)s order reset to draft."
 msgid_plural "%(count)s orders reset to draft."
@@ -2287,7 +2304,7 @@ msgstr[0] "%(count)s comandă readusă la schiță."
 msgstr[1] "%(count)s comenzi readuse la schiță."
 msgstr[2] "%(count)s de comenzi readuse la schiță."
 
-#: .\orderpiqrApp\views\manage_views.py:896
+#: .\orderpiqrApp\views\manage_views.py:902
 #, python-format
 msgid "%(count)s order skipped (already draft, completed or cancelled)."
 msgid_plural ""
@@ -2296,79 +2313,79 @@ msgstr[0] "%(count)s comandă omisă (deja schiță, finalizată sau anulată)."
 msgstr[1] "%(count)s comenzi omise (deja schițe, finalizate sau anulate)."
 msgstr[2] "%(count)s de comenzi omise (deja schițe, finalizate sau anulate)."
 
-#: .\orderpiqrApp\views\manage_views.py:927
-#: .\orderpiqrApp\views\manage_views.py:1001
+#: .\orderpiqrApp\views\manage_views.py:933
+#: .\orderpiqrApp\views\manage_views.py:1007
 msgid "Order code is required."
 msgstr "Codul comenzii este obligatoriu."
 
-#: .\orderpiqrApp\views\manage_views.py:932
-#: .\orderpiqrApp\views\manage_views.py:1006
+#: .\orderpiqrApp\views\manage_views.py:938
+#: .\orderpiqrApp\views\manage_views.py:1012
 msgid "At least one product is required."
 msgstr "Cel puțin un produs este obligatoriu."
 
-#: .\orderpiqrApp\views\manage_views.py:968
+#: .\orderpiqrApp\views\manage_views.py:974
 #, python-brace-format
 msgid "Order '{code}' created successfully."
 msgstr "Comanda '{code}' a fost creată cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:1032
+#: .\orderpiqrApp\views\manage_views.py:1038
 #, python-brace-format
 msgid "Order '{code}' updated successfully."
 msgstr "Comanda '{code}' a fost actualizată cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:1051
+#: .\orderpiqrApp\views\manage_views.py:1057
 #, python-brace-format
 msgid "Order '{code}' deleted."
 msgstr "Comanda '{code}' a fost ștearsă."
 
-#: .\orderpiqrApp\views\manage_views.py:1091
+#: .\orderpiqrApp\views\manage_views.py:1097
 #, python-brace-format
 msgid "row {row}: missing order code or product code"
 msgstr "rândul {row}: lipsește codul comenzii sau codul produsului"
 
-#: .\orderpiqrApp\views\manage_views.py:1107
+#: .\orderpiqrApp\views\manage_views.py:1113
 #, python-brace-format
 msgid "order {order} already exists"
 msgstr "comanda {order} există deja"
 
-#: .\orderpiqrApp\views\manage_views.py:1130
+#: .\orderpiqrApp\views\manage_views.py:1136
 #, python-brace-format
 msgid "order {order}: unknown product {product}"
 msgstr "comanda {order}: produs necunoscut {product}"
 
-#: .\orderpiqrApp\views\manage_views.py:1135
+#: .\orderpiqrApp\views\manage_views.py:1141
 #, python-brace-format
 msgid "No orders were imported: {reasons}"
 msgstr "Nu a fost importată nicio comandă: {reasons}"
 
-#: .\orderpiqrApp\views\manage_views.py:1136
+#: .\orderpiqrApp\views\manage_views.py:1142
 msgid "the file contains no valid rows."
 msgstr "fișierul nu conține rânduri valide."
 
-#: .\orderpiqrApp\views\manage_views.py:1139
+#: .\orderpiqrApp\views\manage_views.py:1145
 #, python-brace-format
 msgid "Import completed: {orders} orders created with {lines} lines."
 msgstr "Import finalizat: {orders} comenzi create cu {lines} linii."
 
-#: .\orderpiqrApp\views\manage_views.py:1143
+#: .\orderpiqrApp\views\manage_views.py:1149
 #, python-brace-format
 msgid "Some rows could not be imported: {reasons}"
 msgstr "Unele rânduri nu au putut fi importate: {reasons}"
 
-#: .\orderpiqrApp\views\manage_views.py:1257
+#: .\orderpiqrApp\views\manage_views.py:1263
 msgid "Picklist marked as completed."
 msgstr "Lista de preluare a fost marcată ca finalizată."
 
-#: .\orderpiqrApp\views\manage_views.py:1263
+#: .\orderpiqrApp\views\manage_views.py:1269
 msgid "Picklist archived."
 msgstr "Lista de preluare a fost arhivată."
 
-#: .\orderpiqrApp\views\manage_views.py:1298
-#: .\orderpiqrApp\views\manage_views.py:1302
+#: .\orderpiqrApp\views\manage_views.py:1304
+#: .\orderpiqrApp\views\manage_views.py:1308
 msgid "No picklists selected."
 msgstr "Nicio listă de preluare selectată."
 
-#: .\orderpiqrApp\views\manage_views.py:1327
+#: .\orderpiqrApp\views\manage_views.py:1333
 #, python-format
 msgid "%(count)s picklist marked as completed."
 msgid_plural "%(count)s picklists marked as completed."
@@ -2376,7 +2393,7 @@ msgstr[0] "%(count)s listă de preluare marcată ca finalizată."
 msgstr[1] "%(count)s liste de preluare marcate ca finalizate."
 msgstr[2] "%(count)s de liste de preluare marcate ca finalizate."
 
-#: .\orderpiqrApp\views\manage_views.py:1332
+#: .\orderpiqrApp\views\manage_views.py:1338
 #, python-format
 msgid "%(count)s picklist skipped (already marked)."
 msgid_plural "%(count)s picklists skipped (already marked)."
@@ -2384,7 +2401,7 @@ msgstr[0] "%(count)s listă de preluare omisă (deja marcată)."
 msgstr[1] "%(count)s liste de preluare omise (deja marcate)."
 msgstr[2] "%(count)s de liste de preluare omise (deja marcate)."
 
-#: .\orderpiqrApp\views\manage_views.py:1350
+#: .\orderpiqrApp\views\manage_views.py:1356
 #, python-format
 msgid "%(count)s picklist archived."
 msgid_plural "%(count)s picklists archived."
@@ -2392,7 +2409,7 @@ msgstr[0] "%(count)s listă de preluare arhivată."
 msgstr[1] "%(count)s liste de preluare arhivate."
 msgstr[2] "%(count)s de liste de preluare arhivate."
 
-#: .\orderpiqrApp\views\manage_views.py:1355
+#: .\orderpiqrApp\views\manage_views.py:1361
 #, python-format
 msgid "%(count)s picklist skipped (already archived)."
 msgid_plural "%(count)s picklists skipped (already archived)."
@@ -2400,37 +2417,37 @@ msgstr[0] "%(count)s listă de preluare omisă (deja arhivată)."
 msgstr[1] "%(count)s liste de preluare omise (deja arhivate)."
 msgstr[2] "%(count)s de liste de preluare omise (deja arhivate)."
 
-#: .\orderpiqrApp\views\manage_views.py:1361
-#: .\orderpiqrApp\views\manage_views.py:1926
+#: .\orderpiqrApp\views\manage_views.py:1367
+#: .\orderpiqrApp\views\manage_views.py:1937
 msgid "Invalid action."
 msgstr "Acțiune invalidă."
 
-#: .\orderpiqrApp\views\manage_views.py:1422
+#: .\orderpiqrApp\views\manage_views.py:1433
 msgid "Unknown device"
 msgstr "Dispozitiv necunoscut"
 
-#: .\orderpiqrApp\views\manage_views.py:1801
+#: .\orderpiqrApp\views\manage_views.py:1812
 msgid "Device archived."
 msgstr "Dispozitiv arhivat."
 
-#: .\orderpiqrApp\views\manage_views.py:1820
+#: .\orderpiqrApp\views\manage_views.py:1831
 msgid "Device restored."
 msgstr "Dispozitiv restaurat."
 
-#: .\orderpiqrApp\views\manage_views.py:1842
+#: .\orderpiqrApp\views\manage_views.py:1853
 msgid "Devices with picked lists can only be archived."
 msgstr "Dispozitivele cu liste preluate pot fi doar arhivate."
 
-#: .\orderpiqrApp\views\manage_views.py:1846
+#: .\orderpiqrApp\views\manage_views.py:1857
 msgid "Device deleted."
 msgstr "Dispozitiv șters."
 
-#: .\orderpiqrApp\views\manage_views.py:1875
-#: .\orderpiqrApp\views\manage_views.py:1879
+#: .\orderpiqrApp\views\manage_views.py:1886
+#: .\orderpiqrApp\views\manage_views.py:1890
 msgid "No devices selected."
 msgstr "Niciun dispozitiv selectat."
 
-#: .\orderpiqrApp\views\manage_views.py:1885
+#: .\orderpiqrApp\views\manage_views.py:1896
 #, python-format
 msgid "%(count)s device archived."
 msgid_plural "%(count)s devices archived."
@@ -2438,7 +2455,7 @@ msgstr[0] "%(count)s dispozitiv arhivat."
 msgstr[1] "%(count)s dispozitive arhivate."
 msgstr[2] "%(count)s de dispozitive arhivate."
 
-#: .\orderpiqrApp\views\manage_views.py:1890
+#: .\orderpiqrApp\views\manage_views.py:1901
 #, python-format
 msgid "%(count)s device skipped (already archived)."
 msgid_plural "%(count)s devices skipped (already archived)."
@@ -2446,7 +2463,7 @@ msgstr[0] "%(count)s dispozitiv omis (deja arhivat)."
 msgstr[1] "%(count)s dispozitive omise (deja arhivate)."
 msgstr[2] "%(count)s de dispozitive omise (deja arhivate)."
 
-#: .\orderpiqrApp\views\manage_views.py:1899
+#: .\orderpiqrApp\views\manage_views.py:1910
 #, python-format
 msgid "%(count)s device restored."
 msgid_plural "%(count)s devices restored."
@@ -2454,7 +2471,7 @@ msgstr[0] "%(count)s dispozitiv restaurat."
 msgstr[1] "%(count)s dispozitive restaurate."
 msgstr[2] "%(count)s de dispozitive restaurate."
 
-#: .\orderpiqrApp\views\manage_views.py:1904
+#: .\orderpiqrApp\views\manage_views.py:1915
 #, python-format
 msgid "%(count)s device skipped (not archived)."
 msgid_plural "%(count)s devices skipped (not archived)."
@@ -2462,7 +2479,7 @@ msgstr[0] "%(count)s dispozitiv omis (nearhivat)."
 msgstr[1] "%(count)s dispozitive omise (nearhivate)."
 msgstr[2] "%(count)s de dispozitive omise (nearhivate)."
 
-#: .\orderpiqrApp\views\manage_views.py:1915
+#: .\orderpiqrApp\views\manage_views.py:1926
 #, python-format
 msgid "%(count)s device deleted."
 msgid_plural "%(count)s devices deleted."
@@ -2470,7 +2487,7 @@ msgstr[0] "%(count)s dispozitiv șters."
 msgstr[1] "%(count)s dispozitive șterse."
 msgstr[2] "%(count)s de dispozitive șterse."
 
-#: .\orderpiqrApp\views\manage_views.py:1920
+#: .\orderpiqrApp\views\manage_views.py:1931
 #, python-format
 msgid "%(count)s device with picked lists skipped (archive it instead)."
 msgid_plural ""
@@ -2482,60 +2499,60 @@ msgstr[1] ""
 msgstr[2] ""
 "%(count)s de dispozitive cu liste preluate omise (arhivează-le în schimb)."
 
-#: .\orderpiqrApp\views\manage_views.py:1959
+#: .\orderpiqrApp\views\manage_views.py:1970
 msgid "First name is required."
 msgstr "Prenumele este obligatoriu."
 
-#: .\orderpiqrApp\views\manage_views.py:1961
+#: .\orderpiqrApp\views\manage_views.py:1972
 msgid "Email is required."
 msgstr "Email-ul este obligatoriu."
 
-#: .\orderpiqrApp\views\manage_views.py:1971
+#: .\orderpiqrApp\views\manage_views.py:1982
 msgid "Profile updated successfully."
 msgstr "Profilul a fost actualizat cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:1980
+#: .\orderpiqrApp\views\manage_views.py:1991
 msgid "Current password is incorrect."
 msgstr "Parola curentă este incorectă."
 
-#: .\orderpiqrApp\views\manage_views.py:1982
+#: .\orderpiqrApp\views\manage_views.py:1993
 msgid "New password must be at least 8 characters."
 msgstr "Noua parolă trebuie să aibă cel puțin 8 caractere."
 
-#: .\orderpiqrApp\views\manage_views.py:1984
+#: .\orderpiqrApp\views\manage_views.py:1995
 msgid "New passwords do not match."
 msgstr "Noile parole nu se potrivesc."
 
-#: .\orderpiqrApp\views\manage_views.py:1993
+#: .\orderpiqrApp\views\manage_views.py:2004
 msgid "Password changed successfully."
 msgstr "Parola a fost schimbată cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:2000
-#: .\orderpiqrApp\views\manage_views.py:2035
-#: .\orderpiqrApp\views\manage_views.py:2057
+#: .\orderpiqrApp\views\manage_views.py:2011
+#: .\orderpiqrApp\views\manage_views.py:2046
+#: .\orderpiqrApp\views\manage_views.py:2068
 msgid "Picker account not found."
 msgstr "Contul de operator nu a fost găsit."
 
-#: .\orderpiqrApp\views\manage_views.py:2002
-#: .\orderpiqrApp\views\manage_views.py:2020
+#: .\orderpiqrApp\views\manage_views.py:2013
+#: .\orderpiqrApp\views\manage_views.py:2031
 msgid "Password must be at least 8 characters."
 msgstr "Parola trebuie să aibă cel puțin 8 caractere."
 
-#: .\orderpiqrApp\views\manage_views.py:2007
+#: .\orderpiqrApp\views\manage_views.py:2018
 #, python-brace-format
 msgid "Password for picker account '{username}' updated."
 msgstr "Parola pentru contul de operator '{username}' a fost actualizată."
 
-#: .\orderpiqrApp\views\manage_views.py:2018
+#: .\orderpiqrApp\views\manage_views.py:2029
 msgid "This username is already taken."
 msgstr "Acest nume de utilizator este deja folosit."
 
-#: .\orderpiqrApp\views\manage_views.py:2027
+#: .\orderpiqrApp\views\manage_views.py:2038
 #, python-brace-format
 msgid "Picker account '{username}' created."
 msgstr "Contul de operator '{username}' a fost creat."
 
-#: .\orderpiqrApp\views\manage_views.py:2050
+#: .\orderpiqrApp\views\manage_views.py:2061
 #, python-brace-format
 msgid ""
 "Login QR created for '{username}'. Print it now – it cannot be shown again."
@@ -2543,31 +2560,31 @@ msgstr ""
 "Cod QR de autentificare creat pentru '{username}'. Tipăriți-l acum – nu va "
 "mai fi afișat."
 
-#: .\orderpiqrApp\views\manage_views.py:2063
+#: .\orderpiqrApp\views\manage_views.py:2074
 #, python-brace-format
 msgid "Login QR for '{username}' revoked. Printed copies no longer work."
 msgstr ""
 "Codul QR de autentificare pentru '{username}' a fost revocat. Copiile "
 "tipărite nu mai funcționează."
 
-#: .\orderpiqrApp\views\manage_views.py:2147
+#: .\orderpiqrApp\views\manage_views.py:2158
 msgid "Settings saved successfully."
 msgstr "Setările au fost salvate cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:2167
+#: .\orderpiqrApp\views\manage_views.py:2178
 msgid "Inventory management is not enabled for your account."
 msgstr ""
 "Gestionarea inventarului nu este activată pentru contul dumneavoastră."
 
-#: .\orderpiqrApp\views\manage_views.py:2240
+#: .\orderpiqrApp\views\manage_views.py:2251
 msgid "No logs selected."
 msgstr "Nicio înregistrare selectată."
 
-#: .\orderpiqrApp\views\manage_views.py:2250
+#: .\orderpiqrApp\views\manage_views.py:2261
 msgid "No valid logs found."
 msgstr "Nicio înregistrare validă găsită."
 
-#: .\orderpiqrApp\views\manage_views.py:2274
+#: .\orderpiqrApp\views\manage_views.py:2285
 #, python-format
 msgid "%(count)s log entry deleted and inventory reverted."
 msgid_plural "%(count)s log entries deleted and inventory reverted."
@@ -2577,32 +2594,32 @@ msgstr[1] "%(count)s înregistrări din jurnal șterse și inventarul restabilit
 msgstr[2] ""
 "%(count)s de înregistrări din jurnal șterse și inventarul restabilit."
 
-#: .\orderpiqrApp\views\manage_views.py:2322
+#: .\orderpiqrApp\views\manage_views.py:2333
 #: .\templates\manage\inventory\logs.html:76
 msgid "Date/Time"
 msgstr "Dată/Oră"
 
-#: .\orderpiqrApp\views\manage_views.py:2322
+#: .\orderpiqrApp\views\manage_views.py:2333
 msgid "Product Description"
 msgstr "Descriere produs"
 
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 msgid "Old Qty"
 msgstr "Cant. veche"
 
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 msgid "New Qty"
 msgstr "Cant. nouă"
 
-#: .\orderpiqrApp\views\manage_views.py:2382
+#: .\orderpiqrApp\views\manage_views.py:2393
 msgid "Inventory correction added successfully."
 msgstr "Corecție de inventar adăugată cu succes."
 
-#: .\orderpiqrApp\views\manage_views.py:2386
+#: .\orderpiqrApp\views\manage_views.py:2397
 msgid "Product not found."
 msgstr "Produs negăsit."
 
-#: .\orderpiqrApp\views\manage_views.py:2401
+#: .\orderpiqrApp\views\manage_views.py:2412
 msgid "You have been logged out successfully."
 msgstr "Ați fost deconectat cu succes."
 
@@ -2656,25 +2673,25 @@ msgstr "Comanda nu este în curs"
 msgid "Order unlocked"
 msgstr "Comandă deblocată"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:54
+#: .\orderpiqrApp\views\scan_picklist_view.py:56
 msgid "This device is registered for multiple companies. Please log in."
 msgstr ""
 "Acest dispozitiv este înregistrat pentru mai multe companii. Vă rugăm să vă "
 "autentificați."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:213
+#: .\orderpiqrApp\views\scan_picklist_view.py:215
 msgid "Device not found and user not authenticated"
 msgstr "Dispozitivul nu a fost găsit și utilizatorul nu este autentificat"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:226
+#: .\orderpiqrApp\views\scan_picklist_view.py:228
 msgid "User has no customer profile"
 msgstr "Utilizatorul nu are profil de client"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:282
+#: .\orderpiqrApp\views\scan_picklist_view.py:284
 msgid "This order is already being picked by another device"
 msgstr "Această comandă este deja preluată de alt dispozitiv"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:384
+#: .\orderpiqrApp\views\scan_picklist_view.py:386
 #, python-format
 msgid ""
 "Unknown product code '%(code)s'. Add it to your products and scan the list "
@@ -2683,44 +2700,44 @@ msgstr ""
 "Cod de produs necunoscut '%(code)s'. Adăugați-l la produsele dumneavoastră "
 "și scanați lista din nou."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:400
-#: .\orderpiqrApp\views\scan_picklist_view.py:784
-#: .\orderpiqrApp\views\scan_picklist_view.py:823
+#: .\orderpiqrApp\views\scan_picklist_view.py:402
+#: .\orderpiqrApp\views\scan_picklist_view.py:813
+#: .\orderpiqrApp\views\scan_picklist_view.py:852
 msgid "Picklist processed successfully"
 msgstr "Lista de preluare a fost procesată cu succes"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:482
-#: .\orderpiqrApp\views\scan_picklist_view.py:826
+#: .\orderpiqrApp\views\scan_picklist_view.py:484
+#: .\orderpiqrApp\views\scan_picklist_view.py:855
 msgid "Device not found with given fingerprint"
 msgstr "Nu s-a găsit niciun dispozitiv cu amprenta dată"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:503
+#: .\orderpiqrApp\views\scan_picklist_view.py:511
 msgid "PickList not found for device/customer"
 msgstr "Lista de preluare nu a fost găsită pentru dispozitiv/client"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:573
-#: .\orderpiqrApp\views\scan_picklist_view.py:600
+#: .\orderpiqrApp\views\scan_picklist_view.py:586
+#: .\orderpiqrApp\views\scan_picklist_view.py:619
 msgid "No pending ProductPick rows for this product."
 msgstr "Nu există rânduri ProductPick în așteptare pentru acest produs."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:683
+#: .\orderpiqrApp\views\scan_picklist_view.py:706
 msgid "PickList not found"
 msgstr "Lista de preluare nu a fost găsită"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:722
+#: .\orderpiqrApp\views\scan_picklist_view.py:748
 #, python-format
 msgid "Requested %(wanted)s but only %(available)s unpicked rows available"
 msgstr ""
 "Au fost cerute %(wanted)s, dar sunt disponibile doar %(available)s rânduri "
 "nepreluate"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:820
+#: .\orderpiqrApp\views\scan_picklist_view.py:849
 msgid "No picklist found for this device and order"
 msgstr ""
 "Nu s-a găsit nicio listă de preluare pentru acest dispozitiv și această "
 "comandă"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:828
+#: .\orderpiqrApp\views\scan_picklist_view.py:857
 msgid "Product not found for one of the product codes"
 msgstr "Nu s-a găsit niciun produs pentru unul dintre codurile de produs"
 
@@ -2946,9 +2963,6 @@ msgstr ""
 "trebuie confirmat manual până îi dai unul."
 
 #: .\templates\email\onboarding.txt:19
-#| msgid ""
-#| "Stuck on anything, or want us to walk through it with you? Just reply to "
-#| "this email."
 msgid ""
 "Stuck on anything, or would you like us to walk through it with you? Just "
 "reply to this email."
@@ -3071,8 +3085,8 @@ msgstr "Închide căutarea"
 msgid "Enable camera"
 msgstr "Activați camera"
 
-#: .\templates\index.html:226 .\templates\manage\health\list.html:284
-#: .\templates\manage\health\list.html:437
+#: .\templates\index.html:226 .\templates\manage\health\list.html:321
+#: .\templates\manage\health\list.html:474
 #: .\templates\manage\picklists\list.html:75
 msgid "Picklist"
 msgstr "Listă de preluare"
@@ -3373,9 +3387,9 @@ msgstr "Vezi toate"
 
 #: .\templates\manage\dashboard.html:237 .\templates\manage\dashboard.html:283
 #: .\templates\manage\devices\list.html:154
-#: .\templates\manage\health\list.html:215
-#: .\templates\manage\health\list.html:317
-#: .\templates\manage\health\list.html:446
+#: .\templates\manage\health\list.html:252
+#: .\templates\manage\health\list.html:354
+#: .\templates\manage\health\list.html:483
 #: .\templates\manage\orders\list.html:123
 #: .\templates\manage\picklists\list.html:125
 #: .\templates\manage\queue\list.html:106 .\templates\queue\manage.html:96
@@ -3392,7 +3406,7 @@ msgid "Recent Scan Issues"
 msgstr "Probleme recente de scanare"
 
 #: .\templates\manage\dashboard.html:266
-#: .\templates\manage\health\list.html:276
+#: .\templates\manage\health\list.html:313
 #, python-format
 msgid "%(counter)s picklist in progress for over 4 hours."
 msgid_plural "%(counter)s picklists in progress for over 4 hours."
@@ -3401,7 +3415,7 @@ msgstr[1] "%(counter)s liste de preluare sunt în curs de peste 4 ore."
 msgstr[2] "%(counter)s de liste de preluare sunt în curs de peste 4 ore."
 
 #: .\templates\manage\dashboard.html:274
-#: .\templates\manage\health\list.html:433
+#: .\templates\manage\health\list.html:470
 msgid "When"
 msgstr "Când"
 
@@ -3499,7 +3513,7 @@ msgstr "<span id=\"bulk-count\">0</span> selectate"
 
 #: .\templates\manage\devices\list.html:75
 #: .\templates\manage\devices\list.html:171
-#: .\templates\manage\health\list.html:334
+#: .\templates\manage\health\list.html:371
 #: .\templates\manage\picklists\detail.html:31
 #: .\templates\manage\picklists\list.html:59
 msgid "Archive"
@@ -3529,12 +3543,12 @@ msgid "counts are last 24 hours"
 msgstr "cifre pe ultimele 24 de ore"
 
 #: .\templates\manage\devices\list.html:98
-#: .\templates\manage\health\list.html:174
+#: .\templates\manage\health\list.html:211
 msgid "Phone"
 msgstr "Telefon"
 
 #: .\templates\manage\devices\list.html:99
-#: .\templates\manage\health\list.html:175
+#: .\templates\manage\health\list.html:212
 msgid "App"
 msgstr "Aplicație"
 
@@ -3551,7 +3565,7 @@ msgid "Last Seen"
 msgstr "Văzut ultima dată"
 
 #: .\templates\manage\devices\list.html:103
-#: .\templates\manage\health\list.html:290
+#: .\templates\manage\health\list.html:327
 #: .\templates\manage\integrations\list.html:30
 #: .\templates\manage\orders\list.html:98
 #: .\templates\manage\picklists\list.html:81
@@ -3583,12 +3597,12 @@ msgid "never named"
 msgstr "fără nume"
 
 #: .\templates\manage\devices\list.html:130
-#: .\templates\manage\health\list.html:195
+#: .\templates\manage\health\list.html:232
 msgid "unknown"
 msgstr "necunoscut"
 
 #: .\templates\manage\devices\list.html:135
-#: .\templates\manage\health\list.html:200
+#: .\templates\manage\health\list.html:237
 msgid "Installed"
 msgstr "Instalată"
 
@@ -3624,9 +3638,9 @@ msgid "Never"
 msgstr "Niciodată"
 
 #: .\templates\manage\devices\list.html:191
-#: .\templates\manage\health\list.html:503
-#: .\templates\manage\integrations\products.html:116
-#: .\templates\manage\integrations\products.html:182
+#: .\templates\manage\health\list.html:540
+#: .\templates\manage\integrations\products.html:138
+#: .\templates\manage\integrations\products.html:204
 #: .\templates\manage\inventory\logs.html:136
 #: .\templates\manage\orders\list.html:168
 #: .\templates\manage\picklists\list.html:152
@@ -3772,80 +3786,103 @@ msgstr "Suprascrieri manuale"
 msgid "confirmed by hand, not scanned"
 msgstr "confirmate manual, nu scanate"
 
-#: .\templates\manage\health\list.html:113
+#: .\templates\manage\health\list.html:121
+#| msgid "No product with code '{code}' found."
+msgid "products with no barcode to scan"
+msgstr "produse fără cod de bare de scanat"
+
+#: .\templates\manage\health\list.html:130
 msgid "Picking outcomes"
 msgstr "Rezultate de preluare"
 
-#: .\templates\manage\health\list.html:120
+#: .\templates\manage\health\list.html:137
 msgid "lists completed"
 msgstr "liste finalizate"
 
-#: .\templates\manage\health\list.html:124
+#: .\templates\manage\health\list.html:141
 msgid "still open"
 msgstr "încă deschise"
 
-#: .\templates\manage\health\list.html:128
+#: .\templates\manage\health\list.html:145
 msgid "picks not recorded"
 msgstr "preluări neînregistrate"
 
-#: .\templates\manage\health\list.html:132
+#: .\templates\manage\health\list.html:149
 msgid "lines on abandoned lists"
 msgstr "rânduri pe liste abandonate"
 
-#: .\templates\manage\health\list.html:136
+#: .\templates\manage\health\list.html:157
+msgid ""
+"Out of the picked lines that had a code to scan. Lines with no scannable "
+"code are counted separately."
+msgstr ""
+"Din liniile preluate care aveau un cod de scanat. Liniile fără cod scanabil "
+"sunt numărate separat."
+
+#: .\templates\manage\health\list.html:159
 msgid "confirmed without a scan"
 msgstr "confirmate fără scanare"
 
-#: .\templates\manage\health\list.html:140
+#: .\templates\manage\health\list.html:163
+#| msgid "Barcode does not scan"
+msgid "no barcode to scan"
+msgstr "niciun cod de bare de scanat"
+
+#: .\templates\manage\health\list.html:172
+#| msgid "picks not recorded"
+msgid "unscanned, reason not recorded"
+msgstr "nescanat, motivul neînregistrat"
+
+#: .\templates\manage\health\list.html:177
 msgid "lines short"
 msgstr "rânduri incomplete"
 
-#: .\templates\manage\health\list.html:144
+#: .\templates\manage\health\list.html:181
 msgid "lists restarted"
 msgstr "liste repornite"
 
-#: .\templates\manage\health\list.html:148
+#: .\templates\manage\health\list.html:185
 msgid "lines picked"
 msgstr "linii preluate"
 
-#: .\templates\manage\health\list.html:152
+#: .\templates\manage\health\list.html:189
 msgid "devices used"
 msgstr "dispozitive folosite"
 
-#: .\templates\manage\health\list.html:156
+#: .\templates\manage\health\list.html:193
 msgid "on an old app version"
 msgstr "cu o versiune veche"
 
-#: .\templates\manage\health\list.html:165
+#: .\templates\manage\health\list.html:202
 msgid "By device"
 msgstr "Per dispozitiv"
 
-#: .\templates\manage\health\list.html:176
+#: .\templates\manage\health\list.html:213
 msgid "Lists"
 msgstr "Liste"
 
-#: .\templates\manage\health\list.html:177
+#: .\templates\manage\health\list.html:214
 msgid "Errors"
 msgstr "Erori"
 
-#: .\templates\manage\health\list.html:178
+#: .\templates\manage\health\list.html:215
 msgid "Logouts"
 msgstr "Deconectări"
 
-#: .\templates\manage\health\list.html:179
-#: .\templates\manage\health\list.html:288
+#: .\templates\manage\health\list.html:216
+#: .\templates\manage\health\list.html:325
 msgid "Restarts"
 msgstr "Reporniri"
 
-#: .\templates\manage\health\list.html:180
+#: .\templates\manage\health\list.html:217
 msgid "Overrides"
 msgstr "Suprascrieri"
 
-#: .\templates\manage\health\list.html:181
+#: .\templates\manage\health\list.html:218
 msgid "Last seen"
 msgstr "Văzut ultima dată"
 
-#: .\templates\manage\health\list.html:202
+#: .\templates\manage\health\list.html:239
 msgid ""
 "A browser tab can lose its stored identity, which locks the picker out of "
 "their own list."
@@ -3853,28 +3890,28 @@ msgstr ""
 "O filă de browser își poate pierde identitatea stocată, ceea ce îl blochează"
 " pe operator din propria listă."
 
-#: .\templates\manage\health\list.html:213
+#: .\templates\manage\health\list.html:250
 #, python-format
 msgid "%(rate)s/list"
 msgstr "%(rate)s/listă"
 
-#: .\templates\manage\health\list.html:218
+#: .\templates\manage\health\list.html:255
 msgid "No device activity in this period."
 msgstr "Nicio activitate a dispozitivelor în această perioadă."
 
-#: .\templates\manage\health\list.html:231
+#: .\templates\manage\health\list.html:268
 msgid "What exactly went wrong"
 msgstr "Ce anume a mers prost"
 
-#: .\templates\manage\health\list.html:241
+#: .\templates\manage\health\list.html:278
 msgid "Events"
 msgstr "Evenimente"
 
-#: .\templates\manage\health\list.html:263
+#: .\templates\manage\health\list.html:300
 msgid "Stale Picklists"
 msgstr "Liste de preluare blocate"
 
-#: .\templates\manage\health\list.html:277
+#: .\templates\manage\health\list.html:314
 #, python-format
 msgid "%(counter)s line still unpicked."
 msgid_plural "%(counter)s lines still unpicked."
@@ -3882,31 +3919,31 @@ msgstr[0] "%(counter)s linie este încă nepreluată."
 msgstr[1] "%(counter)s linii sunt încă nepreluate."
 msgstr[2] "%(counter)s de linii sunt încă nepreluate."
 
-#: .\templates\manage\health\list.html:278
+#: .\templates\manage\health\list.html:315
 msgid "shown live, not filtered by the date range above"
 msgstr "afișat live, fără filtrul de date de mai sus"
 
-#: .\templates\manage\health\list.html:287
+#: .\templates\manage\health\list.html:324
 msgid "Unpicked"
 msgstr "Nepreluate"
 
-#: .\templates\manage\health\list.html:289
+#: .\templates\manage\health\list.html:326
 msgid "Started"
 msgstr "Început"
 
-#: .\templates\manage\health\list.html:320
+#: .\templates\manage\health\list.html:357
 #: .\templates\manage\picklists\detail.html:16
 msgid "Mark this picklist as completed? This also completes the linked order."
 msgstr ""
 "Marcați această listă de preluare ca finalizată? Aceasta finalizează și "
 "comanda asociată."
 
-#: .\templates\manage\health\list.html:326
+#: .\templates\manage\health\list.html:363
 #: .\templates\manage\picklists\detail.html:22
 msgid "Mark completed"
 msgstr "Marchează ca finalizată"
 
-#: .\templates\manage\health\list.html:328
+#: .\templates\manage\health\list.html:365
 #: .\templates\manage\picklists\detail.html:25
 msgid ""
 "Archive this picklist? It stays in your history but no longer counts as "
@@ -3915,87 +3952,87 @@ msgstr ""
 "Arhivați această listă de preluare? Rămâne în istoric, dar nu mai este "
 "considerată blocată."
 
-#: .\templates\manage\health\list.html:354
+#: .\templates\manage\health\list.html:391
 msgid "Codes that need attention"
 msgstr "Coduri care necesită atenție"
 
-#: .\templates\manage\health\list.html:363
+#: .\templates\manage\health\list.html:400
 msgid "What is wrong"
 msgstr "Ce nu este în regulă"
 
-#: .\templates\manage\health\list.html:364
+#: .\templates\manage\health\list.html:401
 msgid "Details"
 msgstr "Detalii"
 
-#: .\templates\manage\health\list.html:365
+#: .\templates\manage\health\list.html:402
 msgid "Fix"
 msgstr "Rezolvă"
 
-#: .\templates\manage\health\list.html:377
+#: .\templates\manage\health\list.html:414
 msgid "extra barcode"
 msgstr "cod de bare suplimentar"
 
-#: .\templates\manage\health\list.html:382
+#: .\templates\manage\health\list.html:419
 msgid "Not in the catalogue"
 msgstr "Lipsește din catalog"
 
-#: .\templates\manage\health\list.html:383
+#: .\templates\manage\health\list.html:420
 msgid "scanned, but no product has this code"
 msgstr "scanat, dar niciun produs nu are acest cod"
 
-#: .\templates\manage\health\list.html:385
+#: .\templates\manage\health\list.html:422
 msgid "Barcode does not scan"
 msgstr "Codul de bare nu se scanează"
 
-#: .\templates\manage\health\list.html:386
+#: .\templates\manage\health\list.html:423
 msgid "pickers keep confirming it by hand"
 msgstr "operatorii îl confirmă mereu manual"
 
-#: .\templates\manage\health\list.html:388
+#: .\templates\manage\health\list.html:425
 msgid "Scanned outside its order"
 msgstr "Scanat în afara comenzii sale"
 
-#: .\templates\manage\health\list.html:389
+#: .\templates\manage\health\list.html:426
 msgid "the product exists, but was not on that list"
 msgstr "produsul există, dar nu era pe acea listă"
 
-#: .\templates\manage\health\list.html:391
+#: .\templates\manage\health\list.html:428
 msgid "Picks not recorded"
 msgstr "Preluări neînregistrate"
 
-#: .\templates\manage\health\list.html:392
+#: .\templates\manage\health\list.html:429
 msgid "the server refused the pick"
 msgstr "serverul a refuzat preluarea"
 
-#: .\templates\manage\health\list.html:394
+#: .\templates\manage\health\list.html:431
 msgid "Unreadable or wrong product"
 msgstr "Ilizibil sau produs greșit"
 
-#: .\templates\manage\health\list.html:398
+#: .\templates\manage\health\list.html:435
 #, python-format
 msgid "%(num)s&times; confirmed by hand"
 msgstr "%(num)s&times; confirmat manual"
 
-#: .\templates\manage\health\list.html:399
+#: .\templates\manage\health\list.html:436
 #, python-format
 msgid "%(num)s&times; not found on the list"
 msgstr "%(num)s&times; negăsit pe listă"
 
-#: .\templates\manage\health\list.html:400
+#: .\templates\manage\health\list.html:437
 #, python-format
 msgid "%(num)s&times; not recorded"
 msgstr "%(num)s&times; neînregistrat"
 
-#: .\templates\manage\health\list.html:401
+#: .\templates\manage\health\list.html:438
 #, python-format
 msgid "%(num)s&times; unreadable"
 msgstr "%(num)s&times; ilizibil"
 
-#: .\templates\manage\health\list.html:406
+#: .\templates\manage\health\list.html:443
 msgid "Add as product"
 msgstr "Adaugă ca produs"
 
-#: .\templates\manage\health\list.html:410
+#: .\templates\manage\health\list.html:447
 msgid ""
 "Add the code that is physically on the label as an extra barcode, so pickers"
 " can scan it instead of confirming by hand."
@@ -4003,24 +4040,24 @@ msgstr ""
 "Adaugă codul aflat fizic pe etichetă ca cod de bare suplimentar, pentru ca "
 "operatorii să poată scana în loc să confirme manual."
 
-#: .\templates\manage\health\list.html:410
+#: .\templates\manage\health\list.html:447
 msgid "Add extra barcode"
 msgstr "Adaugă cod de bare"
 
-#: .\templates\manage\health\list.html:413
+#: .\templates\manage\health\list.html:450
 msgid "Open product"
 msgstr "Deschide produsul"
 
-#: .\templates\manage\health\list.html:482
+#: .\templates\manage\health\list.html:519
 #, python-format
 msgid "build %(build)s"
 msgstr "versiunea %(build)s"
 
-#: .\templates\manage\health\list.html:518
+#: .\templates\manage\health\list.html:555
 msgid "No scan issues found"
 msgstr "Nu s-au găsit probleme de scanare"
 
-#: .\templates\manage\health\list.html:519
+#: .\templates\manage\health\list.html:556
 msgid ""
 "Failed scans, rejected picklists and manual overrides will appear here."
 msgstr ""
@@ -4129,7 +4166,6 @@ msgstr "%(linked)s din %(known)s văzute"
 
 #: .\templates\manage\integrations\list.html:51
 #, python-format
-#| msgid "Codes that need attention"
 msgid "%(counter)s needs attention"
 msgid_plural "%(counter)s need attention"
 msgstr[0] "%(counter)s necesită atenție"
@@ -4149,7 +4185,6 @@ msgid "Resume"
 msgstr "Reia"
 
 #: .\templates\manage\integrations\list.html:85
-#| msgid "Disconnect this store? Orders will no longer be imported."
 msgid ""
 "Disconnect this store? Orders will no longer be imported, and any orders "
 "still waiting in the queue will be cancelled."
@@ -4264,7 +4299,6 @@ msgstr ""
 "deschise se vor sincroniza automat."
 
 #: .\templates\manage\integrations\pairing_key.html:39
-#| msgid "2. Get your warehouse onto a phone"
 msgid "Get your picker onto a phone"
 msgstr "Pune operatorul pe telefon"
 
@@ -4279,7 +4313,6 @@ msgstr ""
 "personalul din depozit să îl scaneze pentru a intra."
 
 #: .\templates\manage\integrations\pairing_key.html:42
-#| msgid "Picker access"
 msgid "Open picker access"
 msgstr "Deschide accesul operatorului"
 
@@ -4293,7 +4326,7 @@ msgstr ""
 " ajung fără cod de scanat și trebuie confirmate manual până le dai unul."
 
 #: .\templates\manage\integrations\pairing_key.html:51
-#: .\templates\manage\integrations\products.html:194
+#: .\templates\manage\integrations\products.html:216
 msgid "Back to integrations"
 msgstr "Înapoi la integrări"
 
@@ -4303,22 +4336,18 @@ msgstr "Cheia de asociere a fost copiată în clipboard"
 
 #: .\templates\manage\integrations\products.html:4
 #: .\templates\manage\integrations\products.html:5
-#| msgid "Product link"
 msgid "Product linking"
 msgstr "Asocierea produselor"
 
 #: .\templates\manage\integrations\products.html:11
-#| msgid "Re-sync products"
 msgid "Re-sync catalogue"
 msgstr "Resincronizează catalogul"
 
 #: .\templates\manage\integrations\products.html:21
-#| msgid "Scanner"
 msgid "Scannable"
 msgstr "Scanabile"
 
 #: .\templates\manage\integrations\products.html:22
-#| msgid "no product with that code"
 msgid "Linked to a product with a code on its label"
 msgstr "Asociate cu un produs care are codul pe etichetă"
 
@@ -4331,17 +4360,14 @@ msgid "Pickable, but no barcode anyone can scan"
 msgstr "Se pot prelua, dar nu au cod de bare pe care cineva să îl scaneze"
 
 #: .\templates\manage\integrations\products.html:31
-#| msgid "Products linked"
 msgid "Not linked"
 msgstr "Neasociate"
 
 #: .\templates\manage\integrations\products.html:32
-#| msgid "Not in the catalogue"
 msgid "No product in your catalogue matched"
 msgstr "Niciun produs din catalog nu a corespuns"
 
 #: .\templates\manage\integrations\products.html:36
-#| msgid "Last seen"
 msgid "Variants seen"
 msgstr "Variante văzute"
 
@@ -4367,7 +4393,6 @@ msgstr ""
 "poate spune câte produse are, dar nu câte variante se află în ele."
 
 #: .\templates\manage\integrations\products.html:65
-#| msgid "Product Barcode"
 msgid "Products that need a code"
 msgstr "Produse care au nevoie de cod"
 
@@ -4383,36 +4408,68 @@ msgstr ""
 "operator nu le poate scana până nu introduci codul tipărit pe produs — sau "
 "până nu adaugi codul de bare în magazin și resincronizezi."
 
-#: .\templates\manage\integrations\products.html:79
-#: .\templates\manage\integrations\products.html:148
+#: .\templates\manage\integrations\products.html:74
+#, python-format
+msgid ""
+"In the last 30 days a picker ran into %(counter)s of the %(total)s products "
+"below. Those are the ones being ordered, so they are worth fixing first — "
+"they are listed at the top."
+msgstr ""
+"În ultimele 30 de zile un operator a dat peste %(counter)s dintre cele "
+"%(total)s produse de mai jos. Acestea sunt cele care se comandă, așa că "
+"merită rezolvate primele — sunt listate sus."
+
+#: .\templates\manage\integrations\products.html:81
+msgid ""
+"A product with nothing in the last column may simply not have been ordered "
+"since we started counting. It does not mean nobody wants it."
+msgstr ""
+"Un produs fără nimic în ultima coloană poate pur și simplu să nu fi fost "
+"comandat de când am început să numărăm. Nu înseamnă că nu îl vrea nimeni."
+
+#: .\templates\manage\integrations\products.html:91
+#: .\templates\manage\integrations\products.html:170
 msgid "Variant in your shop"
 msgstr "Varianta din magazinul tău"
 
-#: .\templates\manage\integrations\products.html:80
+#: .\templates\manage\integrations\products.html:92
 msgid "Temporary code"
 msgstr "Cod temporar"
 
-#: .\templates\manage\integrations\products.html:81
+#: .\templates\manage\integrations\products.html:93
+msgid ""
+"Order lines in the last 30 days that a picker had to confirm by hand, "
+"because this product has no code to scan."
+msgstr ""
+"Linii de comandă din ultimele 30 de zile pe care un operator a trebuit să le"
+" confirme manual, pentru că acest produs nu are cod de scanat."
+
+#: .\templates\manage\integrations\products.html:94
+#| msgid "Picker Login QRs"
+msgid "Picker ran into this"
+msgstr "Operatorul a dat peste asta"
+
+#: .\templates\manage\integrations\products.html:96
 msgid "Code on the label"
 msgstr "Codul de pe etichetă"
 
-#: .\templates\manage\integrations\products.html:98
+#: .\templates\manage\integrations\products.html:120
 msgid "e.g. 8712345678906"
 msgstr "ex. 8712345678906"
 
-#: .\templates\manage\integrations\products.html:100
+#: .\templates\manage\integrations\products.html:122
 msgid "Save"
 msgstr "Salvează"
 
-#: .\templates\manage\integrations\products.html:126
+#: .\templates\manage\integrations\products.html:148
 msgid "Every linked product has a code a picker can scan."
 msgstr "Fiecare produs asociat are un cod pe care un operator îl poate scana."
 
-#: .\templates\manage\integrations\products.html:135
+#: .\templates\manage\integrations\products.html:157
 msgid "Variants that did not link"
 msgstr "Variante care nu au fost asociate"
 
-#: .\templates\manage\integrations\products.html:139
+#: .\templates\manage\integrations\products.html:161
 msgid ""
 "Nothing in your catalogue matched these variants. Enter the code of the "
 "product they belong to, and we will remember the link."
@@ -4420,21 +4477,19 @@ msgstr ""
 "Nimic din catalogul tău nu a corespuns acestor variante. Introdu codul "
 "produsului de care aparțin și vom reține asocierea."
 
-#: .\templates\manage\integrations\products.html:147
+#: .\templates\manage\integrations\products.html:169
 msgid "Variant"
 msgstr "Variantă"
 
-#: .\templates\manage\integrations\products.html:149
-#| msgid "Unique product code"
+#: .\templates\manage\integrations\products.html:171
 msgid "Link to product code"
 msgstr "Asociază cu un cod de produs"
 
-#: .\templates\manage\integrations\products.html:165
-#| msgid "Unique product code"
+#: .\templates\manage\integrations\products.html:187
 msgid "Existing product code"
 msgstr "Cod de produs existent"
 
-#: .\templates\manage\integrations\products.html:166
+#: .\templates\manage\integrations\products.html:188
 msgid "Link"
 msgstr "Asociază"
 

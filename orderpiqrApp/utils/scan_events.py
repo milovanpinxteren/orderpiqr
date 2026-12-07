@@ -14,6 +14,44 @@ from orderpiqrApp.models import ScanEvent
 DEDUPE_WINDOW = timedelta(seconds=5)
 
 
+def line_had_no_scannable_code(product):
+    """True when nothing in the warehouse bears a code for this product.
+
+    The question every hand-confirmed pick has to answer: was there a barcode
+    the picker declined to scan, or none to scan at all? Answered here from the
+    product rather than from the request, because the client must not be able
+    to excuse its own overrides.
+
+    A product we could not resolve answers False — "unscannable" is a claim
+    about a specific catalogue row, and with no row there is nothing to prove
+    it with, so the honest classification is the one that blames nobody's data.
+    """
+    if product is None:
+        return False
+    # Local import: integrations imports this app's models, so reaching the
+    # other way at module level would close the cycle.
+    from integrations.services.intake import code_is_placeholder
+    try:
+        return code_is_placeholder(product)
+    except Exception:
+        # Same contract as log_scan_event: classification is never worth
+        # failing a pick over.
+        return False
+
+
+def assertion_event_type(product):
+    """Which ScanEvent a 'confirmed by hand' pick should be recorded as."""
+    return 'unscannable_line' if line_had_no_scannable_code(product) else 'manual_override'
+
+
+def unverified_reason_for(product):
+    """ProductPick.unverified_reason for a pick a human asserted."""
+    from orderpiqrApp.models import ProductPick
+    if line_had_no_scannable_code(product):
+        return ProductPick.UnverifiedReason.NO_SCANNABLE_CODE
+    return ProductPick.UnverifiedReason.OVERRIDE
+
+
 def log_scan_event(customer, device, event_type, scanned_code='', picklist_code='',
                    message='', reason='', severity=None, build_id='', client_ts=None):
     """Create a ScanEvent, best-effort.

@@ -29,6 +29,13 @@ class ScanEvent(models.Model):
         # A picker declaring units they could not pick — recorded work, not a
         # failure of the app, hence severity info.
         ('short_pick', _('Short pick declared')),
+        # A line the picker could not have scanned: the merchant's variant
+        # arrived with no SKU and no barcode, so its code is one we invented.
+        # Split out of manual_override because the two need opposite responses
+        # — an override is worth investigating, this is the merchant's
+        # catalogue and the picker did the only thing available. Info for the
+        # same reason short_pick is: it is recorded work, not a malfunction.
+        ('unscannable_line', _('Line had no code to scan')),
     ]
 
     # event_type says what happened; severity says how much it hurt. Keeping
@@ -54,6 +61,7 @@ class ScanEvent(models.Model):
         'camera_error': 'error',
         'auth_bounce': 'error',
         'short_pick': 'info',
+        'unscannable_line': 'info',
     }
 
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, verbose_name=_("Customer"))

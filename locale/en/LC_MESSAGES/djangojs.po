@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 11:54+0100\n"
+"POT-Creation-Date: 2026-12-07 12:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -529,11 +529,23 @@ msgstr "Cannot load order: product data not available"
 msgid "Order loaded from queue"
 msgstr "Order loaded from queue"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:61
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:72
+msgid "Confirm without scanning"
+msgstr ""
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:73
+msgid "Confirm"
+msgstr ""
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:80
+msgid "No barcode"
+msgstr ""
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:100
 msgid "Report missing"
 msgstr ""
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:133
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:199
 msgid "Missing — %(reason)s"
 msgstr ""
 
@@ -594,11 +606,11 @@ msgstr ""
 msgid "No matches"
 msgstr ""
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:50
+#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:62
 msgid "Manual override: %(product)s confirmed"
 msgstr ""
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:53
+#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:65
 msgid "Manual override: %(code)s confirmed"
 msgstr ""
 
@@ -834,6 +846,10 @@ msgstr ""
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\syncBadge.js:68
 msgid "All picks synced"
+msgstr ""
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\unscannableConfirm.js:41
+msgid "Confirmed by hand: %(product)s"
 msgstr ""
 
 #: .\templates\manage\devices\list.html:332

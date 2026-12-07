@@ -208,7 +208,7 @@ def integration_products(request, connection_id):
         return response
 
     context = get_base_context(request, 'integrations')
-    needs_code = Paginator(mapping.placeholder_links(connection),
+    needs_code = Paginator(mapping.placeholder_links_by_priority(connection),
                            PRODUCT_PAGE_SIZE).get_page(
                                request.GET.get('needs_code_page'))
     unresolved = Paginator(mapping.unresolved_links(connection),
@@ -218,6 +218,7 @@ def integration_products(request, connection_id):
         'connection': connection,
         'config': connection.get_config(),
         'summary': mapping.linkage_summary(connection),
+        'hit_summary': mapping.placeholder_hit_summary(connection),
         'needs_code': needs_code,
         'unresolved': unresolved,
         'job': mapping.job_progress(mapping.latest_sync_job(connection)),

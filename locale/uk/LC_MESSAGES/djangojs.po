@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 12:03+0100\n"
+"POT-Creation-Date: 2026-12-07 12:43+0100\n"
 "PO-Revision-Date: 2026-09-23 11:00+0200\n"
 "Last-Translator: Milo van Pinxteren <milo@example.com>\n"
 "Language-Team: Ukrainian <uk@li.org>\n"
@@ -12,10 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
-"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
-"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
-"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:31
 msgid "Devices show who scanned and picked. Use this page to track activity."
@@ -40,8 +37,8 @@ msgstr ""
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:51
 msgid "Lists picked — how many picklists this device/user completed."
 msgstr ""
-"Скомплектовано листів — скільки листів комплектації завершив цей пристрій чи "
-"користувач."
+"Скомплектовано листів — скільки листів комплектації завершив цей пристрій чи"
+" користувач."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\device.js:56
 msgid "Customer — company admins only see their own devices."
@@ -63,43 +60,43 @@ msgstr "Відкрийте пристрій, щоб переглянути йо�
 msgid ""
 "<h1>🎉 All set! You’ve completed the Orderpiqr tour.</h1><br>        Next "
 "steps:<br>        • <b>Add your products</b> in the admin panel.<br>        "
-"• <b>Create an order</b> and <b>generate a PDF picklist</b> for your team."
-"<br>        • On your phone, visit <a href='https://app.orderpiqr.nl' "
+"• <b>Create an order</b> and <b>generate a PDF picklist</b> for your "
+"team.<br>        • On your phone, visit <a href='https://app.orderpiqr.nl' "
 "target='_blank'>app.orderpiqr.nl</a>         and log in with your order "
 "picker account.<br>        • <b>Scan the QR code</b> on your newly created "
-"picklist.<br>        • Start picking your first order!"
-"<br><br>                <h2>Important information</h2>        We recommend "
-"using <b>Google Chrome</b> for full functionality — you can also         "
-"<b>install the web app</b> directly from your browser for quick access."
-"<br><br>        On your phone, you can adjust settings such as <b>language</"
-"b>, <b>picking order</b>,         and <b>sorting order</b>. If you’d like us "
-"to set up default preferences for you, just let us know.<br><br>        If "
-"you have any questions or would like additional features, email         <a "
-"href='mailto:info@orderpiqr.nl'>info@orderpiqr.nl</a> or schedule a call "
-"via         <a href='https://www.orderpiqr.nl' "
+"picklist.<br>        • Start picking your first order!<br><br>"
+"                <h2>Important information</h2>        We recommend using "
+"<b>Google Chrome</b> for full functionality — you can also         "
+"<b>install the web app</b> directly from your browser for quick "
+"access.<br><br>        On your phone, you can adjust settings such as "
+"<b>language</b>, <b>picking order</b>,         and <b>sorting order</b>. If "
+"you’d like us to set up default preferences for you, just let us "
+"know.<br><br>        If you have any questions or would like additional "
+"features, email         <a "
+"href='mailto:info@orderpiqr.nl'>info@orderpiqr.nl</a> or schedule a call via"
+"         <a href='https://www.orderpiqr.nl' "
 "target='_blank'>www.orderpiqr.nl</a>.<br><br>        Your first <b>50 "
-"picklists per month are free</b>! After that, you’ll receive a "
-"notification         before any billing begins — no subscriptions, no hidden "
-"costs."
+"picklists per month are free</b>! After that, you’ll receive a notification"
+"         before any billing begins — no subscriptions, no hidden costs."
 msgstr ""
 "<h1>🎉 Усе готово! Ви завершили тур Orderpiqr.</h1><br>        Наступні "
-"кроки:<br>        • <b>Додайте свої товари</b> в панелі адміністратора."
-"<br>        • <b>Створіть замовлення</b> та <b>згенеруйте PDF-лист "
+"кроки:<br>        • <b>Додайте свої товари</b> в панелі адміністратора.<br>"
+"        • <b>Створіть замовлення</b> та <b>згенеруйте PDF-лист "
 "комплектації</b> для своєї команди.<br>        • На телефоні відкрийте <a "
-"href='https://app.orderpiqr.nl' target='_blank'>app.orderpiqr.nl</a>         "
-"і увійдіть за обліковим записом комплектувальника.<br>        • "
-"<b>Відскануйте QR-код</b> на щойно створеному листі комплектації.<br>        "
-"• Почніть комплектувати своє перше замовлення!<br><br>                "
-"<h2>Важлива інформація</h2>        Для повної функціональності рекомендуємо "
-"використовувати <b>Google Chrome</b> — ви також можете         <b>встановити "
-"вебзастосунок</b> безпосередньо з браузера для швидкого доступу."
-"<br><br>        На телефоні можна змінювати такі налаштування, як <b>мова</"
-"b>, <b>порядок комплектації</b>         та <b>порядок сортування</b>. Якщо "
-"бажаєте, щоб ми налаштували параметри за замовчуванням за вас, просто "
-"повідомте нам.<br><br>        Якщо у вас є запитання або ви хочете додаткові "
-"функції, напишіть на         <a "
-"href='mailto:info@orderpiqr.nl'>info@orderpiqr.nl</a> або заплануйте дзвінок "
-"через         <a href='https://www.orderpiqr.nl' "
+"href='https://app.orderpiqr.nl' target='_blank'>app.orderpiqr.nl</a>"
+"         і увійдіть за обліковим записом комплектувальника.<br>        • "
+"<b>Відскануйте QR-код</b> на щойно створеному листі комплектації.<br>"
+"        • Почніть комплектувати своє перше замовлення!<br><br>"
+"                <h2>Важлива інформація</h2>        Для повної "
+"функціональності рекомендуємо використовувати <b>Google Chrome</b> — ви "
+"також можете         <b>встановити вебзастосунок</b> безпосередньо з "
+"браузера для швидкого доступу.<br><br>        На телефоні можна змінювати "
+"такі налаштування, як <b>мова</b>, <b>порядок комплектації</b>         та "
+"<b>порядок сортування</b>. Якщо бажаєте, щоб ми налаштували параметри за "
+"замовчуванням за вас, просто повідомте нам.<br><br>        Якщо у вас є "
+"запитання або ви хочете додаткові функції, напишіть на         <a "
+"href='mailto:info@orderpiqr.nl'>info@orderpiqr.nl</a> або заплануйте дзвінок"
+" через         <a href='https://www.orderpiqr.nl' "
 "target='_blank'>www.orderpiqr.nl</a>.<br><br>        Перші <b>50 листів "
 "комплектації на місяць — безкоштовні</b>! Після цього ви отримаєте "
 "сповіщення,         перш ніж почнеться будь-яке нарахування оплати — жодних "
@@ -165,8 +162,8 @@ msgstr "Виберіть одне або кілька замовлень, а п�
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\order.js:91
 msgid ""
-"Select one or more orders, then choose “%(label)s” to generate a batch of QR "
-"PDFs."
+"Select one or more orders, then choose “%(label)s” to generate a batch of QR"
+" PDFs."
 msgstr ""
 "Виберіть одне або кілька замовлень, а потім оберіть «%(label)s», щоб "
 "створити пакет QR-PDF."
@@ -195,8 +192,8 @@ msgstr ""
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\order.js:111
 msgid "Next, open <b>Pick Lists</b> to review and print PDFs with QR codes."
 msgstr ""
-"Далі відкрийте <b>Листи комплектації</b>, щоб переглянути та надрукувати PDF-"
-"файли з QR-кодами."
+"Далі відкрийте <b>Листи комплектації</b>, щоб переглянути та надрукувати "
+"PDF-файли з QR-кодами."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\order.js:119
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\picklist.js:89
@@ -261,7 +258,8 @@ msgstr ""
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\picklist.js:83
 msgid ""
-"Next: <b>Devices</b> — manage which devices can scan and see who picked what."
+"Next: <b>Devices</b> — manage which devices can scan and see who picked "
+"what."
 msgstr ""
 "Далі: <b>Пристрої</b> — керуйте тим, які пристрої можуть сканувати, і "
 "дивіться, хто що скомплектував."
@@ -298,7 +296,8 @@ msgstr "Загальна успішність — швидкий огляд ст
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\picklist.js:183
 msgid ""
-"Item-level results (Product Picks). Each row shows what happened per product."
+"Item-level results (Product Picks). Each row shows what happened per "
+"product."
 msgstr ""
 "Результати за позиціями (комплектації товарів). Кожен рядок показує, що "
 "сталося з окремим товаром."
@@ -325,8 +324,8 @@ msgid ""
 "Tip: items not picked (unsuccessful) help you spot shortages or scanning "
 "mistakes."
 msgstr ""
-"Порада: нескомплектовані (неуспішні) позиції допомагають виявити нестачі або "
-"помилки сканування."
+"Порада: нескомплектовані (неуспішні) позиції допомагають виявити нестачі або"
+" помилки сканування."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:33
 msgid "This is your product catalog. Let's set it up."
@@ -365,13 +364,13 @@ msgid ""
 "same code are updated; new ones are added."
 msgstr ""
 "Масовий імпорт через CSV/XLSX. Обов’язкові заголовки: <code>code</code>, "
-"<code>description</code>, <code>location</code>. Наявні товари з таким самим "
-"кодом оновлюються; нові додаються."
+"<code>description</code>, <code>location</code>. Наявні товари з таким самим"
+" кодом оновлюються; нові додаються."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:61
 msgid ""
-"You can also enable a CSV/XLSX upload on this page. When present, it adds or "
-"overwrites by product code for the current customer."
+"You can also enable a CSV/XLSX upload on this page. When present, it adds or"
+" overwrites by product code for the current customer."
 msgstr ""
 "На цій сторінці також можна увімкнути завантаження CSV/XLSX. Якщо воно "
 "доступне, дані додаються або перезаписуються за кодом товару для поточного "
@@ -384,8 +383,8 @@ msgstr "Шукайте за кодом або описом, щоб швидко 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:70
 msgid "Click a row to edit a product. Duplicates are prevented per customer."
 msgstr ""
-"Натисніть на рядок, щоб відредагувати товар. Дублікати для одного клієнта не "
-"допускаються."
+"Натисніть на рядок, щоб відредагувати товар. Дублікати для одного клієнта не"
+" допускаються."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:78
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\sections\product.js:82
@@ -418,8 +417,8 @@ msgid ""
 "Products — Create items to pick with (bar)code, name/description and "
 "physical location."
 msgstr ""
-"Товари — створюйте позиції для комплектації з (штрих)кодом, назвою чи описом "
-"і фізичним розташуванням."
+"Товари — створюйте позиції для комплектації з (штрих)кодом, назвою чи описом"
+" і фізичним розташуванням."
 
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\start.js:48
 #: .\orderpiqrApp\static\orderpiqrApp\admin\js\tour\start.js:50
@@ -539,7 +538,8 @@ msgstr "Усе ж знайдено: %(product)s"
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\camera_page.js:614
 msgid "This list is no longer assigned to you. Scan the list QR again."
-msgstr "Цей список більше не призначено вам. Відскануйте QR-код списку ще раз."
+msgstr ""
+"Цей список більше не призначено вам. Відскануйте QR-код списку ще раз."
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\camera_page.js:771
 msgid "Kept %(count)s already-picked item from the previous attempt."
@@ -637,11 +637,23 @@ msgstr "Неможливо завантажити замовлення: дані
 msgid "Order loaded from queue"
 msgstr "Замовлення завантажено з черги"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:61
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:72
+msgid "Confirm without scanning"
+msgstr "Підтвердити без сканування"
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:73
+msgid "Confirm"
+msgstr "Підтвердити"
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:80
+msgid "No barcode"
+msgstr "Немає штрих-коду"
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:100
 msgid "Report missing"
 msgstr "Повідомити про відсутність"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:133
+#: .\orderpiqrApp\static\orderpiqrApp\js\domUpdater.js:199
 msgid "Missing — %(reason)s"
 msgstr "Відсутній — %(reason)s"
 
@@ -702,11 +714,11 @@ msgstr "Очистити"
 msgid "No matches"
 msgstr "Немає збігів"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:50
+#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:62
 msgid "Manual override: %(product)s confirmed"
 msgstr "Ручне підтвердження: %(product)s підтверджено"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:53
+#: .\orderpiqrApp\static\orderpiqrApp\js\manualOverride.js:65
 msgid "Manual override: %(code)s confirmed"
 msgstr "Ручне підтвердження: %(code)s підтверджено"
 
@@ -769,8 +781,8 @@ msgstr "Недійсна структура QR-коду. Перевірте фо
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\picklistHandler.js:261
 msgid ""
-"Ambiguous picklist: both fields look like product codes. Set the picklist QR "
-"format in your settings to resolve this."
+"Ambiguous picklist: both fields look like product codes. Set the picklist QR"
+" format in your settings to resolve this."
 msgstr ""
 "Неоднозначний лист комплектації: обидва поля схожі на коди товарів. "
 "Установіть формат QR-коду листа в налаштуваннях, щоб вирішити це."
@@ -801,13 +813,13 @@ msgid ""
 "%(name)s is picking this order right now. Take it over? Picks they already "
 "recorded are kept."
 msgstr ""
-"%(name)s саме комплектує це замовлення. Перебрати його? Уже записані відбори "
-"збережуться."
+"%(name)s саме комплектує це замовлення. Перебрати його? Уже записані відбори"
+" збережуться."
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\picklistSearch.js:87
 msgid ""
-"This order is being picked by someone else. Take it over? Picks they already "
-"recorded are kept."
+"This order is being picked by someone else. Take it over? Picks they already"
+" recorded are kept."
 msgstr ""
 "Це замовлення зараз комплектує хтось інший. Перебрати його? Уже записані "
 "відбори збережуться."
@@ -881,8 +893,8 @@ msgid ""
 "Camera access was denied. Allow camera access for this site in your browser "
 "settings, then tap the button below."
 msgstr ""
-"У доступі до камери відмовлено. Дозвольте доступ до камери для цього сайту в "
-"налаштуваннях браузера, а потім натисніть кнопку нижче."
+"У доступі до камери відмовлено. Дозвольте доступ до камери для цього сайту в"
+" налаштуваннях браузера, а потім натисніть кнопку нижче."
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:195
 msgid ""
@@ -902,8 +914,8 @@ msgid ""
 "Camera access is blocked. In Safari, tap the ‘aA’ icon in the address bar → "
 "Website Settings → Camera → Allow, then tap the button below."
 msgstr ""
-"Доступ до камери заблоковано. У Safari торкніться значка ‘aA’ в рядку адреси "
-"→ Параметри веб-сайту → Камера → Дозволити, потім торкніться кнопки нижче."
+"Доступ до камери заблоковано. У Safari торкніться значка ‘aA’ в рядку адреси"
+" → Параметри веб-сайту → Камера → Дозволити, потім торкніться кнопки нижче."
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:312
 #: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:340
@@ -974,6 +986,11 @@ msgstr "офлайн"
 msgid "All picks synced"
 msgstr "Усі комплектації синхронізовано"
 
+#: .\orderpiqrApp\static\orderpiqrApp\js\unscannableConfirm.js:41
+#| msgid "Found after all: %(product)s"
+msgid "Confirmed by hand: %(product)s"
+msgstr "Підтверджено вручну: %(product)s"
+
 #: .\templates\manage\devices\list.html:332
 msgid "Archive %(count)s device?"
 msgid_plural "Archive %(count)s devices?"
@@ -1004,8 +1021,8 @@ msgstr[1] ""
 "Видалити %(count)s пристрої? Пристрої з відібраними листами пропускаються — "
 "їх можна лише заархівувати."
 msgstr[2] ""
-"Видалити %(count)s пристроїв? Пристрої з відібраними листами пропускаються — "
-"їх можна лише заархівувати."
+"Видалити %(count)s пристроїв? Пристрої з відібраними листами пропускаються —"
+" їх можна лише заархівувати."
 msgstr[3] ""
 "Видалити %(count)s пристрою? Пристрої з відібраними листами пропускаються — "
 "їх можна лише заархівувати."
@@ -1038,21 +1055,21 @@ msgid_plural ""
 "Reset %(count)s orders to draft? In-progress orders are unclaimed and their "
 "picking progress is discarded. Completed and cancelled orders are skipped."
 msgstr[0] ""
-"Повернути %(count)s замовлення до чернетки? Замовлення, що виконуються, буде "
-"знято з комплектувальників, а їхній прогрес комплектації втрачено. Завершені "
-"та скасовані замовлення буде пропущено."
+"Повернути %(count)s замовлення до чернетки? Замовлення, що виконуються, буде"
+" знято з комплектувальників, а їхній прогрес комплектації втрачено. "
+"Завершені та скасовані замовлення буде пропущено."
 msgstr[1] ""
-"Повернути %(count)s замовлення до чернетки? Замовлення, що виконуються, буде "
-"знято з комплектувальників, а їхній прогрес комплектації втрачено. Завершені "
-"та скасовані замовлення буде пропущено."
+"Повернути %(count)s замовлення до чернетки? Замовлення, що виконуються, буде"
+" знято з комплектувальників, а їхній прогрес комплектації втрачено. "
+"Завершені та скасовані замовлення буде пропущено."
 msgstr[2] ""
 "Повернути %(count)s замовлень до чернетки? Замовлення, що виконуються, буде "
-"знято з комплектувальників, а їхній прогрес комплектації втрачено. Завершені "
-"та скасовані замовлення буде пропущено."
+"знято з комплектувальників, а їхній прогрес комплектації втрачено. Завершені"
+" та скасовані замовлення буде пропущено."
 msgstr[3] ""
 "Повернути %(count)s замовлень до чернетки? Замовлення, що виконуються, буде "
-"знято з комплектувальників, а їхній прогрес комплектації втрачено. Завершені "
-"та скасовані замовлення буде пропущено."
+"знято з комплектувальників, а їхній прогрес комплектації втрачено. Завершені"
+" та скасовані замовлення буде пропущено."
 
 #: .\templates\manage\orders\list.html:312
 msgid "Add %(count)s order to the queue? Only draft orders are added."
@@ -1067,7 +1084,8 @@ msgstr[3] ""
 "Додати %(count)s замовлень до черги? Додаються лише чернетки замовлень."
 
 #: .\templates\manage\orders\list.html:321
-msgid "Remove %(count)s order from the queue? Only queued orders are affected."
+msgid ""
+"Remove %(count)s order from the queue? Only queued orders are affected."
 msgid_plural ""
 "Remove %(count)s orders from the queue? Only queued orders are affected."
 msgstr[0] ""
@@ -1109,11 +1127,11 @@ msgstr[1] ""
 "Видалити %(count)s товари? Товари, які використовуються в замовленнях, буде "
 "пропущено. Цю дію неможливо скасувати."
 msgstr[2] ""
-"Видалити %(count)s товарів? Товари, які використовуються в замовленнях, буде "
-"пропущено. Цю дію неможливо скасувати."
+"Видалити %(count)s товарів? Товари, які використовуються в замовленнях, буде"
+" пропущено. Цю дію неможливо скасувати."
 msgstr[3] ""
-"Видалити %(count)s товарів? Товари, які використовуються в замовленнях, буде "
-"пропущено. Цю дію неможливо скасувати."
+"Видалити %(count)s товарів? Товари, які використовуються в замовленнях, буде"
+" пропущено. Цю дію неможливо скасувати."
 
 #: .\templates\shopify\app.html:341
 msgid "Could not load status"
@@ -1194,8 +1212,8 @@ msgstr[3] "Синхронізація… %(processed)s товарів"
 #: .\templates\shopify\app.html:513
 msgid "Last sync: %(linked)s linked, %(unresolved)s need mapping"
 msgstr ""
-"Остання синхронізація: пов’язано %(linked)s, потребують зіставлення %"
-"(unresolved)s"
+"Остання синхронізація: пов’язано %(linked)s, потребують зіставлення "
+"%(unresolved)s"
 
 #: .\templates\shopify\app.html:517
 msgid "Sync failed — try again or contact support"

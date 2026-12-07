@@ -68,6 +68,18 @@
             <p class="section-intro">
                 {% trans "These variants had no barcode and no SKU in your webshop, so we gave them a temporary code to keep their orders pickable. A picker cannot scan them until you enter the code printed on the product — or add the barcode in your webshop and re-sync." %}
             </p>
+            {% if hit_summary.hit %}
+            <p class="section-intro">
+                <strong>
+                    {% blocktrans with counter=hit_summary.hit total=hit_summary.total trimmed %}
+                    In the last 30 days a picker ran into {{ counter }} of the {{ total }} products below. Those are the ones being ordered, so they are worth fixing first — they are listed at the top.
+                    {% endblocktrans %}
+                </strong>
+            </p>
+            {% endif %}
+            <p class="hint-text">
+                {% trans "A product with nothing in the last column may simply not have been ordered since we started counting. It does not mean nobody wants it." %}
+            </p>
         </div>
         {% if needs_code.object_list %}
         <div class="card-body no-padding">
@@ -78,6 +90,9 @@
                             <th>{% trans "Product" %}</th>
                             <th>{% trans "Variant in your shop" %}</th>
                             <th>{% trans "Temporary code" %}</th>
+                            <th title="{% trans "Order lines in the last 30 days that a picker had to confirm by hand, because this product has no code to scan." %}">
+                                {% trans "Picker ran into this" %}
+                            </th>
                             <th>{% trans "Code on the label" %}</th>
                         </tr>
                     </thead>
@@ -87,6 +102,13 @@
                             <td><strong>{{ link.title|default:link.product.description }}</strong></td>
                             <td class="mono">{{ link.external_variant_id }}</td>
                             <td class="mono muted">{{ link.product.code }}</td>
+                            <td>
+                                {% if link.picker_hits %}
+                                <span class="hit-count">{{ link.picker_hits }}&times;</span>
+                                {% else %}
+                                <span class="muted">&mdash;</span>
+                                {% endif %}
+                            </td>
                             <td>
                                 <form method="post" action="{% url 'manage_integration_product_map' connection.pk %}" class="row-form">
                                     {% csrf_token %}
@@ -248,6 +270,16 @@
 .linking-container .row-form .form-control { min-width: 180px; }
 .linking-container .mono { font-family: var(--font-mono, monospace); font-size: 0.8125rem; }
 .linking-container .muted { color: var(--text-secondary); }
+.linking-container .hit-count {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid #fcd34d;
+    background: #fffbeb;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
 .linking-container .mt-lg { margin-top: var(--spacing-lg); }
 .linking-container .back-link { margin-top: var(--spacing-lg); }
 .linking-container .pagination { display: flex; align-items: center; gap: var(--spacing-sm); }

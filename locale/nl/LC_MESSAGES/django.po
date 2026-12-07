@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 11:54+0100\n"
+"POT-Creation-Date: 2026-12-07 12:43+0100\n"
 "PO-Revision-Date: 2025-08-08 14:00+0200\n"
 "Last-Translator: Milo van Pinxteren <milo@example.com>\n"
 "Language-Team: Dutch <nl@li.org>\n"
@@ -19,8 +19,8 @@ msgstr ""
 "Een apparaat met deze vingerafdruk is al geregistreerd voor uw bedrijf."
 
 #: .\api\serializers\order_serializer.py:55
-#: .\orderpiqrApp\views\manage_views.py:929
-#: .\orderpiqrApp\views\manage_views.py:1003
+#: .\orderpiqrApp\views\manage_views.py:935
+#: .\orderpiqrApp\views\manage_views.py:1009
 msgid "An order with this code already exists."
 msgstr "Een order met deze code bestaat al."
 
@@ -58,7 +58,7 @@ msgstr ""
 " plaats daarvan de gebruiker los."
 
 #: .\api\views\device_views.py:166
-#: .\orderpiqrApp\views\scan_picklist_view.py:660
+#: .\orderpiqrApp\views\scan_picklist_view.py:679
 msgid "Device not found"
 msgstr "Apparaat niet gevonden"
 
@@ -74,7 +74,7 @@ msgstr "Apparaat bijgewerkt"
 msgid "User unassigned from device"
 msgstr "Gebruiker losgekoppeld van apparaat"
 
-#: .\api\views\health_views.py:98 .\api\views\queue_views.py:85
+#: .\api\views\health_views.py:113 .\api\views\queue_views.py:85
 #: .\api\views\queue_views.py:165 .\api\views\queue_views.py:238
 #: .\api\views\queue_views.py:319 .\api\views\queue_views.py:416
 #: .\api\views\queue_views.py:588 .\api\views\queue_views.py:670
@@ -101,8 +101,8 @@ msgstr "Voorraadbeheer is niet ingeschakeld"
 #: .\api\views\product_views.py:195
 #: .\orderpiqrApp\views\inventory_views.py:133
 #: .\orderpiqrApp\views\inventory_views.py:194
-#: .\orderpiqrApp\views\scan_picklist_view.py:536
-#: .\orderpiqrApp\views\scan_picklist_view.py:712
+#: .\orderpiqrApp\views\scan_picklist_view.py:549
+#: .\orderpiqrApp\views\scan_picklist_view.py:738
 #: .\templates\inventory\picker.html:172
 msgid "Product not found"
 msgstr "Product niet gevonden"
@@ -143,7 +143,7 @@ msgstr ""
 "Aan een order met status \"%(status)s\" kunnen geen regels worden toegevoegd"
 
 #: .\api\views\orderline_views.py:137 .\api\views\picklist_views.py:128
-#: .\api\views\productpick_views.py:116
+#: .\api\views\productpick_views.py:117
 msgid "Delete not allowed."
 msgstr "Verwijderen is niet toegestaan."
 
@@ -155,11 +155,11 @@ msgstr "Picklijst voltooid"
 msgid "Products updated successfully"
 msgstr "Producten succesvol bijgewerkt"
 
-#: .\api\views\productpick_views.py:156
+#: .\api\views\productpick_views.py:166
 msgid "Pick marked as successful"
 msgstr "Pick gemarkeerd als succesvol"
 
-#: .\api\views\productpick_views.py:197
+#: .\api\views\productpick_views.py:207
 msgid "Pick marked as failed"
 msgstr "Pick gemarkeerd als mislukt"
 
@@ -191,7 +191,7 @@ msgid "This order is already being picked"
 msgstr "Deze order wordt al gepickt"
 
 #: .\api\views\queue_views.py:453 .\orderpiqrApp\views\queue_views.py:323
-#: .\orderpiqrApp\views\scan_picklist_view.py:298
+#: .\orderpiqrApp\views\scan_picklist_view.py:300
 msgid "This order has already been completed"
 msgstr "Deze order is al voltooid"
 
@@ -354,7 +354,6 @@ msgid "no product with that code"
 msgstr "geen product met die code"
 
 #: .\integrations_shopify\views.py:390
-#| msgid "Invalid request"
 msgid "invalid request"
 msgstr "ongeldig verzoek"
 
@@ -514,17 +513,17 @@ msgid "Delivery"
 msgstr "Aflevering"
 
 #: .\orderpiqrApp\admin\email_admin.py:49
-#: .\orderpiqrApp\models\scan_events.py:71
-#: .\templates\manage\health\list.html:439
+#: .\orderpiqrApp\models\scan_events.py:79
+#: .\templates\manage\health\list.html:476
 msgid "Message"
 msgstr "Bericht"
 
 #: .\orderpiqrApp\admin\inventory_admin.py:33
 #: .\orderpiqrApp\admin\inventory_admin.py:69
 #: .\orderpiqrApp\models\inventory.py:32 .\orderpiqrApp\models\orders.py:64
-#: .\orderpiqrApp\models\picklists.py:87 .\orderpiqrApp\models\products.py:22
+#: .\orderpiqrApp\models\picklists.py:91 .\orderpiqrApp\models\products.py:22
 #: .\orderpiqrApp\models\products.py:57 .\templates\index.html:246
-#: .\templates\manage\integrations\products.html:78
+#: .\templates\manage\integrations\products.html:90
 #: .\templates\manage\inventory\add_correction.html:15
 #: .\templates\manage\inventory\logs.html:77
 #: .\templates\manage\orders\form.html:60
@@ -534,7 +533,7 @@ msgid "Product"
 msgstr "Product"
 
 #: .\orderpiqrApp\admin\inventory_admin.py:51
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\manage\inventory\logs.html:78
 #: .\templates\manage\products\form.html:129
 #: .\templates\manage\products\form.html:169
@@ -544,7 +543,7 @@ msgstr "Wijziging"
 #: .\orderpiqrApp\admin\inventory_admin.py:58
 #: .\orderpiqrApp\models\customers.py:24 .\orderpiqrApp\models\devices.py:17
 #: .\orderpiqrApp\models\inventory.py:38
-#: .\orderpiqrApp\views\manage_views.py:2324 .\templates\index.html:152
+#: .\orderpiqrApp\views\manage_views.py:2335 .\templates\index.html:152
 #: .\templates\manage\inventory\logs.html:80
 #: .\templates\manage\products\form.html:131
 #: .\templates\manage\products\form.html:171
@@ -556,13 +555,13 @@ msgstr "Gebruiker"
 #: .\orderpiqrApp\admin\inventory_admin.py:65
 #: .\orderpiqrApp\models\devices.py:38 .\orderpiqrApp\models\devices.py:59
 #: .\orderpiqrApp\models\inventory.py:45 .\orderpiqrApp\models\picklists.py:25
-#: .\orderpiqrApp\models\scan_events.py:61
-#: .\orderpiqrApp\views\manage_views.py:2324
+#: .\orderpiqrApp\models\scan_events.py:69
+#: .\orderpiqrApp\views\manage_views.py:2335
 #: .\templates\manage\dashboard.html:277
 #: .\templates\manage\devices\list.html:96
-#: .\templates\manage\health\list.html:173
-#: .\templates\manage\health\list.html:286
-#: .\templates\manage\health\list.html:438
+#: .\templates\manage\health\list.html:210
+#: .\templates\manage\health\list.html:323
+#: .\templates\manage\health\list.html:475
 #: .\templates\manage\picklists\detail.html:64
 #: .\templates\manage\picklists\list.html:77
 msgid "Device"
@@ -592,8 +591,8 @@ msgid "Generate QR PDF for selected Orders"
 msgstr "Genereer QR-PDF voor geselecteerde orders"
 
 #: .\orderpiqrApp\admin\order_admin.py:42
-#: .\orderpiqrApp\views\manage_views.py:805
-#: .\orderpiqrApp\views\manage_views.py:809
+#: .\orderpiqrApp\views\manage_views.py:811
+#: .\orderpiqrApp\views\manage_views.py:815
 msgid "No orders selected."
 msgstr "Geen orders geselecteerd."
 
@@ -785,7 +784,7 @@ msgid "Profile usernames must be different."
 msgstr "De profielgebruikersnamen moeten verschillend zijn."
 
 #: .\orderpiqrApp\forms\accounts\signup_form.py:77
-#: .\orderpiqrApp\views\manage_views.py:2016
+#: .\orderpiqrApp\views\manage_views.py:2027
 msgid "Username is required."
 msgstr "Gebruikersnaam is verplicht."
 
@@ -822,7 +821,7 @@ msgstr "Omschrijving"
 #: .\orderpiqrApp\models\picklists.py:22
 #: .\orderpiqrApp\models\preferences.py:87
 #: .\orderpiqrApp\models\products.py:13 .\orderpiqrApp\models\products.py:58
-#: .\orderpiqrApp\models\scan_events.py:59
+#: .\orderpiqrApp\models\scan_events.py:67
 msgid "Customer"
 msgstr "Klant"
 
@@ -879,7 +878,7 @@ msgstr "Geïnstalleerde app"
 
 #: .\orderpiqrApp\models\devices.py:45 .\templates\manage\devices\list.html:24
 #: .\templates\manage\devices\list.html:137
-#: .\templates\manage\health\list.html:202
+#: .\templates\manage\health\list.html:239
 msgid "Browser tab"
 msgstr "Browsertabblad"
 
@@ -973,11 +972,11 @@ msgid "Change Type"
 msgstr "Type wijziging"
 
 #: .\orderpiqrApp\models\inventory.py:55
-#: .\orderpiqrApp\models\scan_events.py:68
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\models\scan_events.py:76
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\inventory\picker.html:128
-#: .\templates\manage\health\list.html:240
-#: .\templates\manage\health\list.html:435
+#: .\templates\manage\health\list.html:277
+#: .\templates\manage\health\list.html:472
 #: .\templates\manage\inventory\add_correction.html:55
 #: .\templates\manage\inventory\logs.html:79
 #: .\templates\manage\products\form.html:130
@@ -986,8 +985,9 @@ msgid "Reason"
 msgstr "Reden"
 
 #: .\orderpiqrApp\models\inventory.py:59 .\orderpiqrApp\models\orders.py:21
-#: .\orderpiqrApp\models\picklists.py:38 .\orderpiqrApp\models\picklists.py:97
-#: .\orderpiqrApp\views\manage_views.py:2324
+#: .\orderpiqrApp\models\picklists.py:38
+#: .\orderpiqrApp\models\picklists.py:101
+#: .\orderpiqrApp\views\manage_views.py:2335
 #: .\templates\manage\inventory\logs.html:81
 #: .\templates\manage\orders\form.html:41
 #: .\templates\manage\orders\import.html:107
@@ -997,7 +997,7 @@ msgid "Notes"
 msgstr "Notities"
 
 #: .\orderpiqrApp\models\inventory.py:60 .\orderpiqrApp\models\picklists.py:26
-#: .\orderpiqrApp\models\scan_events.py:78
+#: .\orderpiqrApp\models\scan_events.py:86
 msgid "Created At"
 msgstr "Aangemaakt op"
 
@@ -1169,7 +1169,7 @@ msgstr ""
 
 #: .\orderpiqrApp\models\orders.py:48 .\orderpiqrApp\models\orders.py:63
 #: .\templates\manage\dashboard.html:221
-#: .\templates\manage\health\list.html:285
+#: .\templates\manage\health\list.html:322
 #: .\templates\manage\picklists\detail.html:9
 #: .\templates\manage\picklists\list.html:76 .\templates\shopify\app.html:210
 msgid "Order"
@@ -1182,7 +1182,7 @@ msgstr "Order"
 msgid "Orders"
 msgstr "Orders"
 
-#: .\orderpiqrApp\models\orders.py:65 .\orderpiqrApp\models\picklists.py:90
+#: .\orderpiqrApp\models\orders.py:65 .\orderpiqrApp\models\picklists.py:94
 #: .\orderpiqrApp\utils\qr_pdf_generator.py:92
 #: .\templates\manage\inventory\add_correction.html:48
 #: .\templates\manage\orders\form.html:366
@@ -1208,7 +1208,7 @@ msgid "Source Order"
 msgstr "Bronorder"
 
 #: .\orderpiqrApp\models\picklists.py:24
-#: .\orderpiqrApp\models\scan_events.py:70
+#: .\orderpiqrApp\models\scan_events.py:78
 msgid "Picklist Code"
 msgstr "Picklijstcode"
 
@@ -1225,15 +1225,15 @@ msgstr "Pick gestart"
 msgid "Pick Time"
 msgstr "Picktijd"
 
-#: .\orderpiqrApp\models\picklists.py:33 .\orderpiqrApp\models\picklists.py:91
+#: .\orderpiqrApp\models\picklists.py:33 .\orderpiqrApp\models\picklists.py:95
 msgid "Time Taken"
 msgstr "Benodigde tijd"
 
-#: .\orderpiqrApp\models\picklists.py:34 .\orderpiqrApp\models\picklists.py:92
+#: .\orderpiqrApp\models\picklists.py:34 .\orderpiqrApp\models\picklists.py:96
 msgid "Successful"
 msgstr "Succesvol"
 
-#: .\orderpiqrApp\models\picklists.py:41 .\orderpiqrApp\models\picklists.py:89
+#: .\orderpiqrApp\models\picklists.py:41 .\orderpiqrApp\models\picklists.py:93
 msgid "Pick List"
 msgstr "Picklijst"
 
@@ -1275,32 +1275,48 @@ msgstr "Onvoldoende voorraad"
 msgid "Wrong product"
 msgstr "Verkeerd product"
 
-#: .\orderpiqrApp\models\picklists.py:93
+#: .\orderpiqrApp\models\picklists.py:76
+#| msgid "confirmed by hand, not scanned"
+msgid "Confirmed by hand"
+msgstr "Met de hand bevestigd"
+
+#: .\orderpiqrApp\models\picklists.py:77
+#: .\templates\manage\health\list.html:112
+#| msgid "Barcode does not scan"
+msgid "No code to scan"
+msgstr "Geen code om te scannen"
+
+#: .\orderpiqrApp\models\picklists.py:97
 msgid "Outcome"
 msgstr "Uitkomst"
 
-#: .\orderpiqrApp\models\picklists.py:95
+#: .\orderpiqrApp\models\picklists.py:99
 msgid "Short Reason"
 msgstr "Reden tekort"
 
-#: .\orderpiqrApp\models\picklists.py:103
+#: .\orderpiqrApp\models\picklists.py:107
 msgid "Client Pick Id"
 msgstr "Apparaat-pick-ID"
 
-#: .\orderpiqrApp\models\picklists.py:119
+#: .\orderpiqrApp\models\picklists.py:123
 msgid "Scan Verified"
 msgstr "Scan geverifieerd"
 
-#: .\orderpiqrApp\models\picklists.py:122
+#: .\orderpiqrApp\models\picklists.py:140
+#| msgid "Invalid reason"
+msgid "Unverified Reason"
+msgstr "Reden niet-geverifieerd"
+
+#: .\orderpiqrApp\models\picklists.py:145
 msgid "Product Pick"
 msgstr "Gepickt product"
 
-#: .\orderpiqrApp\models\picklists.py:123
+#: .\orderpiqrApp\models\picklists.py:146
 #: .\templates\manage\picklists\detail.html:112
 msgid "Product Picks"
 msgstr "Gepickte producten"
 
-#: .\orderpiqrApp\models\picklists.py:149
+#: .\orderpiqrApp\models\picklists.py:172
 #, python-format
 msgid "Pick of %(product)s in PickList %(picklist_id)s"
 msgstr "Pick van %(product)s in picklijst %(picklist_id)s"
@@ -1375,10 +1391,10 @@ msgid "Additional description or guidance for this setting."
 msgstr "Extra beschrijving of toelichting voor deze instelling."
 
 #: .\orderpiqrApp\models\preferences.py:27
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 #: .\templates\manage\dashboard.html:275
-#: .\templates\manage\health\list.html:239
-#: .\templates\manage\health\list.html:434
+#: .\templates\manage\health\list.html:276
+#: .\templates\manage\health\list.html:471
 #: .\templates\manage\settings\api_tokens.html:52
 msgid "Type"
 msgstr "Type"
@@ -1428,7 +1444,7 @@ msgid "Customer setting values"
 msgstr "Klantinstellingswaarden"
 
 #: .\orderpiqrApp\models\products.py:10
-#: .\orderpiqrApp\views\manage_views.py:2322 .\templates\index.html:237
+#: .\orderpiqrApp\views\manage_views.py:2333 .\templates\index.html:237
 #: .\templates\manage\products\form.html:19
 msgid "Product Code"
 msgstr "Productcode"
@@ -1526,44 +1542,48 @@ msgid "Short pick declared"
 msgstr "Tekort gemeld"
 
 #: .\orderpiqrApp\models\scan_events.py:38
+msgid "Line had no code to scan"
+msgstr "Regel had geen code om te scannen"
+
+#: .\orderpiqrApp\models\scan_events.py:45
 msgid "Info"
 msgstr "Info"
 
-#: .\orderpiqrApp\models\scan_events.py:39
+#: .\orderpiqrApp\models\scan_events.py:46
 msgid "Warning"
 msgstr "Waarschuwing"
 
-#: .\orderpiqrApp\models\scan_events.py:40
+#: .\orderpiqrApp\models\scan_events.py:47
 #: .\templates\errors\base_error.html:8 .\templates\errors\base_error.html:264
 msgid "Error"
 msgstr "Fout"
 
-#: .\orderpiqrApp\models\scan_events.py:62
+#: .\orderpiqrApp\models\scan_events.py:70
 msgid "Event Type"
 msgstr "Type gebeurtenis"
 
-#: .\orderpiqrApp\models\scan_events.py:63
+#: .\orderpiqrApp\models\scan_events.py:71
 msgid "Severity"
 msgstr "Ernst"
 
-#: .\orderpiqrApp\models\scan_events.py:69
-#: .\templates\manage\health\list.html:436
+#: .\orderpiqrApp\models\scan_events.py:77
+#: .\templates\manage\health\list.html:473
 msgid "Scanned Code"
 msgstr "Gescande code"
 
-#: .\orderpiqrApp\models\scan_events.py:74
+#: .\orderpiqrApp\models\scan_events.py:82
 msgid "Build"
 msgstr "Build"
 
-#: .\orderpiqrApp\models\scan_events.py:77
+#: .\orderpiqrApp\models\scan_events.py:85
 msgid "Client Timestamp"
 msgstr "Tijdstempel apparaat"
 
-#: .\orderpiqrApp\models\scan_events.py:81
+#: .\orderpiqrApp\models\scan_events.py:89
 msgid "Scan Event"
 msgstr "Scangebeurtenis"
 
-#: .\orderpiqrApp\models\scan_events.py:82
+#: .\orderpiqrApp\models\scan_events.py:90
 msgid "Scan Events"
 msgstr "Scangebeurtenissen"
 
@@ -1647,7 +1667,7 @@ msgstr "Naam"
 
 #: .\orderpiqrApp\utils\qr_pdf_generator.py:92
 #: .\templates\manage\dashboard.html:276
-#: .\templates\manage\health\list.html:362
+#: .\templates\manage\health\list.html:399
 #: .\templates\manage\products\list.html:96
 msgid "Code"
 msgstr "Code"
@@ -1864,7 +1884,7 @@ msgstr ""
 
 #: .\orderpiqrApp\views\integration_views.py:39
 #: .\orderpiqrApp\views\integration_views.py:78
-#: .\orderpiqrApp\views\integration_views.py:304
+#: .\orderpiqrApp\views\integration_views.py:305
 #: .\orderpiqrApp\views\manage_views.py:79
 msgid "No customer profile found for your account."
 msgstr "Geen klantprofiel gevonden voor uw account."
@@ -1909,26 +1929,23 @@ msgstr ""
 "het nog eens."
 
 #: .\orderpiqrApp\views\integration_views.py:192
-#| msgid "no product with that code"
 msgid "No product in your catalogue has that code."
 msgstr "Geen enkel product in je catalogus heeft die code."
 
 #: .\orderpiqrApp\views\integration_views.py:193
-#| msgid "A short description of the product"
 msgid "Enter the code printed on the product."
 msgstr "Voer de code in die op het product staat."
 
 #: .\orderpiqrApp\views\integration_views.py:194
-#| msgid "no product with that code"
 msgid "Another product already uses that code."
 msgstr "Een ander product gebruikt die code al."
 
 #: .\orderpiqrApp\views\integration_views.py:195
-#: .\orderpiqrApp\views\integration_views.py:269
+#: .\orderpiqrApp\views\integration_views.py:270
 msgid "That change could not be applied."
 msgstr "Die wijziging kon niet worden doorgevoerd."
 
-#: .\orderpiqrApp\views\integration_views.py:239
+#: .\orderpiqrApp\views\integration_views.py:240
 msgid ""
 "Re-sync queued. It runs in the background; the counts on this page update as"
 " it works through your catalogue."
@@ -1937,22 +1954,22 @@ msgstr ""
 "aantallen op deze pagina worden bijgewerkt terwijl je catalogus wordt "
 "doorlopen."
 
-#: .\orderpiqrApp\views\integration_views.py:261
+#: .\orderpiqrApp\views\integration_views.py:262
 #, python-format
 msgid "%(product)s can now be scanned as %(code)s."
 msgstr "%(product)s is nu te scannen als %(code)s."
 
-#: .\orderpiqrApp\views\integration_views.py:267
+#: .\orderpiqrApp\views\integration_views.py:268
 #, python-format
 msgid "Variant linked to %(code)s."
 msgstr "Variant gekoppeld aan %(code)s."
 
-#: .\orderpiqrApp\views\integration_views.py:321
+#: .\orderpiqrApp\views\integration_views.py:322
 msgid "API token created. Copy it now – it will not be shown again."
 msgstr ""
 "API-token aangemaakt. Kopieer het nu – het wordt niet opnieuw getoond."
 
-#: .\orderpiqrApp\views\integration_views.py:327
+#: .\orderpiqrApp\views\integration_views.py:328
 msgid "API token revoked."
 msgstr "API-token ingetrokken."
 
@@ -1986,91 +2003,91 @@ msgstr "Waarde moet een getal zijn"
 msgid "Inventory updated"
 msgstr "Voorraad bijgewerkt"
 
-#: .\orderpiqrApp\views\manage_views.py:185
+#: .\orderpiqrApp\views\manage_views.py:191
 #, python-brace-format
 msgid "Barcode '{code}' is the same as the product code."
 msgstr "Barcode '{code}' is gelijk aan de productcode."
 
-#: .\orderpiqrApp\views\manage_views.py:187
+#: .\orderpiqrApp\views\manage_views.py:193
 #, python-brace-format
 msgid "Barcode '{code}' is already in use by another product."
 msgstr "Barcode '{code}' is al in gebruik bij een ander product."
 
-#: .\orderpiqrApp\views\manage_views.py:271
-#: .\orderpiqrApp\views\manage_views.py:336
+#: .\orderpiqrApp\views\manage_views.py:277
+#: .\orderpiqrApp\views\manage_views.py:342
 msgid "Product code is required."
 msgstr "Productcode is verplicht."
 
-#: .\orderpiqrApp\views\manage_views.py:273
-#: .\orderpiqrApp\views\manage_views.py:338
-#: .\orderpiqrApp\views\manage_views.py:528
+#: .\orderpiqrApp\views\manage_views.py:279
+#: .\orderpiqrApp\views\manage_views.py:344
+#: .\orderpiqrApp\views\manage_views.py:534
 msgid "A product with this code already exists."
 msgstr "Een product met deze code bestaat al."
 
-#: .\orderpiqrApp\views\manage_views.py:275
-#: .\orderpiqrApp\views\manage_views.py:340
+#: .\orderpiqrApp\views\manage_views.py:281
+#: .\orderpiqrApp\views\manage_views.py:346
 msgid "Description is required."
 msgstr "Omschrijving is verplicht."
 
-#: .\orderpiqrApp\views\manage_views.py:292
+#: .\orderpiqrApp\views\manage_views.py:298
 #, python-brace-format
 msgid "Product '{code}' created successfully."
 msgstr "Product '{code}' succesvol aangemaakt."
 
-#: .\orderpiqrApp\views\manage_views.py:359
+#: .\orderpiqrApp\views\manage_views.py:365
 #, python-brace-format
 msgid "Product '{code}' updated successfully."
 msgstr "Product '{code}' succesvol bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:371
-#: .\orderpiqrApp\views\manage_views.py:391
-#: .\orderpiqrApp\views\manage_views.py:483
-#: .\orderpiqrApp\views\manage_views.py:791
-#: .\orderpiqrApp\views\manage_views.py:1044
-#: .\orderpiqrApp\views\manage_views.py:1284
-#: .\orderpiqrApp\views\manage_views.py:1861
-#: .\orderpiqrApp\views\manage_views.py:2228
+#: .\orderpiqrApp\views\manage_views.py:377
+#: .\orderpiqrApp\views\manage_views.py:397
+#: .\orderpiqrApp\views\manage_views.py:489
+#: .\orderpiqrApp\views\manage_views.py:797
+#: .\orderpiqrApp\views\manage_views.py:1050
+#: .\orderpiqrApp\views\manage_views.py:1290
+#: .\orderpiqrApp\views\manage_views.py:1872
+#: .\orderpiqrApp\views\manage_views.py:2239
 msgid "No customer found."
 msgstr "Geen klant gevonden."
 
-#: .\orderpiqrApp\views\manage_views.py:378
+#: .\orderpiqrApp\views\manage_views.py:384
 #, python-brace-format
 msgid "Product '{code}' deleted."
 msgstr "Product '{code}' verwijderd."
 
-#: .\orderpiqrApp\views\manage_views.py:380
-#: .\orderpiqrApp\views\manage_views.py:387
-#: .\orderpiqrApp\views\manage_views.py:479
-#: .\orderpiqrApp\views\manage_views.py:787
-#: .\orderpiqrApp\views\manage_views.py:1053
-#: .\orderpiqrApp\views\manage_views.py:1280
-#: .\orderpiqrApp\views\manage_views.py:1857
-#: .\orderpiqrApp\views\manage_views.py:2224
+#: .\orderpiqrApp\views\manage_views.py:386
+#: .\orderpiqrApp\views\manage_views.py:393
+#: .\orderpiqrApp\views\manage_views.py:485
+#: .\orderpiqrApp\views\manage_views.py:793
+#: .\orderpiqrApp\views\manage_views.py:1059
+#: .\orderpiqrApp\views\manage_views.py:1286
+#: .\orderpiqrApp\views\manage_views.py:1868
+#: .\orderpiqrApp\views\manage_views.py:2235
 msgid "Invalid request method."
 msgstr "Ongeldige aanvraagmethode."
 
-#: .\orderpiqrApp\views\manage_views.py:396
-#: .\orderpiqrApp\views\manage_views.py:490
-#: .\orderpiqrApp\views\manage_views.py:796
-#: .\orderpiqrApp\views\manage_views.py:1289
-#: .\orderpiqrApp\views\manage_views.py:1866
-#: .\orderpiqrApp\views\manage_views.py:2237
+#: .\orderpiqrApp\views\manage_views.py:402
+#: .\orderpiqrApp\views\manage_views.py:496
+#: .\orderpiqrApp\views\manage_views.py:802
+#: .\orderpiqrApp\views\manage_views.py:1295
+#: .\orderpiqrApp\views\manage_views.py:1877
+#: .\orderpiqrApp\views\manage_views.py:2248
 msgid "Invalid request."
 msgstr "Ongeldige aanvraag."
 
-#: .\orderpiqrApp\views\manage_views.py:407
-#: .\orderpiqrApp\views\manage_views.py:411
+#: .\orderpiqrApp\views\manage_views.py:413
+#: .\orderpiqrApp\views\manage_views.py:417
 msgid "No products selected."
 msgstr "Geen producten geselecteerd."
 
-#: .\orderpiqrApp\views\manage_views.py:421
+#: .\orderpiqrApp\views\manage_views.py:427
 #, python-format
 msgid "%(count)s product deleted."
 msgid_plural "%(count)s products deleted."
 msgstr[0] "%(count)s product verwijderd."
 msgstr[1] "%(count)s producten verwijderd."
 
-#: .\orderpiqrApp\views\manage_views.py:426
+#: .\orderpiqrApp\views\manage_views.py:432
 #, python-format
 msgid "%(count)s product skipped because it is used in orders."
 msgid_plural "%(count)s products skipped because they are used in orders."
@@ -2078,41 +2095,41 @@ msgstr[0] "%(count)s product overgeslagen omdat het in orders wordt gebruikt."
 msgstr[1] ""
 "%(count)s producten overgeslagen omdat ze in orders worden gebruikt."
 
-#: .\orderpiqrApp\views\manage_views.py:433
+#: .\orderpiqrApp\views\manage_views.py:439
 #, python-format
 msgid "%(count)s product activated."
 msgid_plural "%(count)s products activated."
 msgstr[0] "%(count)s product geactiveerd."
 msgstr[1] "%(count)s producten geactiveerd."
 
-#: .\orderpiqrApp\views\manage_views.py:439
+#: .\orderpiqrApp\views\manage_views.py:445
 #, python-format
 msgid "%(count)s product deactivated."
 msgid_plural "%(count)s products deactivated."
 msgstr[0] "%(count)s product gedeactiveerd."
 msgstr[1] "%(count)s producten gedeactiveerd."
 
-#: .\orderpiqrApp\views\manage_views.py:446
+#: .\orderpiqrApp\views\manage_views.py:452
 #, python-format
 msgid "%(count)s product updated."
 msgid_plural "%(count)s products updated."
 msgstr[0] "%(count)s product bijgewerkt."
 msgstr[1] "%(count)s producten bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:454
+#: .\orderpiqrApp\views\manage_views.py:460
 msgid "Enter the product code to merge into."
 msgstr "Voer de productcode in waarin je wilt samenvoegen."
 
-#: .\orderpiqrApp\views\manage_views.py:458
+#: .\orderpiqrApp\views\manage_views.py:464
 #, python-brace-format
 msgid "No product with code '{code}' found."
 msgstr "Geen product met code '{code}' gevonden."
 
-#: .\orderpiqrApp\views\manage_views.py:461
+#: .\orderpiqrApp\views\manage_views.py:467
 msgid "Select at least one other product to merge."
 msgstr "Selecteer minimaal één ander product om samen te voegen."
 
-#: .\orderpiqrApp\views\manage_views.py:468
+#: .\orderpiqrApp\views\manage_views.py:474
 #, python-format
 msgid ""
 "%(count)s product merged into '%(code)s'. Its code remains scannable as a "
@@ -2127,63 +2144,63 @@ msgstr[1] ""
 "%(count)s producten samengevoegd in '%(code)s'. Hun codes blijven scanbaar "
 "als barcodes."
 
-#: .\orderpiqrApp\views\manage_views.py:472
-#: .\orderpiqrApp\views\manage_views.py:901
+#: .\orderpiqrApp\views\manage_views.py:478
+#: .\orderpiqrApp\views\manage_views.py:907
 msgid "Unknown action."
 msgstr "Onbekende actie."
 
-#: .\orderpiqrApp\views\manage_views.py:497
+#: .\orderpiqrApp\views\manage_views.py:503
 msgid "Invalid field."
 msgstr "Ongeldig veld."
 
-#: .\orderpiqrApp\views\manage_views.py:502
-#: .\orderpiqrApp\views\manage_views.py:2231
-#: .\orderpiqrApp\views\manage_views.py:2289
-#: .\orderpiqrApp\views\manage_views.py:2355
+#: .\orderpiqrApp\views\manage_views.py:508
+#: .\orderpiqrApp\views\manage_views.py:2242
+#: .\orderpiqrApp\views\manage_views.py:2300
+#: .\orderpiqrApp\views\manage_views.py:2366
 msgid "Inventory management is not enabled."
 msgstr "Voorraadbeheer is niet ingeschakeld."
 
-#: .\orderpiqrApp\views\manage_views.py:506
+#: .\orderpiqrApp\views\manage_views.py:512
 msgid "Quantity cannot be negative."
 msgstr "Aantal kan niet negatief zijn."
 
-#: .\orderpiqrApp\views\manage_views.py:508
-#: .\orderpiqrApp\views\manage_views.py:2388
+#: .\orderpiqrApp\views\manage_views.py:514
+#: .\orderpiqrApp\views\manage_views.py:2399
 msgid "Invalid quantity value."
 msgstr "Ongeldige waarde voor aantal."
 
-#: .\orderpiqrApp\views\manage_views.py:517
+#: .\orderpiqrApp\views\manage_views.py:523
 msgid "Inline edit from admin panel"
 msgstr "Inline bewerking vanuit het beheerpaneel"
 
-#: .\orderpiqrApp\views\manage_views.py:519
+#: .\orderpiqrApp\views\manage_views.py:525
 msgid "Inventory updated."
 msgstr "Voorraad bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:526
+#: .\orderpiqrApp\views\manage_views.py:532
 msgid "This field cannot be empty."
 msgstr "Dit veld mag niet leeg zijn."
 
-#: .\orderpiqrApp\views\manage_views.py:536
+#: .\orderpiqrApp\views\manage_views.py:542
 msgid "Updated. The previous code remains scannable as an extra barcode."
 msgstr "Bijgewerkt. De vorige code blijft scanbaar als extra barcode."
 
-#: .\orderpiqrApp\views\manage_views.py:537
 #: .\orderpiqrApp\views\manage_views.py:543
+#: .\orderpiqrApp\views\manage_views.py:549
 msgid "Updated."
 msgstr "Bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:558
-#: .\orderpiqrApp\views\manage_views.py:1068
+#: .\orderpiqrApp\views\manage_views.py:564
+#: .\orderpiqrApp\views\manage_views.py:1074
 msgid "Please select a CSV file."
 msgstr "Selecteer een CSV-bestand."
 
-#: .\orderpiqrApp\views\manage_views.py:562
-#: .\orderpiqrApp\views\manage_views.py:1072
+#: .\orderpiqrApp\views\manage_views.py:568
+#: .\orderpiqrApp\views\manage_views.py:1078
 msgid "Please upload a valid CSV file."
 msgstr "Upload een geldig CSV-bestand."
 
-#: .\orderpiqrApp\views\manage_views.py:614
+#: .\orderpiqrApp\views\manage_views.py:620
 msgid ""
 "No products were imported: every row is missing a product code or "
 "description. Please check the CSV format below."
@@ -2191,12 +2208,12 @@ msgstr ""
 "Er zijn geen producten geïmporteerd: in elke rij ontbreekt een productcode "
 "of omschrijving. Controleer het CSV-formaat hieronder."
 
-#: .\orderpiqrApp\views\manage_views.py:619
+#: .\orderpiqrApp\views\manage_views.py:625
 #, python-brace-format
 msgid "Import completed: {created} created, {updated} updated."
 msgstr "Import voltooid: {created} aangemaakt, {updated} bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:624
+#: .\orderpiqrApp\views\manage_views.py:630
 #, python-format
 msgid ""
 "%(count)s row was skipped because the product code or description was empty "
@@ -2211,62 +2228,62 @@ msgstr[1] ""
 "%(count)s rijen zijn overgeslagen omdat de productcode of omschrijving leeg "
 "was (rijen: %(rows)s)."
 
-#: .\orderpiqrApp\views\manage_views.py:640
-#: .\orderpiqrApp\views\manage_views.py:1151
+#: .\orderpiqrApp\views\manage_views.py:646
+#: .\orderpiqrApp\views\manage_views.py:1157
 #, python-brace-format
 msgid "Error processing CSV: {error}"
 msgstr "Fout bij verwerken van CSV: {error}"
 
-#: .\orderpiqrApp\views\manage_views.py:817
+#: .\orderpiqrApp\views\manage_views.py:823
 #, python-format
 msgid "%(count)s order deleted."
 msgid_plural "%(count)s orders deleted."
 msgstr[0] "%(count)s order verwijderd."
 msgstr[1] "%(count)s orders verwijderd."
 
-#: .\orderpiqrApp\views\manage_views.py:822
+#: .\orderpiqrApp\views\manage_views.py:828
 #, python-format
 msgid "%(count)s in-progress order skipped."
 msgid_plural "%(count)s in-progress orders skipped."
 msgstr[0] "%(count)s order in behandeling overgeslagen."
 msgstr[1] "%(count)s orders in behandeling overgeslagen."
 
-#: .\orderpiqrApp\views\manage_views.py:842
+#: .\orderpiqrApp\views\manage_views.py:848
 #, python-format
 msgid "%(count)s order added to the queue."
 msgid_plural "%(count)s orders added to the queue."
 msgstr[0] "%(count)s order aan de wachtrij toegevoegd."
 msgstr[1] "%(count)s orders aan de wachtrij toegevoegd."
 
-#: .\orderpiqrApp\views\manage_views.py:847
+#: .\orderpiqrApp\views\manage_views.py:853
 #, python-format
 msgid "%(count)s order skipped (not draft)."
 msgid_plural "%(count)s orders skipped (not draft)."
 msgstr[0] "%(count)s order overgeslagen (geen concept)."
 msgstr[1] "%(count)s orders overgeslagen (geen concept)."
 
-#: .\orderpiqrApp\views\manage_views.py:857
+#: .\orderpiqrApp\views\manage_views.py:863
 #, python-format
 msgid "%(count)s order removed from the queue."
 msgid_plural "%(count)s orders removed from the queue."
 msgstr[0] "%(count)s order uit de wachtrij verwijderd."
 msgstr[1] "%(count)s orders uit de wachtrij verwijderd."
 
-#: .\orderpiqrApp\views\manage_views.py:862
+#: .\orderpiqrApp\views\manage_views.py:868
 #, python-format
 msgid "%(count)s order skipped (not queued)."
 msgid_plural "%(count)s orders skipped (not queued)."
 msgstr[0] "%(count)s order overgeslagen (niet in de wachtrij)."
 msgstr[1] "%(count)s orders overgeslagen (niet in de wachtrij)."
 
-#: .\orderpiqrApp\views\manage_views.py:891
+#: .\orderpiqrApp\views\manage_views.py:897
 #, python-format
 msgid "%(count)s order reset to draft."
 msgid_plural "%(count)s orders reset to draft."
 msgstr[0] "%(count)s order teruggezet naar concept."
 msgstr[1] "%(count)s orders teruggezet naar concept."
 
-#: .\orderpiqrApp\views\manage_views.py:896
+#: .\orderpiqrApp\views\manage_views.py:902
 #, python-format
 msgid "%(count)s order skipped (already draft, completed or cancelled)."
 msgid_plural ""
@@ -2276,172 +2293,172 @@ msgstr[0] ""
 msgstr[1] ""
 "%(count)s orders overgeslagen (al concept, voltooid of geannuleerd)."
 
-#: .\orderpiqrApp\views\manage_views.py:927
-#: .\orderpiqrApp\views\manage_views.py:1001
+#: .\orderpiqrApp\views\manage_views.py:933
+#: .\orderpiqrApp\views\manage_views.py:1007
 msgid "Order code is required."
 msgstr "Ordercode is verplicht."
 
-#: .\orderpiqrApp\views\manage_views.py:932
-#: .\orderpiqrApp\views\manage_views.py:1006
+#: .\orderpiqrApp\views\manage_views.py:938
+#: .\orderpiqrApp\views\manage_views.py:1012
 msgid "At least one product is required."
 msgstr "Minimaal één product is verplicht."
 
-#: .\orderpiqrApp\views\manage_views.py:968
+#: .\orderpiqrApp\views\manage_views.py:974
 #, python-brace-format
 msgid "Order '{code}' created successfully."
 msgstr "Order '{code}' succesvol aangemaakt."
 
-#: .\orderpiqrApp\views\manage_views.py:1032
+#: .\orderpiqrApp\views\manage_views.py:1038
 #, python-brace-format
 msgid "Order '{code}' updated successfully."
 msgstr "Order '{code}' succesvol bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:1051
+#: .\orderpiqrApp\views\manage_views.py:1057
 #, python-brace-format
 msgid "Order '{code}' deleted."
 msgstr "Order '{code}' verwijderd."
 
-#: .\orderpiqrApp\views\manage_views.py:1091
+#: .\orderpiqrApp\views\manage_views.py:1097
 #, python-brace-format
 msgid "row {row}: missing order code or product code"
 msgstr "rij {row}: ordercode of productcode ontbreekt"
 
-#: .\orderpiqrApp\views\manage_views.py:1107
+#: .\orderpiqrApp\views\manage_views.py:1113
 #, python-brace-format
 msgid "order {order} already exists"
 msgstr "order {order} bestaat al"
 
-#: .\orderpiqrApp\views\manage_views.py:1130
+#: .\orderpiqrApp\views\manage_views.py:1136
 #, python-brace-format
 msgid "order {order}: unknown product {product}"
 msgstr "order {order}: onbekend product {product}"
 
-#: .\orderpiqrApp\views\manage_views.py:1135
+#: .\orderpiqrApp\views\manage_views.py:1141
 #, python-brace-format
 msgid "No orders were imported: {reasons}"
 msgstr "Er zijn geen orders geïmporteerd: {reasons}"
 
-#: .\orderpiqrApp\views\manage_views.py:1136
+#: .\orderpiqrApp\views\manage_views.py:1142
 msgid "the file contains no valid rows."
 msgstr "het bestand bevat geen geldige rijen."
 
-#: .\orderpiqrApp\views\manage_views.py:1139
+#: .\orderpiqrApp\views\manage_views.py:1145
 #, python-brace-format
 msgid "Import completed: {orders} orders created with {lines} lines."
 msgstr "Import voltooid: {orders} orders aangemaakt met {lines} regels."
 
-#: .\orderpiqrApp\views\manage_views.py:1143
+#: .\orderpiqrApp\views\manage_views.py:1149
 #, python-brace-format
 msgid "Some rows could not be imported: {reasons}"
 msgstr "Sommige rijen konden niet worden geïmporteerd: {reasons}"
 
-#: .\orderpiqrApp\views\manage_views.py:1257
+#: .\orderpiqrApp\views\manage_views.py:1263
 msgid "Picklist marked as completed."
 msgstr "Picklijst gemarkeerd als voltooid."
 
-#: .\orderpiqrApp\views\manage_views.py:1263
+#: .\orderpiqrApp\views\manage_views.py:1269
 msgid "Picklist archived."
 msgstr "Picklijst gearchiveerd."
 
-#: .\orderpiqrApp\views\manage_views.py:1298
-#: .\orderpiqrApp\views\manage_views.py:1302
+#: .\orderpiqrApp\views\manage_views.py:1304
+#: .\orderpiqrApp\views\manage_views.py:1308
 msgid "No picklists selected."
 msgstr "Geen picklijsten geselecteerd."
 
-#: .\orderpiqrApp\views\manage_views.py:1327
+#: .\orderpiqrApp\views\manage_views.py:1333
 #, python-format
 msgid "%(count)s picklist marked as completed."
 msgid_plural "%(count)s picklists marked as completed."
 msgstr[0] "%(count)s picklijst gemarkeerd als voltooid."
 msgstr[1] "%(count)s picklijsten gemarkeerd als voltooid."
 
-#: .\orderpiqrApp\views\manage_views.py:1332
+#: .\orderpiqrApp\views\manage_views.py:1338
 #, python-format
 msgid "%(count)s picklist skipped (already marked)."
 msgid_plural "%(count)s picklists skipped (already marked)."
 msgstr[0] "%(count)s picklijst overgeslagen (al gemarkeerd)."
 msgstr[1] "%(count)s picklijsten overgeslagen (al gemarkeerd)."
 
-#: .\orderpiqrApp\views\manage_views.py:1350
+#: .\orderpiqrApp\views\manage_views.py:1356
 #, python-format
 msgid "%(count)s picklist archived."
 msgid_plural "%(count)s picklists archived."
 msgstr[0] "%(count)s picklijst gearchiveerd."
 msgstr[1] "%(count)s picklijsten gearchiveerd."
 
-#: .\orderpiqrApp\views\manage_views.py:1355
+#: .\orderpiqrApp\views\manage_views.py:1361
 #, python-format
 msgid "%(count)s picklist skipped (already archived)."
 msgid_plural "%(count)s picklists skipped (already archived)."
 msgstr[0] "%(count)s picklijst overgeslagen (al gearchiveerd)."
 msgstr[1] "%(count)s picklijsten overgeslagen (al gearchiveerd)."
 
-#: .\orderpiqrApp\views\manage_views.py:1361
-#: .\orderpiqrApp\views\manage_views.py:1926
+#: .\orderpiqrApp\views\manage_views.py:1367
+#: .\orderpiqrApp\views\manage_views.py:1937
 msgid "Invalid action."
 msgstr "Ongeldige actie."
 
-#: .\orderpiqrApp\views\manage_views.py:1422
+#: .\orderpiqrApp\views\manage_views.py:1433
 msgid "Unknown device"
 msgstr "Onbekend apparaat"
 
-#: .\orderpiqrApp\views\manage_views.py:1801
+#: .\orderpiqrApp\views\manage_views.py:1812
 msgid "Device archived."
 msgstr "Apparaat gearchiveerd."
 
-#: .\orderpiqrApp\views\manage_views.py:1820
+#: .\orderpiqrApp\views\manage_views.py:1831
 msgid "Device restored."
 msgstr "Apparaat hersteld."
 
-#: .\orderpiqrApp\views\manage_views.py:1842
+#: .\orderpiqrApp\views\manage_views.py:1853
 msgid "Devices with picked lists can only be archived."
 msgstr "Apparaten met gepickte lijsten kunnen alleen worden gearchiveerd."
 
-#: .\orderpiqrApp\views\manage_views.py:1846
+#: .\orderpiqrApp\views\manage_views.py:1857
 msgid "Device deleted."
 msgstr "Apparaat verwijderd."
 
-#: .\orderpiqrApp\views\manage_views.py:1875
-#: .\orderpiqrApp\views\manage_views.py:1879
+#: .\orderpiqrApp\views\manage_views.py:1886
+#: .\orderpiqrApp\views\manage_views.py:1890
 msgid "No devices selected."
 msgstr "Geen apparaten geselecteerd."
 
-#: .\orderpiqrApp\views\manage_views.py:1885
+#: .\orderpiqrApp\views\manage_views.py:1896
 #, python-format
 msgid "%(count)s device archived."
 msgid_plural "%(count)s devices archived."
 msgstr[0] "%(count)s apparaat gearchiveerd."
 msgstr[1] "%(count)s apparaten gearchiveerd."
 
-#: .\orderpiqrApp\views\manage_views.py:1890
+#: .\orderpiqrApp\views\manage_views.py:1901
 #, python-format
 msgid "%(count)s device skipped (already archived)."
 msgid_plural "%(count)s devices skipped (already archived)."
 msgstr[0] "%(count)s apparaat overgeslagen (al gearchiveerd)."
 msgstr[1] "%(count)s apparaten overgeslagen (al gearchiveerd)."
 
-#: .\orderpiqrApp\views\manage_views.py:1899
+#: .\orderpiqrApp\views\manage_views.py:1910
 #, python-format
 msgid "%(count)s device restored."
 msgid_plural "%(count)s devices restored."
 msgstr[0] "%(count)s apparaat hersteld."
 msgstr[1] "%(count)s apparaten hersteld."
 
-#: .\orderpiqrApp\views\manage_views.py:1904
+#: .\orderpiqrApp\views\manage_views.py:1915
 #, python-format
 msgid "%(count)s device skipped (not archived)."
 msgid_plural "%(count)s devices skipped (not archived)."
 msgstr[0] "%(count)s apparaat overgeslagen (niet gearchiveerd)."
 msgstr[1] "%(count)s apparaten overgeslagen (niet gearchiveerd)."
 
-#: .\orderpiqrApp\views\manage_views.py:1915
+#: .\orderpiqrApp\views\manage_views.py:1926
 #, python-format
 msgid "%(count)s device deleted."
 msgid_plural "%(count)s devices deleted."
 msgstr[0] "%(count)s apparaat verwijderd."
 msgstr[1] "%(count)s apparaten verwijderd."
 
-#: .\orderpiqrApp\views\manage_views.py:1920
+#: .\orderpiqrApp\views\manage_views.py:1931
 #, python-format
 msgid "%(count)s device with picked lists skipped (archive it instead)."
 msgid_plural ""
@@ -2453,60 +2470,60 @@ msgstr[1] ""
 "%(count)s apparaten met gepickte lijsten overgeslagen (archiveer ze in "
 "plaats daarvan)."
 
-#: .\orderpiqrApp\views\manage_views.py:1959
+#: .\orderpiqrApp\views\manage_views.py:1970
 msgid "First name is required."
 msgstr "Voornaam is verplicht."
 
-#: .\orderpiqrApp\views\manage_views.py:1961
+#: .\orderpiqrApp\views\manage_views.py:1972
 msgid "Email is required."
 msgstr "E-mail is verplicht."
 
-#: .\orderpiqrApp\views\manage_views.py:1971
+#: .\orderpiqrApp\views\manage_views.py:1982
 msgid "Profile updated successfully."
 msgstr "Profiel succesvol bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:1980
+#: .\orderpiqrApp\views\manage_views.py:1991
 msgid "Current password is incorrect."
 msgstr "Huidig wachtwoord is onjuist."
 
-#: .\orderpiqrApp\views\manage_views.py:1982
+#: .\orderpiqrApp\views\manage_views.py:1993
 msgid "New password must be at least 8 characters."
 msgstr "Nieuw wachtwoord moet minimaal 8 tekens zijn."
 
-#: .\orderpiqrApp\views\manage_views.py:1984
+#: .\orderpiqrApp\views\manage_views.py:1995
 msgid "New passwords do not match."
 msgstr "Nieuwe wachtwoorden komen niet overeen."
 
-#: .\orderpiqrApp\views\manage_views.py:1993
+#: .\orderpiqrApp\views\manage_views.py:2004
 msgid "Password changed successfully."
 msgstr "Wachtwoord succesvol gewijzigd."
 
-#: .\orderpiqrApp\views\manage_views.py:2000
-#: .\orderpiqrApp\views\manage_views.py:2035
-#: .\orderpiqrApp\views\manage_views.py:2057
+#: .\orderpiqrApp\views\manage_views.py:2011
+#: .\orderpiqrApp\views\manage_views.py:2046
+#: .\orderpiqrApp\views\manage_views.py:2068
 msgid "Picker account not found."
 msgstr "Pickeraccount niet gevonden."
 
-#: .\orderpiqrApp\views\manage_views.py:2002
-#: .\orderpiqrApp\views\manage_views.py:2020
+#: .\orderpiqrApp\views\manage_views.py:2013
+#: .\orderpiqrApp\views\manage_views.py:2031
 msgid "Password must be at least 8 characters."
 msgstr "Wachtwoord moet minimaal 8 tekens zijn."
 
-#: .\orderpiqrApp\views\manage_views.py:2007
+#: .\orderpiqrApp\views\manage_views.py:2018
 #, python-brace-format
 msgid "Password for picker account '{username}' updated."
 msgstr "Wachtwoord voor pickeraccount '{username}' bijgewerkt."
 
-#: .\orderpiqrApp\views\manage_views.py:2018
+#: .\orderpiqrApp\views\manage_views.py:2029
 msgid "This username is already taken."
 msgstr "Deze gebruikersnaam is al in gebruik."
 
-#: .\orderpiqrApp\views\manage_views.py:2027
+#: .\orderpiqrApp\views\manage_views.py:2038
 #, python-brace-format
 msgid "Picker account '{username}' created."
 msgstr "Pickeraccount '{username}' aangemaakt."
 
-#: .\orderpiqrApp\views\manage_views.py:2050
+#: .\orderpiqrApp\views\manage_views.py:2061
 #, python-brace-format
 msgid ""
 "Login QR created for '{username}'. Print it now – it cannot be shown again."
@@ -2514,62 +2531,62 @@ msgstr ""
 "Inlog-QR aangemaakt voor '{username}'. Print hem nu – hij wordt niet opnieuw"
 " getoond."
 
-#: .\orderpiqrApp\views\manage_views.py:2063
+#: .\orderpiqrApp\views\manage_views.py:2074
 #, python-brace-format
 msgid "Login QR for '{username}' revoked. Printed copies no longer work."
 msgstr ""
 "Inlog-QR voor '{username}' ingetrokken. Afgedrukte exemplaren werken niet "
 "meer."
 
-#: .\orderpiqrApp\views\manage_views.py:2147
+#: .\orderpiqrApp\views\manage_views.py:2158
 msgid "Settings saved successfully."
 msgstr "Instellingen succesvol opgeslagen."
 
-#: .\orderpiqrApp\views\manage_views.py:2167
+#: .\orderpiqrApp\views\manage_views.py:2178
 msgid "Inventory management is not enabled for your account."
 msgstr "Voorraadbeheer is niet ingeschakeld voor uw account."
 
-#: .\orderpiqrApp\views\manage_views.py:2240
+#: .\orderpiqrApp\views\manage_views.py:2251
 msgid "No logs selected."
 msgstr "Geen logs geselecteerd."
 
-#: .\orderpiqrApp\views\manage_views.py:2250
+#: .\orderpiqrApp\views\manage_views.py:2261
 msgid "No valid logs found."
 msgstr "Geen geldige logs gevonden."
 
-#: .\orderpiqrApp\views\manage_views.py:2274
+#: .\orderpiqrApp\views\manage_views.py:2285
 #, python-format
 msgid "%(count)s log entry deleted and inventory reverted."
 msgid_plural "%(count)s log entries deleted and inventory reverted."
 msgstr[0] "%(count)s logboekitem verwijderd en voorraad teruggedraaid."
 msgstr[1] "%(count)s logboekitems verwijderd en voorraad teruggedraaid."
 
-#: .\orderpiqrApp\views\manage_views.py:2322
+#: .\orderpiqrApp\views\manage_views.py:2333
 #: .\templates\manage\inventory\logs.html:76
 msgid "Date/Time"
 msgstr "Datum/Tijd"
 
-#: .\orderpiqrApp\views\manage_views.py:2322
+#: .\orderpiqrApp\views\manage_views.py:2333
 msgid "Product Description"
 msgstr "Productomschrijving"
 
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 msgid "Old Qty"
 msgstr "Oud aantal"
 
-#: .\orderpiqrApp\views\manage_views.py:2323
+#: .\orderpiqrApp\views\manage_views.py:2334
 msgid "New Qty"
 msgstr "Nieuw aantal"
 
-#: .\orderpiqrApp\views\manage_views.py:2382
+#: .\orderpiqrApp\views\manage_views.py:2393
 msgid "Inventory correction added successfully."
 msgstr "Voorraadcorrectie succesvol toegevoegd."
 
-#: .\orderpiqrApp\views\manage_views.py:2386
+#: .\orderpiqrApp\views\manage_views.py:2397
 msgid "Product not found."
 msgstr "Product niet gevonden."
 
-#: .\orderpiqrApp\views\manage_views.py:2401
+#: .\orderpiqrApp\views\manage_views.py:2412
 msgid "You have been logged out successfully."
 msgstr "U bent succesvol uitgelogd."
 
@@ -2623,23 +2640,23 @@ msgstr "Order is niet in behandeling"
 msgid "Order unlocked"
 msgstr "Order ontgrendeld"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:54
+#: .\orderpiqrApp\views\scan_picklist_view.py:56
 msgid "This device is registered for multiple companies. Please log in."
 msgstr "Dit apparaat is geregistreerd voor meerdere bedrijven. Log in."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:213
+#: .\orderpiqrApp\views\scan_picklist_view.py:215
 msgid "Device not found and user not authenticated"
 msgstr "Apparaat niet gevonden en gebruiker niet ingelogd"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:226
+#: .\orderpiqrApp\views\scan_picklist_view.py:228
 msgid "User has no customer profile"
 msgstr "Gebruiker heeft geen klantprofiel"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:282
+#: .\orderpiqrApp\views\scan_picklist_view.py:284
 msgid "This order is already being picked by another device"
 msgstr "Deze order wordt al gepickt door een ander apparaat"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:384
+#: .\orderpiqrApp\views\scan_picklist_view.py:386
 #, python-format
 msgid ""
 "Unknown product code '%(code)s'. Add it to your products and scan the list "
@@ -2648,42 +2665,42 @@ msgstr ""
 "Onbekende productcode '%(code)s'. Voeg deze toe aan je producten en scan de "
 "lijst opnieuw."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:400
-#: .\orderpiqrApp\views\scan_picklist_view.py:784
-#: .\orderpiqrApp\views\scan_picklist_view.py:823
+#: .\orderpiqrApp\views\scan_picklist_view.py:402
+#: .\orderpiqrApp\views\scan_picklist_view.py:813
+#: .\orderpiqrApp\views\scan_picklist_view.py:852
 msgid "Picklist processed successfully"
 msgstr "Picklijst succesvol verwerkt"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:482
-#: .\orderpiqrApp\views\scan_picklist_view.py:826
+#: .\orderpiqrApp\views\scan_picklist_view.py:484
+#: .\orderpiqrApp\views\scan_picklist_view.py:855
 msgid "Device not found with given fingerprint"
 msgstr "Geen apparaat gevonden met de opgegeven vingerafdruk"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:503
+#: .\orderpiqrApp\views\scan_picklist_view.py:511
 msgid "PickList not found for device/customer"
 msgstr "Picklijst niet gevonden voor apparaat/klant"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:573
-#: .\orderpiqrApp\views\scan_picklist_view.py:600
+#: .\orderpiqrApp\views\scan_picklist_view.py:586
+#: .\orderpiqrApp\views\scan_picklist_view.py:619
 msgid "No pending ProductPick rows for this product."
 msgstr "Geen openstaande ProductPick-regels voor dit product."
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:683
+#: .\orderpiqrApp\views\scan_picklist_view.py:706
 msgid "PickList not found"
 msgstr "Picklijst niet gevonden"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:722
+#: .\orderpiqrApp\views\scan_picklist_view.py:748
 #, python-format
 msgid "Requested %(wanted)s but only %(available)s unpicked rows available"
 msgstr ""
 "%(wanted)s gevraagd, maar er zijn maar %(available)s niet-gepickte regels "
 "beschikbaar"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:820
+#: .\orderpiqrApp\views\scan_picklist_view.py:849
 msgid "No picklist found for this device and order"
 msgstr "Geen picklijst gevonden voor dit apparaat en deze order"
 
-#: .\orderpiqrApp\views\scan_picklist_view.py:828
+#: .\orderpiqrApp\views\scan_picklist_view.py:857
 msgid "Product not found for one of the product codes"
 msgstr "Geen product gevonden voor een van de productcodes"
 
@@ -2904,9 +2921,6 @@ msgstr ""
 "geeft."
 
 #: .\templates\email\onboarding.txt:19
-#| msgid ""
-#| "Stuck on anything, or want us to walk through it with you? Just reply to "
-#| "this email."
 msgid ""
 "Stuck on anything, or would you like us to walk through it with you? Just "
 "reply to this email."
@@ -3028,8 +3042,8 @@ msgstr "Zoeken sluiten"
 msgid "Enable camera"
 msgstr "Camera inschakelen"
 
-#: .\templates\index.html:226 .\templates\manage\health\list.html:284
-#: .\templates\manage\health\list.html:437
+#: .\templates\index.html:226 .\templates\manage\health\list.html:321
+#: .\templates\manage\health\list.html:474
 #: .\templates\manage\picklists\list.html:75
 msgid "Picklist"
 msgstr "Picklijst"
@@ -3328,9 +3342,9 @@ msgstr "Bekijk alles"
 
 #: .\templates\manage\dashboard.html:237 .\templates\manage\dashboard.html:283
 #: .\templates\manage\devices\list.html:154
-#: .\templates\manage\health\list.html:215
-#: .\templates\manage\health\list.html:317
-#: .\templates\manage\health\list.html:446
+#: .\templates\manage\health\list.html:252
+#: .\templates\manage\health\list.html:354
+#: .\templates\manage\health\list.html:483
 #: .\templates\manage\orders\list.html:123
 #: .\templates\manage\picklists\list.html:125
 #: .\templates\manage\queue\list.html:106 .\templates\queue\manage.html:96
@@ -3347,7 +3361,7 @@ msgid "Recent Scan Issues"
 msgstr "Recente scanproblemen"
 
 #: .\templates\manage\dashboard.html:266
-#: .\templates\manage\health\list.html:276
+#: .\templates\manage\health\list.html:313
 #, python-format
 msgid "%(counter)s picklist in progress for over 4 hours."
 msgid_plural "%(counter)s picklists in progress for over 4 hours."
@@ -3355,7 +3369,7 @@ msgstr[0] "%(counter)s picklijst is al meer dan 4 uur bezig."
 msgstr[1] "%(counter)s picklijsten zijn al meer dan 4 uur bezig."
 
 #: .\templates\manage\dashboard.html:274
-#: .\templates\manage\health\list.html:433
+#: .\templates\manage\health\list.html:470
 msgid "When"
 msgstr "Wanneer"
 
@@ -3453,7 +3467,7 @@ msgstr "<span id=\"bulk-count\">0</span> geselecteerd"
 
 #: .\templates\manage\devices\list.html:75
 #: .\templates\manage\devices\list.html:171
-#: .\templates\manage\health\list.html:334
+#: .\templates\manage\health\list.html:371
 #: .\templates\manage\picklists\detail.html:31
 #: .\templates\manage\picklists\list.html:59
 msgid "Archive"
@@ -3483,12 +3497,12 @@ msgid "counts are last 24 hours"
 msgstr "aantallen over de afgelopen 24 uur"
 
 #: .\templates\manage\devices\list.html:98
-#: .\templates\manage\health\list.html:174
+#: .\templates\manage\health\list.html:211
 msgid "Phone"
 msgstr "Telefoon"
 
 #: .\templates\manage\devices\list.html:99
-#: .\templates\manage\health\list.html:175
+#: .\templates\manage\health\list.html:212
 msgid "App"
 msgstr "App"
 
@@ -3505,7 +3519,7 @@ msgid "Last Seen"
 msgstr "Laatst gezien"
 
 #: .\templates\manage\devices\list.html:103
-#: .\templates\manage\health\list.html:290
+#: .\templates\manage\health\list.html:327
 #: .\templates\manage\integrations\list.html:30
 #: .\templates\manage\orders\list.html:98
 #: .\templates\manage\picklists\list.html:81
@@ -3537,12 +3551,12 @@ msgid "never named"
 msgstr "nooit benoemd"
 
 #: .\templates\manage\devices\list.html:130
-#: .\templates\manage\health\list.html:195
+#: .\templates\manage\health\list.html:232
 msgid "unknown"
 msgstr "onbekend"
 
 #: .\templates\manage\devices\list.html:135
-#: .\templates\manage\health\list.html:200
+#: .\templates\manage\health\list.html:237
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
@@ -3578,9 +3592,9 @@ msgid "Never"
 msgstr "Nooit"
 
 #: .\templates\manage\devices\list.html:191
-#: .\templates\manage\health\list.html:503
-#: .\templates\manage\integrations\products.html:116
-#: .\templates\manage\integrations\products.html:182
+#: .\templates\manage\health\list.html:540
+#: .\templates\manage\integrations\products.html:138
+#: .\templates\manage\integrations\products.html:204
 #: .\templates\manage\inventory\logs.html:136
 #: .\templates\manage\orders\list.html:168
 #: .\templates\manage\picklists\list.html:152
@@ -3727,80 +3741,103 @@ msgstr "Handmatige overrides"
 msgid "confirmed by hand, not scanned"
 msgstr "handmatig bevestigd, niet gescand"
 
-#: .\templates\manage\health\list.html:113
+#: .\templates\manage\health\list.html:121
+#| msgid "No product with code '{code}' found."
+msgid "products with no barcode to scan"
+msgstr "producten zonder barcode om te scannen"
+
+#: .\templates\manage\health\list.html:130
 msgid "Picking outcomes"
 msgstr "Pickresultaten"
 
-#: .\templates\manage\health\list.html:120
+#: .\templates\manage\health\list.html:137
 msgid "lists completed"
 msgstr "lijsten voltooid"
 
-#: .\templates\manage\health\list.html:124
+#: .\templates\manage\health\list.html:141
 msgid "still open"
 msgstr "nog open"
 
-#: .\templates\manage\health\list.html:128
+#: .\templates\manage\health\list.html:145
 msgid "picks not recorded"
 msgstr "picks niet vastgelegd"
 
-#: .\templates\manage\health\list.html:132
+#: .\templates\manage\health\list.html:149
 msgid "lines on abandoned lists"
 msgstr "regels op verlaten lijsten"
 
-#: .\templates\manage\health\list.html:136
+#: .\templates\manage\health\list.html:157
+msgid ""
+"Out of the picked lines that had a code to scan. Lines with no scannable "
+"code are counted separately."
+msgstr ""
+"Van de gepickte regels die een code hadden om te scannen. Regels zonder "
+"scanbare code worden apart geteld."
+
+#: .\templates\manage\health\list.html:159
 msgid "confirmed without a scan"
 msgstr "bevestigd zonder scan"
 
-#: .\templates\manage\health\list.html:140
+#: .\templates\manage\health\list.html:163
+#| msgid "Barcode does not scan"
+msgid "no barcode to scan"
+msgstr "geen barcode om te scannen"
+
+#: .\templates\manage\health\list.html:172
+#| msgid "picks not recorded"
+msgid "unscanned, reason not recorded"
+msgstr "niet gescand, reden niet vastgelegd"
+
+#: .\templates\manage\health\list.html:177
 msgid "lines short"
 msgstr "regels met tekort"
 
-#: .\templates\manage\health\list.html:144
+#: .\templates\manage\health\list.html:181
 msgid "lists restarted"
 msgstr "lijsten herstart"
 
-#: .\templates\manage\health\list.html:148
+#: .\templates\manage\health\list.html:185
 msgid "lines picked"
 msgstr "regels gepickt"
 
-#: .\templates\manage\health\list.html:152
+#: .\templates\manage\health\list.html:189
 msgid "devices used"
 msgstr "apparaten gebruikt"
 
-#: .\templates\manage\health\list.html:156
+#: .\templates\manage\health\list.html:193
 msgid "on an old app version"
 msgstr "op een oude appversie"
 
-#: .\templates\manage\health\list.html:165
+#: .\templates\manage\health\list.html:202
 msgid "By device"
 msgstr "Per apparaat"
 
-#: .\templates\manage\health\list.html:176
+#: .\templates\manage\health\list.html:213
 msgid "Lists"
 msgstr "Lijsten"
 
-#: .\templates\manage\health\list.html:177
+#: .\templates\manage\health\list.html:214
 msgid "Errors"
 msgstr "Fouten"
 
-#: .\templates\manage\health\list.html:178
+#: .\templates\manage\health\list.html:215
 msgid "Logouts"
 msgstr "Uitgelogd"
 
-#: .\templates\manage\health\list.html:179
-#: .\templates\manage\health\list.html:288
+#: .\templates\manage\health\list.html:216
+#: .\templates\manage\health\list.html:325
 msgid "Restarts"
 msgstr "Herstarts"
 
-#: .\templates\manage\health\list.html:180
+#: .\templates\manage\health\list.html:217
 msgid "Overrides"
 msgstr "Overrides"
 
-#: .\templates\manage\health\list.html:181
+#: .\templates\manage\health\list.html:218
 msgid "Last seen"
 msgstr "Laatst gezien"
 
-#: .\templates\manage\health\list.html:202
+#: .\templates\manage\health\list.html:239
 msgid ""
 "A browser tab can lose its stored identity, which locks the picker out of "
 "their own list."
@@ -3808,58 +3845,58 @@ msgstr ""
 "Een browsertabblad kan zijn opgeslagen identiteit verliezen, waardoor de "
 "picker buiten zijn eigen lijst wordt gesloten."
 
-#: .\templates\manage\health\list.html:213
+#: .\templates\manage\health\list.html:250
 #, python-format
 msgid "%(rate)s/list"
 msgstr "%(rate)s/lijst"
 
-#: .\templates\manage\health\list.html:218
+#: .\templates\manage\health\list.html:255
 msgid "No device activity in this period."
 msgstr "Geen apparaatactiviteit in deze periode."
 
-#: .\templates\manage\health\list.html:231
+#: .\templates\manage\health\list.html:268
 msgid "What exactly went wrong"
 msgstr "Wat er precies misging"
 
-#: .\templates\manage\health\list.html:241
+#: .\templates\manage\health\list.html:278
 msgid "Events"
 msgstr "Gebeurtenissen"
 
-#: .\templates\manage\health\list.html:263
+#: .\templates\manage\health\list.html:300
 msgid "Stale Picklists"
 msgstr "Vastgelopen picklijsten"
 
-#: .\templates\manage\health\list.html:277
+#: .\templates\manage\health\list.html:314
 #, python-format
 msgid "%(counter)s line still unpicked."
 msgid_plural "%(counter)s lines still unpicked."
 msgstr[0] "%(counter)s regel is nog niet gepickt."
 msgstr[1] "%(counter)s regels zijn nog niet gepickt."
 
-#: .\templates\manage\health\list.html:278
+#: .\templates\manage\health\list.html:315
 msgid "shown live, not filtered by the date range above"
 msgstr "live weergegeven, niet gefilterd op de periode hierboven"
 
-#: .\templates\manage\health\list.html:287
+#: .\templates\manage\health\list.html:324
 msgid "Unpicked"
 msgstr "Niet gepickt"
 
-#: .\templates\manage\health\list.html:289
+#: .\templates\manage\health\list.html:326
 msgid "Started"
 msgstr "Gestart"
 
-#: .\templates\manage\health\list.html:320
+#: .\templates\manage\health\list.html:357
 #: .\templates\manage\picklists\detail.html:16
 msgid "Mark this picklist as completed? This also completes the linked order."
 msgstr ""
 "Deze picklijst markeren als voltooid? Dit voltooit ook de gekoppelde order."
 
-#: .\templates\manage\health\list.html:326
+#: .\templates\manage\health\list.html:363
 #: .\templates\manage\picklists\detail.html:22
 msgid "Mark completed"
 msgstr "Markeren als voltooid"
 
-#: .\templates\manage\health\list.html:328
+#: .\templates\manage\health\list.html:365
 #: .\templates\manage\picklists\detail.html:25
 msgid ""
 "Archive this picklist? It stays in your history but no longer counts as "
@@ -3868,87 +3905,87 @@ msgstr ""
 "Deze picklijst archiveren? Deze blijft in uw geschiedenis maar telt niet "
 "meer als vastgelopen."
 
-#: .\templates\manage\health\list.html:354
+#: .\templates\manage\health\list.html:391
 msgid "Codes that need attention"
 msgstr "Codes die aandacht nodig hebben"
 
-#: .\templates\manage\health\list.html:363
+#: .\templates\manage\health\list.html:400
 msgid "What is wrong"
 msgstr "Wat er mis is"
 
-#: .\templates\manage\health\list.html:364
+#: .\templates\manage\health\list.html:401
 msgid "Details"
 msgstr "Details"
 
-#: .\templates\manage\health\list.html:365
+#: .\templates\manage\health\list.html:402
 msgid "Fix"
 msgstr "Oplossen"
 
-#: .\templates\manage\health\list.html:377
+#: .\templates\manage\health\list.html:414
 msgid "extra barcode"
 msgstr "extra barcode"
 
-#: .\templates\manage\health\list.html:382
+#: .\templates\manage\health\list.html:419
 msgid "Not in the catalogue"
 msgstr "Niet in de catalogus"
 
-#: .\templates\manage\health\list.html:383
+#: .\templates\manage\health\list.html:420
 msgid "scanned, but no product has this code"
 msgstr "gescand, maar geen enkel product heeft deze code"
 
-#: .\templates\manage\health\list.html:385
+#: .\templates\manage\health\list.html:422
 msgid "Barcode does not scan"
 msgstr "Barcode scant niet"
 
-#: .\templates\manage\health\list.html:386
+#: .\templates\manage\health\list.html:423
 msgid "pickers keep confirming it by hand"
 msgstr "pickers bevestigen dit steeds handmatig"
 
-#: .\templates\manage\health\list.html:388
+#: .\templates\manage\health\list.html:425
 msgid "Scanned outside its order"
 msgstr "Buiten de eigen order gescand"
 
-#: .\templates\manage\health\list.html:389
+#: .\templates\manage\health\list.html:426
 msgid "the product exists, but was not on that list"
 msgstr "het product bestaat, maar stond niet op die lijst"
 
-#: .\templates\manage\health\list.html:391
+#: .\templates\manage\health\list.html:428
 msgid "Picks not recorded"
 msgstr "Picks niet vastgelegd"
 
-#: .\templates\manage\health\list.html:392
+#: .\templates\manage\health\list.html:429
 msgid "the server refused the pick"
 msgstr "de server weigerde de pick"
 
-#: .\templates\manage\health\list.html:394
+#: .\templates\manage\health\list.html:431
 msgid "Unreadable or wrong product"
 msgstr "Onleesbaar of verkeerd product"
 
-#: .\templates\manage\health\list.html:398
+#: .\templates\manage\health\list.html:435
 #, python-format
 msgid "%(num)s&times; confirmed by hand"
 msgstr "%(num)s&times; handmatig bevestigd"
 
-#: .\templates\manage\health\list.html:399
+#: .\templates\manage\health\list.html:436
 #, python-format
 msgid "%(num)s&times; not found on the list"
 msgstr "%(num)s&times; niet op de lijst gevonden"
 
-#: .\templates\manage\health\list.html:400
+#: .\templates\manage\health\list.html:437
 #, python-format
 msgid "%(num)s&times; not recorded"
 msgstr "%(num)s&times; niet vastgelegd"
 
-#: .\templates\manage\health\list.html:401
+#: .\templates\manage\health\list.html:438
 #, python-format
 msgid "%(num)s&times; unreadable"
 msgstr "%(num)s&times; onleesbaar"
 
-#: .\templates\manage\health\list.html:406
+#: .\templates\manage\health\list.html:443
 msgid "Add as product"
 msgstr "Toevoegen als product"
 
-#: .\templates\manage\health\list.html:410
+#: .\templates\manage\health\list.html:447
 msgid ""
 "Add the code that is physically on the label as an extra barcode, so pickers"
 " can scan it instead of confirming by hand."
@@ -3956,24 +3993,24 @@ msgstr ""
 "Voeg de code die fysiek op het label staat toe als extra barcode, zodat "
 "pickers kunnen scannen in plaats van handmatig bevestigen."
 
-#: .\templates\manage\health\list.html:410
+#: .\templates\manage\health\list.html:447
 msgid "Add extra barcode"
 msgstr "Extra barcode toevoegen"
 
-#: .\templates\manage\health\list.html:413
+#: .\templates\manage\health\list.html:450
 msgid "Open product"
 msgstr "Product openen"
 
-#: .\templates\manage\health\list.html:482
+#: .\templates\manage\health\list.html:519
 #, python-format
 msgid "build %(build)s"
 msgstr "build %(build)s"
 
-#: .\templates\manage\health\list.html:518
+#: .\templates\manage\health\list.html:555
 msgid "No scan issues found"
 msgstr "Geen scanproblemen gevonden"
 
-#: .\templates\manage\health\list.html:519
+#: .\templates\manage\health\list.html:556
 msgid ""
 "Failed scans, rejected picklists and manual overrides will appear here."
 msgstr ""
@@ -4082,7 +4119,6 @@ msgstr "%(linked)s van %(known)s gezien"
 
 #: .\templates\manage\integrations\list.html:51
 #, python-format
-#| msgid "Codes that need attention"
 msgid "%(counter)s needs attention"
 msgid_plural "%(counter)s need attention"
 msgstr[0] "%(counter)s vraagt aandacht"
@@ -4101,7 +4137,6 @@ msgid "Resume"
 msgstr "Hervatten"
 
 #: .\templates\manage\integrations\list.html:85
-#| msgid "Disconnect this store? Orders will no longer be imported."
 msgid ""
 "Disconnect this store? Orders will no longer be imported, and any orders "
 "still waiting in the queue will be cancelled."
@@ -4216,7 +4251,6 @@ msgstr ""
 "openstaande orders worden daarna automatisch gesynchroniseerd."
 
 #: .\templates\manage\integrations\pairing_key.html:39
-#| msgid "2. Get your warehouse onto a phone"
 msgid "Get your picker onto a phone"
 msgstr "Zet je picker op een telefoon"
 
@@ -4231,7 +4265,6 @@ msgstr ""
 "magazijnmedewerkers hem scannen om in te loggen."
 
 #: .\templates\manage\integrations\pairing_key.html:42
-#| msgid "Picker access"
 msgid "Open picker access"
 msgstr "Pickertoegang openen"
 
@@ -4246,7 +4279,7 @@ msgstr ""
 " bevestigd worden totdat je er een code aan geeft."
 
 #: .\templates\manage\integrations\pairing_key.html:51
-#: .\templates\manage\integrations\products.html:194
+#: .\templates\manage\integrations\products.html:216
 msgid "Back to integrations"
 msgstr "Terug naar integraties"
 
@@ -4256,22 +4289,18 @@ msgstr "Koppelsleutel gekopieerd naar klembord"
 
 #: .\templates\manage\integrations\products.html:4
 #: .\templates\manage\integrations\products.html:5
-#| msgid "Product link"
 msgid "Product linking"
 msgstr "Producten koppelen"
 
 #: .\templates\manage\integrations\products.html:11
-#| msgid "Re-sync products"
 msgid "Re-sync catalogue"
 msgstr "Catalogus opnieuw synchroniseren"
 
 #: .\templates\manage\integrations\products.html:21
-#| msgid "Scanner"
 msgid "Scannable"
 msgstr "Scanbaar"
 
 #: .\templates\manage\integrations\products.html:22
-#| msgid "no product with that code"
 msgid "Linked to a product with a code on its label"
 msgstr "Gekoppeld aan een product met een code op het label"
 
@@ -4284,17 +4313,14 @@ msgid "Pickable, but no barcode anyone can scan"
 msgstr "Te picken, maar zonder barcode die iemand kan scannen"
 
 #: .\templates\manage\integrations\products.html:31
-#| msgid "Products linked"
 msgid "Not linked"
 msgstr "Niet gekoppeld"
 
 #: .\templates\manage\integrations\products.html:32
-#| msgid "Not in the catalogue"
 msgid "No product in your catalogue matched"
 msgstr "Geen product in je catalogus kwam overeen"
 
 #: .\templates\manage\integrations\products.html:36
-#| msgid "Last seen"
 msgid "Variants seen"
 msgstr "Varianten gezien"
 
@@ -4321,7 +4347,6 @@ msgstr ""
 "zitten."
 
 #: .\templates\manage\integrations\products.html:65
-#| msgid "Product Barcode"
 msgid "Products that need a code"
 msgstr "Producten die een code nodig hebben"
 
@@ -4337,36 +4362,68 @@ msgstr ""
 "picker kan ze niet scannen totdat je de code invoert die op het product "
 "staat — of de barcode in je webshop toevoegt en opnieuw synchroniseert."
 
-#: .\templates\manage\integrations\products.html:79
-#: .\templates\manage\integrations\products.html:148
+#: .\templates\manage\integrations\products.html:74
+#, python-format
+msgid ""
+"In the last 30 days a picker ran into %(counter)s of the %(total)s products "
+"below. Those are the ones being ordered, so they are worth fixing first — "
+"they are listed at the top."
+msgstr ""
+"In de afgelopen 30 dagen liep een picker tegen %(counter)s van de %(total)s "
+"producten hieronder aan. Dat zijn de producten die besteld worden, dus die "
+"zijn het eerst waard om op te lossen — ze staan bovenaan."
+
+#: .\templates\manage\integrations\products.html:81
+msgid ""
+"A product with nothing in the last column may simply not have been ordered "
+"since we started counting. It does not mean nobody wants it."
+msgstr ""
+"Een product zonder iets in de laatste kolom is misschien simpelweg niet "
+"besteld sinds we zijn gaan tellen. Het betekent niet dat niemand het wil."
+
+#: .\templates\manage\integrations\products.html:91
+#: .\templates\manage\integrations\products.html:170
 msgid "Variant in your shop"
 msgstr "Variant in je webshop"
 
-#: .\templates\manage\integrations\products.html:80
+#: .\templates\manage\integrations\products.html:92
 msgid "Temporary code"
 msgstr "Tijdelijke code"
 
-#: .\templates\manage\integrations\products.html:81
+#: .\templates\manage\integrations\products.html:93
+msgid ""
+"Order lines in the last 30 days that a picker had to confirm by hand, "
+"because this product has no code to scan."
+msgstr ""
+"Orderregels in de afgelopen 30 dagen die een picker met de hand moest "
+"bevestigen, omdat dit product geen code heeft om te scannen."
+
+#: .\templates\manage\integrations\products.html:94
+#| msgid "Picker Login QRs"
+msgid "Picker ran into this"
+msgstr "Picker liep hier tegenaan"
+
+#: .\templates\manage\integrations\products.html:96
 msgid "Code on the label"
 msgstr "Code op het label"
 
-#: .\templates\manage\integrations\products.html:98
+#: .\templates\manage\integrations\products.html:120
 msgid "e.g. 8712345678906"
 msgstr "bijv. 8712345678906"
 
-#: .\templates\manage\integrations\products.html:100
+#: .\templates\manage\integrations\products.html:122
 msgid "Save"
 msgstr "Opslaan"
 
-#: .\templates\manage\integrations\products.html:126
+#: .\templates\manage\integrations\products.html:148
 msgid "Every linked product has a code a picker can scan."
 msgstr "Elk gekoppeld product heeft een code die een picker kan scannen."
 
-#: .\templates\manage\integrations\products.html:135
+#: .\templates\manage\integrations\products.html:157
 msgid "Variants that did not link"
 msgstr "Varianten die niet gekoppeld zijn"
 
-#: .\templates\manage\integrations\products.html:139
+#: .\templates\manage\integrations\products.html:161
 msgid ""
 "Nothing in your catalogue matched these variants. Enter the code of the "
 "product they belong to, and we will remember the link."
@@ -4374,21 +4431,19 @@ msgstr ""
 "Niets in je catalogus kwam overeen met deze varianten. Voer de code in van "
 "het product waar ze bij horen, dan onthouden we de koppeling."
 
-#: .\templates\manage\integrations\products.html:147
+#: .\templates\manage\integrations\products.html:169
 msgid "Variant"
 msgstr "Variant"
 
-#: .\templates\manage\integrations\products.html:149
-#| msgid "Unique product code"
+#: .\templates\manage\integrations\products.html:171
 msgid "Link to product code"
 msgstr "Koppelen aan productcode"
 
-#: .\templates\manage\integrations\products.html:165
-#| msgid "Unique product code"
+#: .\templates\manage\integrations\products.html:187
 msgid "Existing product code"
 msgstr "Bestaande productcode"
 
-#: .\templates\manage\integrations\products.html:166
+#: .\templates\manage\integrations\products.html:188
 msgid "Link"
 msgstr "Koppelen"
 

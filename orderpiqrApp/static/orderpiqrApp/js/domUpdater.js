@@ -42,6 +42,45 @@ export function updateScannedList(scannedCodes, productData, shortedLines) {
     console.log('[domUpdater] Table updated, mode:', grouped ? 'grouped' : 'individual');
 }
 
+// Whether this product carries a code a picker could actually scan. A variant
+// imported without a SKU or barcode gets an invented code so its orders stay
+// pickable, but no label in the warehouse bears it.
+//
+// A MISSING `scannable` MEANS SCANNABLE. index.html caches product_data in
+// localStorage and serves that cache offline, so a phone will be running a
+// payload from before this field existed; defaulting the other way would hide
+// real barcodes from every picker on a stale cache. An unknown code (no
+// product at all) is a genuine scan we do not recognise, not an unscannable
+// line, so it keeps showing the code.
+function isScannable(product) {
+    return product?.scannable !== false;
+}
+
+// The visible way to confirm a line that cannot be scanned. Triple-tap
+// override stays deliberately obscure because an accidental one corrupts the
+// verification data — but for a line with no barcode, confirming by hand is
+// the only path there is, so it gets a plain button.
+//
+// data-confirm-code, never data-product-code: manualOverride.js reads that one
+// off the click target, so a confirm button carrying it would turn three
+// impatient taps into three override picks.
+function confirmButton(code) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'row-confirm-btn';
+    button.dataset.confirmCode = code;
+    button.setAttribute('aria-label', gettext("Confirm without scanning"));
+    button.textContent = gettext("Confirm");
+    return button;
+}
+
+function noBarcodeMarker() {
+    const marker = document.createElement('div');
+    marker.className = 'no-barcode-marker';
+    marker.textContent = gettext("No barcode");
+    return marker;
+}
+
 // The trailing per-row action: tapping it opens the short-pick overlay
 // (shortPick.js, which listens for [data-short-code] on document).
 //
@@ -69,7 +108,34 @@ function renderIndividualRows(listBody, scannedCodes, productData) {
         const stringCode = String(code);
 
         const product = productData.find(item => item.code === stringCode);  // Match code in productData
-        if (product) {
+        if (product && !isScannable(product)) {
+            // The code column holds the confirm button rather than a string no
+            // label bears. Nothing in this row carries data-product-code: the
+            // code cell is normally the only triple-tap surface in this view,
+            // and a button sitting in it would turn taps that miss onto the
+            // cell padding into an accidental override.
+            const row = document.createElement('tr');
+            row.classList.add('unscannable-row', index % 2 === 0 ? 'even' : 'odd');
+
+            const confirmCell = document.createElement('td');
+            confirmCell.className = 'cell-confirm';
+            confirmCell.appendChild(confirmButton(stringCode));
+
+            const nameCell = document.createElement('td');
+            const nameLine = document.createElement('div');
+            nameLine.textContent = product.description;
+            nameCell.appendChild(nameLine);
+            nameCell.appendChild(noBarcodeMarker());
+
+            const locationCell = document.createElement('td');
+            locationCell.textContent = product.location;
+
+            row.appendChild(confirmCell);
+            row.appendChild(nameCell);
+            row.appendChild(locationCell);
+            appendActionCell(row, stringCode);
+            listBody.appendChild(row);
+        } else if (product) {
             const row = document.createElement('tr');
             row.classList.add(index % 2 === 0 ? 'even' : 'odd');
             row.innerHTML = `
@@ -188,10 +254,16 @@ function renderGroupedRows(listBody, scannedCodes, productData) {
 
     groups.forEach((group, index) => {
         const product = productData.find(item => item.code === group.code);
+        const scannable = isScannable(product);
         const row = document.createElement('tr');
         row.classList.add('grouped-row', index % 2 === 0 ? 'even' : 'odd');
-        // data-product-code on the cells keeps triple-tap manual override working
-        row.dataset.productCode = group.code;
+        if (!scannable) row.classList.add('unscannable-row');
+        // data-product-code on the cells keeps triple-tap manual override
+        // working. On an unscannable line it is kept on the qty and location
+        // cells only: the info cell gains the confirm button, and an override
+        // surface wrapped around a button is how a tap that misses becomes a
+        // pick nobody meant to record.
+        if (scannable) row.dataset.productCode = group.code;
 
         const qtyCell = document.createElement('td');
         qtyCell.className = 'grouped-qty';
@@ -205,20 +277,24 @@ function renderGroupedRows(listBody, scannedCodes, productData) {
 
         const infoCell = document.createElement('td');
         infoCell.className = 'grouped-info';
-        infoCell.dataset.productCode = group.code;
+        if (scannable) infoCell.dataset.productCode = group.code;
 
         const nameLine = document.createElement('div');
         nameLine.className = 'grouped-name';
-        nameLine.dataset.productCode = group.code;
+        if (scannable) nameLine.dataset.productCode = group.code;
         nameLine.textContent = product?.description ?? '';
 
-        const codeLine = document.createElement('div');
-        codeLine.className = 'grouped-code';
-        codeLine.dataset.productCode = group.code;
-        codeLine.textContent = group.code;
-
         infoCell.appendChild(nameLine);
-        infoCell.appendChild(codeLine);
+        if (scannable) {
+            const codeLine = document.createElement('div');
+            codeLine.className = 'grouped-code';
+            codeLine.dataset.productCode = group.code;
+            codeLine.textContent = group.code;
+            infoCell.appendChild(codeLine);
+        } else {
+            infoCell.appendChild(noBarcodeMarker());
+            infoCell.appendChild(confirmButton(group.code));
+        }
 
         row.appendChild(qtyCell);
         row.appendChild(locationCell);
