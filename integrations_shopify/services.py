@@ -237,3 +237,56 @@ def link_to_existing_account(shop, target_customer):
     logger.info("Linked shop %s to existing customer %s",
                 shop.shop_domain, target_customer.pk)
     return connection
+
+
+@transaction.atomic
+def redact_shop(connection, inbox_row=None):
+    """Erase everything we hold about a shop (Shopify's shop/redact, which
+    arrives 48h or more after the app is uninstalled).
+
+    The tenant behind the connection is not always the shop's own throwaway
+    account. A merchant who already has an OrderPiqr account can link the app
+    to it (`link_to_existing_account`), and KidsDream.ch did exactly that:
+    deleting the connection outright then took a live customer's order links
+    and event history with it, leaving 4,779 products and two in-progress
+    picks behind with no write-back path and nothing in the portal to explain
+    where the integration went. So the shop's data goes either way, but a
+    connection owned by a real tenant survives as a scrubbed, disconnected
+    row. Idempotent: a redelivery finds nothing left to erase.
+    """
+    from integrations.services.intake import cancel_open_orders
+
+    shop = getattr(connection, 'shopify_shop', None)
+    domain = shop.shop_domain if shop else '(already redacted)'
+
+    # Open picks can no longer be reported back to a shop that is gone, and
+    # uninstall does not always reach us — close them before deleting the
+    # links they are found by.
+    cancelled = cancel_open_orders(connection, reason='shop data redacted')
+
+    connection.order_links.all().delete()
+    connection.product_links.all().delete()
+    connection.outbox.all().delete()
+    connection.sync_jobs.all().delete()
+    connection.inbox.all().delete()
+    if inbox_row is not None:
+        # The shop/redact event was deleted with the rest of the inbox; mirror
+        # what Model.delete() does so the worker knows not to save it again.
+        inbox_row.pk = None
+    if shop is not None:
+        shop.delete()  # domain, tokens, scopes, shop name and email
+
+    if connection.auto_provisioned:
+        # The install's own throwaway tenant: nothing of the merchant's lives
+        # on this side, so the connection goes too.
+        connection.delete()
+        logger.info("shop/redact: erased %s and deleted its auto-provisioned "
+                    "connection (%s open orders cancelled)", domain, cancelled)
+        return
+
+    connection.name = 'Shopify store (redacted)'
+    connection.status = 'disconnected'
+    connection.save(update_fields=['name', 'status', 'updated_at'])
+    logger.info("shop/redact: erased %s, kept connection %s for customer %s "
+                "(%s open orders cancelled)",
+                domain, connection.pk, connection.customer_id, cancelled)

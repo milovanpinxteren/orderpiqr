@@ -1,5 +1,17 @@
 """Base class every platform connector implements."""
 
+#: Topics that bypass the normal gating in both directions: the receiver
+#: accepts them for a shop that is already uninstalled, and the worker
+#: processes them even while the connection is paused. They are how a platform
+#: tells us the app is gone or that a shop's data must be erased, and that
+#: cannot wait for a resume that may never come. Shopify-only today —
+#: WooCommerce has no lifecycle topics, its plugin disconnects over the API.
+#: Lives here so the receiver and the worker can never drift apart: a topic
+#: added to one list only would be held indefinitely by the other.
+LIFECYCLE_TOPICS = frozenset({
+    'app/uninstalled', 'shop/redact', 'customers/redact', 'customers/data_request',
+})
+
 
 class BaseConnector:
     #: Platform key, must match Connection.platform (e.g. 'shopify').

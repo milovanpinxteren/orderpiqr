@@ -4,11 +4,12 @@ import logging
 from django.contrib import messages
 from django.db.models import Count, Max, Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, ngettext
 from django.views.decorators.http import require_POST
 
 from drf_hashed_token.models import HashedToken
 from integrations.models import Connection
+from integrations.services import intake
 from orderpiqrApp.utils.decorators import company_admin_required
 from orderpiqrApp.views.manage_views import get_base_context
 
@@ -97,16 +98,32 @@ def integration_toggle(request, connection_id):
 @require_POST
 def integration_disconnect(request, connection_id):
     connection = _customer_connection(request, connection_id)
-    connection.status = 'disconnected'
-    connection.save(update_fields=['status'])
-    if connection.platform == 'woocommerce':
-        # Best effort: stop the store from delivering webhooks to us.
-        try:
-            from integrations_woocommerce import services
-            services.remove_webhooks(connection.woocommerce_store)
-        except Exception:
-            logger.info("Webhook cleanup failed for connection %s", connection.pk)
-    messages.success(request, _("Integration disconnected."))
+    cancelled = 0
+    if connection.status != 'disconnected':
+        connection.status = 'disconnected'
+        connection.save(update_fields=['status'])
+        # Same as the plugin's own disconnect, a re-pair and a Shopify
+        # uninstall: the queue a closed connection imported goes with it.
+        # NELA disconnected on 11-09 and 18 of their orders were still
+        # waiting in the picking queue a month later.
+        cancelled = intake.cancel_open_orders(connection,
+                                              reason='disconnected in portal')
+        if connection.platform == 'woocommerce':
+            # Best effort: stop the store from delivering webhooks to us.
+            try:
+                from integrations_woocommerce import services
+                services.remove_webhooks(connection.woocommerce_store)
+            except Exception:
+                logger.info("Webhook cleanup failed for connection %s", connection.pk)
+    if cancelled:
+        messages.success(request, ngettext(
+            "Integration disconnected. %(count)s order waiting in the queue "
+            "was cancelled.",
+            "Integration disconnected. %(count)s orders waiting in the queue "
+            "were cancelled.",
+            cancelled) % {'count': cancelled})
+    else:
+        messages.success(request, _("Integration disconnected."))
     return redirect('manage_integrations')
 
 

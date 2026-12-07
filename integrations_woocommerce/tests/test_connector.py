@@ -15,6 +15,7 @@ from integrations_woocommerce.client import WooCommerceClient
 from integrations_woocommerce.models import WooCommerceStore
 from integrations_woocommerce.services import strip_order_payload
 from orderpiqrApp.models import Customer, Order, Product
+from orderpiqrApp.utils.products import resolve_product
 
 
 def make_store(customer=None, **connection_kwargs):
@@ -212,6 +213,63 @@ class ProductEventTests(TestCase):
         self.assertEqual(links.count(), 2)
         self.assertEqual(links.get(external_variant_id='941').product.code,
                          'HOODIE-S')
+
+    def test_product_without_sku_or_barcode_still_becomes_a_product(self):
+        """An abaya has neither. The variant must still arrive as something a
+        picker can be handed, marked as carrying no scannable code."""
+        self.handle('product.updated', {
+            'id': 93, 'name': 'Abaya Black M', 'type': 'simple',
+            'sku': '', 'global_unique_id': '', 'variations': [],
+        })
+        link = ProductLink.objects.get(
+            connection=self.connection, external_variant_id='93')
+        self.assertEqual(link.product.code, 'woocommerce-93')
+        self.assertEqual(link.match_method, 'placeholder')
+
+    def test_barcode_typed_into_woocommerce_later_reaches_the_product(self):
+        """The whole point of telling a merchant to add barcodes in their
+        shop: the product.updated echo has to land on the existing link."""
+        self.handle('product.updated', {
+            'id': 93, 'name': 'Abaya Black M', 'type': 'simple',
+            'sku': '', 'global_unique_id': '', 'variations': [],
+        })
+        product = ProductLink.objects.get(
+            connection=self.connection, external_variant_id='93').product
+
+        self.handle('product.updated', {
+            'id': 93, 'name': 'Abaya Black M', 'type': 'simple',
+            'sku': 'ABAYA-BLACK-M', 'global_unique_id': '8719326391234',
+            'variations': [],
+        })
+
+        product.refresh_from_db()
+        self.assertEqual(product.code, '8719326391234')
+        self.assertEqual(resolve_product(self.connection.customer,
+                                         'ABAYA-BLACK-M'), product)
+        self.assertIsNone(resolve_product(self.connection.customer,
+                                          'woocommerce-93'))
+
+    def test_sku_matched_product_gains_a_later_barcode(self):
+        """The merchant's own product keeps its code; the barcode they add
+        afterwards becomes scannable too."""
+        product = Product.objects.create(
+            customer=self.connection.customer, code='WS-1',
+            description='Woo Single', active=True)
+        self.handle('product.updated', {
+            'id': 93, 'name': 'Woo Single #1', 'type': 'simple',
+            'sku': 'WS-1', 'variations': [],
+        })
+
+        self.handle('product.updated', {
+            'id': 93, 'name': 'Woo Single #1', 'type': 'simple',
+            'sku': 'WS-1', 'global_unique_id': '8719326391234',
+            'variations': [],
+        })
+
+        product.refresh_from_db()
+        self.assertEqual(product.code, 'WS-1')
+        self.assertEqual(resolve_product(self.connection.customer,
+                                         '8719326391234'), product)
 
     def test_locked_links_survive_product_update(self):
         product = Product.objects.create(

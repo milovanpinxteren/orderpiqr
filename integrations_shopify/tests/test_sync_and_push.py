@@ -68,7 +68,8 @@ class SyncJobTests(TestCase):
             ExternalVariant(external_variant_id='111', external_product_id='222',
                             title='Beer crate', identifiers={'sku': '2195'}),
             ExternalVariant(external_variant_id='112', external_product_id='222',
-                            title='No identifiers at all', identifiers={'sku': ''}),
+                            title='Nothing to match on, gets a placeholder code',
+                            identifiers={'sku': ''}),
         ]
         with patch('integrations_shopify.connector.ShopifyConnector.fetch_variants',
                    return_value=iter(variants)), \
@@ -80,8 +81,11 @@ class SyncJobTests(TestCase):
         self.assertEqual(job.status, 'done')
         self.assertEqual(job.total, 2)
         self.assertEqual(job.processed, 2)
-        self.assertEqual(job.linked, 1)
-        self.assertEqual(job.unresolved, 1)
+        # A variant with nothing to match on is no longer left unresolved: it
+        # becomes a product with an invented, unprintable placeholder code, so
+        # the order it arrives on can still be picked.
+        self.assertEqual(job.linked, 2)
+        self.assertEqual(job.unresolved, 0)
 
     def test_sync_clips_overlong_external_values(self):
         # Real House of Beers regression: a variant title > 255 chars made

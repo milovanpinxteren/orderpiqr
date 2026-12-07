@@ -6,7 +6,10 @@ import logging
 
 from integrations.canonical import ExternalLine
 from integrations.models import ProductLink, SyncJob
-from integrations.services.intake import _auto_create_product, _clip, resolve_line
+from integrations.services.intake import (
+    PLACEHOLDER_MATCH, _auto_create_product, _clip, refresh_product_codes,
+    resolve_line,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -34,11 +37,20 @@ def sync_products(connection, job=None):
         job.save(update_fields=['total'])
 
     def flush_progress(force=False):
-        if job is not None and (force or processed % 100 == 0):
-            job.processed = processed
-            job.linked = linked
-            job.unresolved = unresolved
-            job.save(update_fields=['processed', 'linked', 'unresolved'])
+        if job is None or not (force or processed % 100 == 0):
+            return
+        job.processed = processed
+        job.linked = linked
+        job.unresolved = unresolved
+        fields = ['processed', 'linked', 'unresolved']
+        if job.total is not None and job.total < processed:
+            # count_variants() is only a lower bound where the platform can
+            # count parent products but not their variations (WooCommerce), so
+            # a variable-product catalog overruns it. Correct the denominator
+            # instead of reporting a bar past 100%.
+            job.total = processed
+            fields.append('total')
+        job.save(update_fields=fields)
 
     for variant in connector.fetch_variants():
         processed += 1
@@ -59,8 +71,13 @@ def sync_products(connection, job=None):
             location=variant.location,
         )
         product = resolve_line(connection, line, config)
-        if product is None and auto_create and any(
-                str(v).strip() for v in (variant.identifiers or {}).values()):
+        if product is not None:
+            # Identifiers the merchant added after the first sync.
+            refresh_product_codes(connection, line, config, product)
+        elif auto_create:
+            # Including variants with no SKU and no barcode: intake creates
+            # those the moment an order arrives, so refusing them here only
+            # hid them from the merchant until they shipped.
             product = _auto_create_product(connection, line, config)
         if product is not None:
             location = _clip(variant.location, 50)
@@ -84,8 +101,11 @@ def sync_products(connection, job=None):
                 },
             )
     flush_progress(force=True)
-    logger.info("Product sync for connection %s: %s linked, %s unresolved",
-                connection.pk, linked, unresolved)
+    placeholders = ProductLink.objects.filter(
+        connection=connection, match_method=PLACEHOLDER_MATCH).count()
+    logger.info("Product sync for connection %s: %s linked, %s unresolved, "
+                "%s without any scannable code",
+                connection.pk, linked, unresolved, placeholders)
     return linked, unresolved
 
 

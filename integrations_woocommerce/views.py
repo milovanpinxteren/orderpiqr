@@ -179,6 +179,10 @@ def webhook(request):
         logger.info("Dropping %s for disconnected connection %s",
                     topic, store.connection_id)
         return HttpResponse(status=200)
+    # 'paused' deliberately keeps ingesting. Pause is reversible and Woo will
+    # not redeliver a delivery we answered with 200, so dropping here would
+    # lose the merchant's orders for good; the worker holds these rows pending
+    # instead and resuming replays them (see run_integrations_worker).
 
     digest = base64.b64encode(
         hmac.new(store.webhook_secret.encode(), request.body, hashlib.sha256).digest()

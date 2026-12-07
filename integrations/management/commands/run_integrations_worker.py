@@ -10,9 +10,11 @@ import time
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from datetime import timedelta
 
+from integrations.connector_base import LIFECYCLE_TOPICS
 from integrations.models import Connection, SyncJob, SyncOutbox, WebhookInbox
 from integrations.services import catalog, intake
 
@@ -57,21 +59,44 @@ class Command(BaseCommand):
 
     # ---- inbox -------------------------------------------------------------
 
+    @staticmethod
+    def exclude_paused(queryset, paused_ids):
+        """Hold back the order traffic of paused connections.
+
+        "Incoming orders are on hold until you resume it" is what the portal
+        promises, and webhook deliveries are not replayable by us — so the
+        rows stay pending and resuming replays them, rather than being
+        dropped on arrival or imported anyway. The connection ids are passed
+        in as a list on purpose: a join here would put FOR UPDATE on the
+        connection rows too, and a second worker's claim would then skip
+        whole connections instead of individual rows.
+        """
+        if not paused_ids:
+            return queryset
+        return queryset.filter(Q(topic__in=LIFECYCLE_TOPICS)
+                               | ~Q(connection_id__in=paused_ids))
+
     def claim_inbox_rows(self):
         now = timezone.now()
+        paused_ids = list(Connection.objects
+                          .filter(status='paused')
+                          .values_list('pk', flat=True))
         with transaction.atomic():
             rows = list(
-                WebhookInbox.objects
-                .select_for_update(skip_locked=True)
-                .filter(status='pending')
+                self.exclude_paused(
+                    WebhookInbox.objects
+                    .select_for_update(skip_locked=True)
+                    .filter(status='pending'), paused_ids)
                 .order_by('received_at')[:INBOX_BATCH]
             )
             if len(rows) < INBOX_BATCH:
                 rows += list(
-                    WebhookInbox.objects
-                    .select_for_update(skip_locked=True)
-                    .filter(status='needs_mapping',
-                            processed_at__lt=now - NEEDS_MAPPING_RETRY)
+                    self.exclude_paused(
+                        WebhookInbox.objects
+                        .select_for_update(skip_locked=True)
+                        .filter(status='needs_mapping',
+                                processed_at__lt=now - NEEDS_MAPPING_RETRY),
+                        paused_ids)
                     .order_by('processed_at')[:INBOX_BATCH - len(rows)]
                 )
             for row in rows:
@@ -98,6 +123,11 @@ class Command(BaseCommand):
                 # store that is no longer connected. Rows already in the inbox
                 # when the connection closed must not become orders either.
                 row.status = 'skipped'
+            elif row.connection.status == 'paused':
+                # Claimed just before the merchant paused: hand it back
+                # instead of importing it. claim_inbox_rows leaves it alone
+                # until the connection is active again.
+                row.status = 'pending'
             else:
                 ext_order = connector.parse_order_event(row)
                 if ext_order is None:
@@ -119,9 +149,10 @@ class Command(BaseCommand):
             logger.exception("Inbox row %s failed", row.pk)
             row.status = 'failed' if row.attempts >= 5 else 'pending'
             row.error = str(exc)[:2000]
-        if row.connection.pk is None:
-            # Handler deleted the connection (shop/redact); this row was
-            # cascade-deleted with it, so there is nothing left to save.
+        if row.pk is None or row.connection.pk is None:
+            # shop/redact erased this event along with the rest of the shop's
+            # data (and the connection itself when it was the install's own
+            # throwaway tenant), so there is nothing left to save.
             return
         row.processed_at = timezone.now()
         row.save(update_fields=['status', 'attempts', 'error', 'processed_at'])

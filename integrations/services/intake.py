@@ -8,16 +8,34 @@ from django.db.models import Max
 from django.utils import timezone
 
 from orderpiqrApp.models import Order, OrderLine, Product
-from orderpiqrApp.utils.products import add_alias_codes, resolve_product
+from orderpiqrApp.utils.products import (
+    add_alias_codes, code_conflict, resolve_product, set_primary_code,
+)
 from integrations.models import ExternalOrderLink, ProductLink
 
 logger = logging.getLogger(__name__)
+
+# ProductLink.match_method recorded when the variant carried no identifier at
+# all and OrderPiqr had to invent the product code. Nothing in the warehouse
+# is printed with such a code, so it must never be presented as a barcode.
+PLACEHOLDER_MATCH = 'placeholder'
 
 
 def _clip(value, limit):
     """External platforms allow longer text than our CharFields; clip instead
     of letting the DB reject the whole sync."""
     return (value or '')[:limit]
+
+
+def _line_codes(line, config):
+    """The line's identifier values, in chain order, empties dropped. Only the
+    identifier types the connection matches on — ``variant_id`` and friends are
+    internal platform ids, not anything printed on a box."""
+    values = [
+        str((line.identifiers or {}).get(id_type) or '').strip()
+        for id_type in config['identifier_chain']
+    ]
+    return [value for value in values if value]
 
 
 class UnresolvedLinesError(Exception):
@@ -79,15 +97,9 @@ def _register_alias_codes(product, line, config):
 
     ``add_alias_codes`` drops the primary code and skips any code another
     product already owns, so this can never steal a code and send a picker to
-    the wrong item. Only the identifier types the connection actually matches
-    on are used — ``variant_id`` and friends are internal platform ids, not
-    anything printed on a box.
+    the wrong item.
     """
-    others = [
-        str((line.identifiers or {}).get(id_type) or '').strip()
-        for id_type in config['identifier_chain']
-    ]
-    codes = [code for code in others if code and code != product.code]
+    codes = [code for code in _line_codes(line, config) if code != product.code]
     if not codes:
         return 0
     added, conflicts = add_alias_codes(product.customer, product, codes)
@@ -97,18 +109,87 @@ def _register_alias_codes(product, line, config):
     return added
 
 
+def _external_code(connection, line, config):
+    """The primary code an auto-created product gets, plus the match_method
+    that records where it came from. Returns ``(code, match_method)``.
+
+    A variant with no SKU and no barcode still has to be pickable — a fashion
+    store that labels nothing would otherwise have its orders refused — so we
+    invent a code from the platform variant id. That one is marked
+    ``placeholder``: see ``code_is_placeholder``.
+    """
+    codes = _line_codes(line, config)
+    if codes:
+        return _clip(codes[0], 255), 'auto_created'
+    return (_clip(f"{connection.platform}-{line.external_variant_id}", 255),
+            PLACEHOLDER_MATCH)
+
+
+def code_is_placeholder(product):
+    """True when ``product.code`` is one OrderPiqr invented for a variant that
+    carried no identifier, so no label in the warehouse bears it.
+
+    The pick UI must offer manual confirmation for such a line instead of
+    showing the code as if it were scannable. Any real code reaching the
+    product later — a barcode alias, or a primary promoted by
+    ``refresh_product_codes`` — makes it scannable and this False again.
+    """
+    if product.barcodes.exists():
+        return False
+    return product.external_links.filter(match_method=PLACEHOLDER_MATCH).exists()
+
+
+def refresh_product_codes(connection, line, config, product):
+    """Push identifiers the platform reports *now* onto an already-linked
+    product. Returns the number of alias codes added.
+
+    ``resolve_line`` short-circuits on the existing ProductLink and never looks
+    at the payload again, so a barcode the merchant adds in their shop after
+    the first sync used to reach nothing: "go add the barcodes in your shop"
+    was advice that quietly did nothing.
+
+    A product whose code we invented is repointed at the first real identifier
+    that arrives, and the invented code is dropped rather than kept as an alias
+    — the "never forget a code" rule protects codes that exist on physical
+    labels, and this one never did. Every other product keeps its primary code
+    (the merchant's own, or the one that matched) and merely gains aliases:
+    ``add_alias_codes`` skips any code another product owns, so a picker
+    scanning it can never be sent to the wrong item.
+    """
+    codes = _line_codes(line, config)
+    if not codes:
+        return 0
+
+    link = (ProductLink.objects
+            .filter(connection=connection,
+                    external_variant_id=line.external_variant_id)
+            .first())
+    if link is not None and link.match_method == PLACEHOLDER_MATCH:
+        promoted = _clip(codes[0], 255)
+        if code_conflict(product.customer, promoted, exclude_product=product):
+            logger.info("Placeholder %s not promoted to %s: code owned by "
+                        "another product", product.code, promoted)
+        else:
+            invented = product.code
+            with transaction.atomic():
+                set_primary_code(product, promoted)
+                product.barcodes.filter(code=invented).delete()
+                link.identifier_value = promoted
+                link.match_method = 'auto_created'
+                link.save(update_fields=['identifier_value', 'match_method'])
+            logger.info("Product %s now scannable as %s (was a placeholder)",
+                        product.pk, promoted)
+
+    added, conflicts = add_alias_codes(product.customer, product, codes)
+    if conflicts:
+        logger.info("Alias codes skipped for product %s (owned elsewhere): %s",
+                    product.code, conflicts)
+    return added
+
+
 def _auto_create_product(connection, line, config):
     """Create a Product for an unknown external variant (auto_create policy)."""
-    code = ''
-    for id_type in config['identifier_chain']:
-        value = (line.identifiers or {}).get(id_type) or ''
-        value = str(value).strip()
-        if value:
-            code = value
-            break
-    if not code:
-        code = f"{connection.platform}-{line.external_variant_id}"
-    code = _clip(code, 255)
+    code, match_method = _external_code(connection, line, config)
 
     product = resolve_product(connection.customer, code)
     if product is None:
@@ -129,7 +210,7 @@ def _auto_create_product(connection, line, config):
             'product': product,
             'external_product_id': line.external_product_id,
             'identifier_value': code,
-            'match_method': 'auto_created',
+            'match_method': match_method,
             'title': _clip(line.title, 255),
         },
     )

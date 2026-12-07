@@ -13,6 +13,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from integrations.canonical import ExternalLine, ExternalOrder
+from integrations.connector_base import LIFECYCLE_TOPICS
 from integrations.models import ExternalOrderLink, ProductLink, WebhookInbox
 from integrations.services import intake
 from integrations_shopify import services
@@ -23,12 +24,6 @@ from integrations_shopify.session_tokens import (
 )
 
 logger = logging.getLogger(__name__)
-
-# Topics that must be accepted even for an uninstalled shop: they are how the
-# install/delete lifecycle itself is driven.
-LIFECYCLE_TOPICS = frozenset({
-    'app/uninstalled', 'shop/redact', 'customers/redact', 'customers/data_request',
-})
 
 
 # --------------------------------------------------------------- webhooks --
