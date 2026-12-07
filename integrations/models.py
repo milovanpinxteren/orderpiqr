@@ -34,6 +34,11 @@ class Connection(models.Model):
     # True while this connection's Customer was auto-created at install time
     # and hasn't been linked to a pre-existing account.
     auto_provisioned = models.BooleanField(default=False)
+    # Why polling stopped, when it stopped by itself rather than because a
+    # merchant pressed Pause. Empty for a merchant's own pause, so the two are
+    # never confused: one is waiting to be resumed, the other is waiting on a
+    # shop that may never come back.
+    paused_reason = models.CharField(max_length=255, blank=True, default='')
     # Sync behaviour; merged over connector defaults, see get_config().
     config = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

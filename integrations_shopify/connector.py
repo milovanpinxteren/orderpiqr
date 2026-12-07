@@ -480,6 +480,22 @@ class ShopifyConnector(BaseConnector):
     def needs_immediate_poll(self):
         return self.shop.last_synced_at is None
 
+    #: Shopify's ways of saying "this shop will not answer you again".
+    #: 402 is a frozen shop (unpaid), 423 a locked one (fraud hold or closed
+    #: by Shopify), 404 a domain that no longer resolves to a shop. A deleted
+    #: development store answers 402 with {"errors":"Unavailable Shop"}, and
+    #: deleting one does not reliably deliver app/uninstalled, which is how a
+    #: connection can stay 'active' against a shop that no longer exists.
+    GONE_STATUS_CODES = frozenset({402, 404, 423})
+
+    def shop_unavailable(self, exc):
+        status = getattr(exc, 'status_code', None)
+        if status in self.GONE_STATUS_CODES:
+            return True
+        # Shopify has also been seen returning the same condition as a body on
+        # an otherwise-200 response.
+        return 'unavailable shop' in str(exc).lower()
+
     def poll(self):
         """Reconciliation backstop: import open, unfulfilled orders updated
         since the last poll that webhooks may have missed."""

@@ -16,9 +16,13 @@ OFFLINE_TOKEN_TYPE = 'urn:shopify:params:oauth:token-type:offline-access-token'
 
 
 class ShopifyAPIError(Exception):
-    def __init__(self, message, errors=None):
+    def __init__(self, message, errors=None, status_code=None):
         super().__init__(message)
         self.errors = errors or []
+        # Carried as a number so callers can tell a shop that is gone from a
+        # shop that is merely having a bad minute, without reading the message
+        # back out of the string we just formatted into it.
+        self.status_code = status_code
 
 
 class ShopifyAuthError(ShopifyAPIError):
@@ -125,7 +129,8 @@ class ShopifyClient:
                 continue
             if response.status_code != 200:
                 raise ShopifyAPIError(
-                    f"GraphQL HTTP {response.status_code}: {response.text[:500]}")
+                    f"GraphQL HTTP {response.status_code}: {response.text[:500]}",
+                    status_code=response.status_code)
 
             body = response.json()
             errors = body.get('errors') or []

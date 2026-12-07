@@ -39,12 +39,17 @@ def resolve_language(language):
 
 
 def send_templated_mail(to, subject, template, context, language=None,
-                        reply_to=None):
+                        reply_to=None, subject_params=None):
     """Render `template` and mail it to `to`. True when it went out.
 
-    `subject` must be a lazy translatable string (optionally already
-    interpolated), so that it resolves inside the language override together
-    with the body instead of in whatever language was active at the call site.
+    `subject` must be a lazy translatable string, and anything it interpolates
+    goes in `subject_params` rather than being substituted by the caller:
+    `gettext_lazy(...) % {...}` evaluates the lazy string there and then, so a
+    caller that interpolates its own subject gets the language active at the
+    call site. That is invisible from a request, where it happens to be the
+    right one, and wrong everywhere else — a worker or a management command
+    has no language at all, and would mail a Dutch body under an English
+    subject.
 
     Replies go to `reply_to`, defaulting to settings.SUPPORT_EMAIL: these mails
     are sent from a noreply address, and one of them asks the merchant to reply
@@ -65,6 +70,8 @@ def send_templated_mail(to, subject, template, context, language=None,
     try:
         with translation.override(resolve_language(language)):
             rendered_subject = str(subject)
+            if subject_params:
+                rendered_subject = rendered_subject % subject_params
             body = render_to_string(template, context)
 
         answerable_at = reply_to or getattr(settings, 'SUPPORT_EMAIL', '')

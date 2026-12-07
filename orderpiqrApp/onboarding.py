@@ -102,8 +102,12 @@ def send_onboarding_email(customer, admin_user, picker_user=None,
             'picker_access_url': (
                 f"{settings.APP_BASE_URL}{reverse('manage_profile')}"),
         }
-        subject = _("OrderPiqr is ready for %(company)s") % {
-            'company': customer.name}
+        # Left uninterpolated on purpose: `%` on a lazy string resolves it in
+        # whatever language is active here, which is the request's at signup
+        # and nothing at all from a command. send_templated_mail interpolates
+        # it inside the recipient's language instead.
+        subject = _("OrderPiqr is ready for %(company)s")
+        subject_params = {'company': customer.name}
     except Exception:
         # Reached from signup, which has already created the account. Nothing
         # that happens while composing a welcome mail may turn that into an
@@ -118,6 +122,7 @@ def send_onboarding_email(customer, admin_user, picker_user=None,
         template='email/onboarding.txt',
         context=context,
         language=language,
+        subject_params=subject_params,
     )
     if sent:
         logger.info("Onboarding email sent to customer %s", customer.pk)

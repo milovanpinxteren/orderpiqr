@@ -60,6 +60,20 @@ class BaseConnector:
         poll_interval."""
         return False
 
+    def shop_unavailable(self, exc):
+        """True when this poll failure means the shop itself is gone, not that
+        the platform had a bad minute.
+
+        A transient failure should be retried on the next cycle; a shop that
+        has been frozen, locked or deleted will never answer again, and
+        retrying it forever buries real failures under a recurring traceback.
+        One such connection logged an error on every cycle for ten weeks.
+
+        Platform-specific by nature, so the worker asks the connector rather
+        than deciding for itself.
+        """
+        return False
+
     # ---- outbound ----------------------------------------------------------
 
     def execute(self, outbox_row):

@@ -74,12 +74,15 @@ def send_welcome_email(shop, force=False):
         'set_password_url': set_password_url(admin),
         'app_url': settings.APP_BASE_URL,
     }
-    subject = _("Your OrderPiqr workspace for %(shop)s is ready") % {
-        'shop': context['shop_name']}
+    # Uninterpolated: `%` on a lazy string resolves it here, in whatever
+    # language happens to be active — and this one is sent from the embedded
+    # app's activation path, which has no merchant language at all.
+    subject = _("Your OrderPiqr workspace for %(shop)s is ready")
 
     if not send_templated_mail(to=shop.shop_email, subject=subject,
                                template='shopify/email/welcome.txt',
-                               context=context):
+                               context=context,
+                               subject_params={'shop': context['shop_name']}):
         return False
 
     shop.welcome_email_sent_at = timezone.now()

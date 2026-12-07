@@ -245,5 +245,23 @@ class Command(BaseCommand):
             try:
                 connector.refresh_auth()
                 connector.poll()
-            except Exception:
-                logger.exception("Poll failed for connection %s", connection.pk)
+            except Exception as exc:
+                if connector.shop_unavailable(exc):
+                    # The shop is gone, not slow: a deleted development store
+                    # or a frozen one. Stop polling rather than filing the
+                    # same traceback every cycle for weeks, and say why, so an
+                    # automatic pause is never read as a merchant's own.
+                    #
+                    # Paused, not disconnected: disconnecting cancels the
+                    # merchant's queued orders and is how a tenant gets
+                    # orphaned. A frozen shop that gets paid up re-activates
+                    # itself on the next embedded-app load, and the inbox rows
+                    # held meanwhile are replayed.
+                    reason = str(exc)[:255]
+                    Connection.objects.filter(pk=connection.pk).update(
+                        status='paused', paused_reason=reason)
+                    logger.warning(
+                        "Connection %s paused: the shop is unavailable (%s)",
+                        connection.pk, reason)
+                else:
+                    logger.exception("Poll failed for connection %s", connection.pk)

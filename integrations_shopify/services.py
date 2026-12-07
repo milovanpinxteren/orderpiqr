@@ -176,9 +176,13 @@ def activate_shop(shop):
         logger.exception("Could not fetch shop info for %s", shop.shop_domain)
 
     connection = shop.connection
-    if connection.status != 'active':
+    if connection.status != 'active' or connection.paused_reason:
         connection.status = 'active'
-        connection.save(update_fields=['status'])
+        # The shop answered, so whatever stopped the worker polling it is over
+        # — a frozen shop paid up, or a locked one released. Leaving the reason
+        # behind would leave a permanent accusation on a healthy connection.
+        connection.paused_reason = ''
+        connection.save(update_fields=['status', 'paused_reason'])
 
     # Now that we know the shop's email, make the accounts reachable: an
     # address to reset to, and a mail telling the merchant how.
