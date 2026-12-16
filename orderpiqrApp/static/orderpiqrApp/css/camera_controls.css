@@ -105,3 +105,11 @@
 .camera-error button:hover {
     background-color: #0e7a0e;
 }
+
+/* A refused camera fails again within milliseconds and redraws an identical
+   error, so without this the tap leaves no trace and pickers report the button
+   as dead. qrScanner.js disables it briefly on every attempt. */
+.camera-error button:disabled {
+    background-color: #7fb87f;
+    cursor: default;
+}

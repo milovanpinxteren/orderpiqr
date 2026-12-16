@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:43+0100\n"
+"POT-Creation-Date: 2026-12-16 15:00+0100\n"
 "PO-Revision-Date: 2025-05-31 15:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -880,12 +880,12 @@ msgstr "Błąd przejmowania zamówienia"
 msgid "Searching…"
 msgstr "Wyszukiwanie…"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:152
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:187
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:181
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:218
 msgid "No camera found on this device."
 msgstr "Nie znaleziono kamery w tym urządzeniu."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:169
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:198
 msgid ""
 "Camera access was denied. Allow camera access for this site in your browser "
 "settings, then tap the button below."
@@ -893,7 +893,27 @@ msgstr ""
 "Odmówiono dostępu do kamery. Zezwól na dostęp do kamery dla tej strony w "
 "ustawieniach przeglądarki, a następnie naciśnij poniższy przycisk."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:195
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:226
+msgid ""
+"The camera is in use by another app or browser tab. Close it — often it is "
+"this same page, still open in the browser — then tap the button below."
+msgstr ""
+"Kamera jest używana przez inną aplikację lub kartę przeglądarki. Zamknij ją "
+"— często jest to ta sama strona, wciąż otwarta w przeglądarce — a następnie "
+"dotknij przycisku poniżej."
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:236
+msgid ""
+"Camera access is blocked for this site. The installed app uses Chrome's "
+"permission, not Android's app settings: open Chrome, go to Settings → Site "
+"settings → Camera, allow this site, then tap the button below."
+msgstr ""
+"Dostęp do kamery jest zablokowany dla tej witryny. Zainstalowana aplikacja "
+"korzysta z uprawnienia Chrome, a nie z ustawień aplikacji w Androidzie: "
+"otwórz Chrome, przejdź do Ustawienia → Ustawienia witryn → Aparat, zezwól "
+"tej witrynie, a następnie dotknij przycisku poniżej."
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:243
 msgid ""
 "Camera access is blocked for this app. Open iPhone Settings, find this app, "
 "allow Camera, then close the app fully and reopen it."
@@ -902,11 +922,11 @@ msgstr ""
 "iPhone'a, znajdź tę aplikację, zezwól na dostęp do aparatu, a następnie "
 "całkowicie zamknij aplikację i otwórz ją ponownie."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:196
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:244
 msgid "Try again after reopening the app"
 msgstr "Spróbuj ponownie po ponownym otwarciu aplikacji"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:200
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:248
 msgid ""
 "Camera access is blocked. In Safari, tap the ‘aA’ icon in the address bar → "
 "Website Settings → Camera → Allow, then tap the button below."
@@ -915,24 +935,24 @@ msgstr ""
 "adresu → Ustawienia witryny → Aparat → Zezwalaj, a następnie kliknij "
 "przycisk poniżej."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:312
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:340
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:364
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:392
 msgid "Could not start the camera."
 msgstr "Nie udało się uruchomić kamery."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:419
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:471
 msgid "Automatic (recommended)"
 msgstr "Automatycznie (zalecane)"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:426
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:478
 msgid "Camera %(number)s"
 msgstr "Kamera %(number)s"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:437
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:489
 msgid "Stop camera"
 msgstr "Zatrzymaj kamerę"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:437
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:489
 msgid "Start camera"
 msgstr "Uruchom kamerę"
 
@@ -985,7 +1005,6 @@ msgid "All picks synced"
 msgstr "Wszystkie kompletacje zsynchronizowane"
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\unscannableConfirm.js:41
-#| msgid "Found after all: %(product)s"
 msgid "Confirmed by hand: %(product)s"
 msgstr "Potwierdzone ręcznie: %(product)s"
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:43+0100\n"
+"POT-Creation-Date: 2026-12-16 15:00+0100\n"
 "PO-Revision-Date: 2025-05-31 15:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -872,12 +872,12 @@ msgstr "Eroare la revendicarea comenzii"
 msgid "Searching…"
 msgstr "Se caută…"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:152
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:187
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:181
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:218
 msgid "No camera found on this device."
 msgstr "Nu a fost găsită nicio cameră pe acest dispozitiv."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:169
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:198
 msgid ""
 "Camera access was denied. Allow camera access for this site in your browser "
 "settings, then tap the button below."
@@ -885,7 +885,27 @@ msgstr ""
 "Accesul la cameră a fost refuzat. Permiteți accesul la cameră pentru acest "
 "site din setările browserului, apoi apăsați butonul de mai jos."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:195
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:226
+msgid ""
+"The camera is in use by another app or browser tab. Close it — often it is "
+"this same page, still open in the browser — then tap the button below."
+msgstr ""
+"Camera este utilizată de altă aplicație sau de altă filă din browser. "
+"Închide-o — adesea este chiar această pagină, încă deschisă în browser — "
+"apoi apasă butonul de mai jos."
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:236
+msgid ""
+"Camera access is blocked for this site. The installed app uses Chrome's "
+"permission, not Android's app settings: open Chrome, go to Settings → Site "
+"settings → Camera, allow this site, then tap the button below."
+msgstr ""
+"Accesul la cameră este blocat pentru acest site. Aplicația instalată "
+"folosește permisiunea din Chrome, nu setările de aplicații din Android: "
+"deschide Chrome, mergi la Setări → Setări site → Cameră, permite acest site,"
+" apoi apasă butonul de mai jos."
+
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:243
 msgid ""
 "Camera access is blocked for this app. Open iPhone Settings, find this app, "
 "allow Camera, then close the app fully and reopen it."
@@ -894,11 +914,11 @@ msgstr ""
 " pe iPhone, găsește această aplicație, permite Camera, apoi închide complet "
 "aplicația și redeschide-o."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:196
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:244
 msgid "Try again after reopening the app"
 msgstr "Încearcă din nou după redeschiderea aplicației"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:200
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:248
 msgid ""
 "Camera access is blocked. In Safari, tap the ‘aA’ icon in the address bar → "
 "Website Settings → Camera → Allow, then tap the button below."
@@ -907,24 +927,24 @@ msgstr ""
 "adrese → Configurări site web → Cameră → Permite, apoi apasă butonul de mai "
 "jos."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:312
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:340
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:364
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:392
 msgid "Could not start the camera."
 msgstr "Camera nu a putut fi pornită."
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:419
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:471
 msgid "Automatic (recommended)"
 msgstr "Automat (recomandat)"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:426
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:478
 msgid "Camera %(number)s"
 msgstr "Camera %(number)s"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:437
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:489
 msgid "Stop camera"
 msgstr "Opriți camera"
 
-#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:437
+#: .\orderpiqrApp\static\orderpiqrApp\js\qrScanner.js:489
 msgid "Start camera"
 msgstr "Porniți camera"
 
@@ -975,7 +995,6 @@ msgid "All picks synced"
 msgstr "Toate preluările sincronizate"
 
 #: .\orderpiqrApp\static\orderpiqrApp\js\unscannableConfirm.js:41
-#| msgid "Found after all: %(product)s"
 msgid "Confirmed by hand: %(product)s"
 msgstr "Confirmat manual: %(product)s"
 

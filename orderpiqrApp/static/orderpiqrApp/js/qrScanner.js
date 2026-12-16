@@ -66,6 +66,19 @@ function isIOS() {
     }
 }
 
+// Android, where an installed PWA has no camera permission of its own: the
+// WebAPK runs on Chrome's engine and uses Chrome's per-site permission. This is
+// why "Android settings → Apps → OrderPiqr" lists no Camera entry at all, and
+// why pointing a blocked picker at Android's app settings sends them looking
+// for a switch that does not exist there.
+function isAndroid() {
+    try {
+        return /Android/i.test(navigator.userAgent || '');
+    } catch (e) {
+        return false;
+    }
+}
+
 // Running as the installed home-screen app rather than a browser tab. Matches
 // installPrompt.js; it matters here because iOS scopes the camera permission to
 // the installed app separately from Safari, so the fix we tell the picker about
@@ -101,6 +114,22 @@ function looksDenied(err) {
 // permission path would tell the picker to go fix a setting that does not exist.
 function looksMissing(err) {
     return /NotFoundError|DevicesNotFoundError/i.test(describeError(err));
+}
+
+// Permission granted, hardware refused: something else holds the camera, which
+// on Android is usually the same page still open in a Chrome tab beside the
+// installed app, or a camera app left in the background. Chrome words it
+// "NotReadableError: Could not start video source"; Firefox uses
+// TrackStartError.
+//
+// This used to fall through to the permission branch below, so the single most
+// common Android camera failure in prod told pickers their camera was *denied*
+// and to go allow it in their browser settings. They found nothing to allow —
+// nothing was blocked — and the retry button then re-rendered the same wrong
+// message, which is what made it look dead.
+function looksBusy(err) {
+    return /NotReadableError|TrackStartError|Could not start video source/i
+        .test(describeError(err));
 }
 
 // Best-effort permission state, resolving to 'denied' / 'granted' / 'prompt' /
@@ -159,7 +188,7 @@ function startCamera() {
             console.error('Camera permission/enumeration failed:', err);
             // A denied camera is otherwise indistinguishable from a picker who
             // simply stopped scanning.
-            handlePermissionFailure(err);
+            handleCameraUnavailable(err);
         });
 }
 
@@ -169,8 +198,10 @@ function genericDeniedMessage() {
     return gettext("Camera access was denied. Allow camera access for this site in your browser settings, then tap the button below.");
 }
 
-// Shared handling for a blocked camera. The message has to differ by platform
-// because the fix does. On iOS the old text was actively wrong twice over:
+// Shared handling for a camera we could not open: missing, held by something
+// else, or blocked. The message has to differ by platform and by cause, because
+// the fix does — and a wrong instruction costs a picker the rest of their shift
+// hunting for a setting. On iOS the old text was actively wrong twice over:
 //   - An installed PWA has its own camera permission. Granting it to Safari
 //     changes nothing, and WebKit keeps serving the cached denial until the app
 //     is force-quit and relaunched — so the retry button *cannot* succeed from
@@ -181,14 +212,34 @@ function genericDeniedMessage() {
 // instantly with no re-prompt, so a retry re-renders the identical error and
 // the tap reads as dead. The relabel plus the exact steps are the only honest
 // feedback available.
-function handlePermissionFailure(err) {
+function handleCameraUnavailable(err) {
     if (looksMissing(err)) {
         reportCameraError('no_camera', 'No usable camera: ' + describeError(err));
         showCameraError(gettext("No camera found on this device."));
         setRetryLabel(null);
         return;
     }
+    if (looksBusy(err)) {
+        // Retrying is exactly the right move here, once the other holder lets
+        // go — so the button keeps its default "Enable camera" promise.
+        reportCameraError('camera_busy', 'Camera held by another app: ' + describeError(err));
+        showCameraError(gettext("The camera is in use by another app or browser tab. Close it — often it is this same page, still open in the browser — then tap the button below."));
+        setRetryLabel(null);
+        return;
+    }
     cameraPermissionState(err).then(state => {
+        if (isAndroid() && isStandalone() && state === 'denied') {
+            // The installed app has no permission of its own to flip, so
+            // Android's app settings are a dead end (see isAndroid). The switch
+            // is Chrome's, per site, and it applies to the installed app too.
+            // Its own reason code, not the iOS one: the two need different
+            // instructions, so counting them together would hide which of the
+            // two is actually stranding pickers.
+            reportCameraError('permission_denied_webapk', 'Camera blocked for the installed Android app');
+            showCameraError(gettext("Camera access is blocked for this site. The installed app uses Chrome's permission, not Android's app settings: open Chrome, go to Settings → Site settings → Camera, allow this site, then tap the button below."));
+            setRetryLabel(null);
+            return;
+        }
         if (isIOS() && state === 'denied') {
             if (isStandalone()) {
                 reportCameraError('permission_denied_standalone', 'Camera blocked for the installed iOS app');
@@ -264,7 +315,10 @@ function startStream(legacyArg, videoConstraints) {
     }
     return first
         .catch(err => {
-            if (looksDenied(err)) throw err;   // retrying a refusal just fails twice
+            // Retrying a refusal just fails twice; so does retrying a camera
+            // another app is holding, and the bare retry would bury the real
+            // NotReadableError under a spurious resolution_fallback event.
+            if (looksDenied(err) || looksBusy(err)) throw err;
             console.warn('Camera start with resolution hints failed, retrying bare:', err);
             reportCameraError('resolution_fallback', 'Resolution hints refused: ' + describeError(err));
             return scannerInstance.start(legacyArg, SCAN_CONFIG, onDecode, onMiss);
@@ -295,12 +349,13 @@ function startWithFacingMode() {
         })
         .catch(err => {
             console.error('facingMode start failed, falling back to device id:', err);
-            if (looksDenied(err)) {
-                // No lens choice fixes a refused permission; retrying every
-                // device id would only stack identical failures.
+            if (looksDenied(err) || looksBusy(err)) {
+                // No lens choice fixes a refused permission, or a camera another
+                // app already owns; walking every device id would only stack
+                // identical failures.
                 isRunning = false;
                 syncStopButton();
-                handlePermissionFailure(err);
+                handleCameraUnavailable(err);
                 return;
             }
             reportCameraError('facingmode_failed', 'environment facingMode refused: ' + describeError(err));
@@ -332,8 +387,8 @@ function startWith(cameraId) {
             console.error('Error starting camera:', err);
             isRunning = false;
             syncStopButton();
-            if (looksDenied(err)) {
-                handlePermissionFailure(err);
+            if (looksDenied(err) || looksBusy(err)) {
+                handleCameraUnavailable(err);
                 return;
             }
             reportCameraError('start_failed', 'Camera failed to start: ' + describeError(err));
@@ -400,7 +455,17 @@ function wireControls() {
         panel.classList.add('hidden');
     });
 
-    if (retryBtn) retryBtn.addEventListener('click', startCamera);
+    if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+            // Acknowledge the tap. getCameras() rejects again in milliseconds
+            // when the camera is blocked or held, redrawing the same error box,
+            // and a picker who sees no change concludes the button is dead —
+            // which is exactly how this was reported from Android.
+            retryBtn.disabled = true;
+            setTimeout(() => { retryBtn.disabled = false; }, 800);
+            startCamera();
+        });
+    }
 }
 
 function populateCameraSelect() {
