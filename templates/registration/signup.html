@@ -100,8 +100,10 @@
                                value="{{ form.admin_profile_username.value|default:'' }}"
                                {# Not translatable: this is the username the #}
                                {# signup actually creates, not prose. Romanian #}
-                               {# shipped "Administrare" here. #}
-                               placeholder="admin"
+                               {# shipped "Administrare" here. Company-scoped #}
+                               {# because login names are unique across the #}
+                               {# whole installation, not per company. #}
+                               placeholder="yourcompany-admin"
                                required>
                         {% if form.admin_profile_username.errors %}
                         <span class="form-error">{{ form.admin_profile_username.errors.0 }}</span>
@@ -175,7 +177,11 @@
                                name="picker_profile_username"
                                value="{{ form.picker_profile_username.value|default:'' }}"
                                {# Not translatable, same reason as 'admin'. #}
-                               placeholder="picker"
+                               {# Company-scoped on purpose: login names are #}
+                               {# unique across the whole installation, so a #}
+                               {# bare "picker" is taken by the first company #}
+                               {# that signs up and fails for everyone after. #}
+                               placeholder="yourcompany-picker"
                                required>
                         {% if form.picker_profile_username.errors %}
                         <span class="form-error">{{ form.picker_profile_username.errors.0 }}</span>

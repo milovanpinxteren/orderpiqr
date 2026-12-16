@@ -64,6 +64,25 @@ class CompanySignupForm(forms.Form):
         if admin_un and picker_un and admin_un.strip().lower() == picker_un.strip().lower():
             self.add_error('picker_profile_username', _("Profile usernames must be different."))
 
+        # The login name is unique across the whole installation, not per
+        # company: these usernames become Django auth users, and
+        # User.username carries a global unique constraint. Check it here or
+        # the collision only shows up as an IntegrityError from create_user()
+        # in the view, which renders as a non-field "already in use" banner
+        # that names neither field, while every password box comes back
+        # empty. The signup form even suggests "picker" as the placeholder,
+        # so the one name every merchant is nudged towards was claimed by the
+        # first company that ever signed up.
+        for field_name, username in (('admin_profile_username', admin_un),
+                                     ('picker_profile_username', picker_un)):
+            # __iexact, not an exact match: the database constraint is
+            # case-sensitive, so "picker" and "Picker" would both be allowed,
+            # but two logins that differ only in capitalisation is a support
+            # ticket waiting to happen. Same rule as the per-company check in
+            # ensure_profile_username_available below.
+            if username and User.objects.filter(username__iexact=username).exists():
+                self.add_error(field_name, _("This username is already taken."))
+
         # We can’t query per-company yet (company doesn’t exist), but
         # we can pre-flight check across all profiles with a similar name in same company_name, if you keep a unique (customer, username).
         # Final authoritative check will happen in the view after Customer is created.

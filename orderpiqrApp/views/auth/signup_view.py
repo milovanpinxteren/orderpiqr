@@ -76,8 +76,13 @@ def signup(request):
                 login(request, admin_user)
                 return redirect(reverse("manage_dashboard"))
             except IntegrityError:
-                # Likely duplicate username/email/company
-                form.add_error(None, _("That username or email is already in use. Please choose a different one."))
+                # A username is the only thing that can collide here: email is
+                # not unique on Django's User model and the company name has no
+                # database constraint (the form checks that one itself). The
+                # form now rejects taken usernames up front and points at the
+                # offending field, so reaching this is a race — someone claimed
+                # the name between that check and this insert.
+                form.add_error(None, _("This username is already taken."))
                 logger.warning("Signup IntegrityError", exc_info=True)
             except DataError: # Too long / invalid DB value
                 form.add_error(None,
